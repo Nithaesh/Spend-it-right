@@ -1,0 +1,192 @@
+{
+ "as_of": "2026-10-02",
+ "budget": 600000,
+ "spent": 597000,
+ "creators": [
+  {
+   "creator_id": "c012",
+   "followers": 45772,
+   "price_per_post": 12000,
+   "posts": 2,
+   "amount": 24000,
+   "low": 853,
+   "mid": 1674,
+   "high": 3250,
+   "publish_chance": [
+    0.93,
+    0.89
+   ],
+   "audit_risk": 0.19,
+   "reasons": [
+    "no audit warnings"
+   ]
+  },
+  {
+   "creator_id": "c021",
+   "followers": 150142,
+   "price_per_post": 40000,
+   "posts": 1,
+   "amount": 40000,
+   "low": 4477,
+   "mid": 8780,
+   "high": 17047,
+   "publish_chance": [
+    0.82
+   ],
+   "audit_risk": 0.42,
+   "reasons": [
+    "long gap in posting"
+   ]
+  },
+  {
+   "creator_id": "c024",
+   "followers": 720976,
+   "price_per_post": 120000,
+   "posts": 1,
+   "amount": 120000,
+   "low": 10740,
+   "mid": 21060,
+   "high": 40886,
+   "publish_chance": [
+    0.93
+   ],
+   "audit_risk": 0.25,
+   "reasons": [
+    "no audit warnings"
+   ]
+  },
+  {
+   "creator_id": "c030",
+   "followers": 27751,
+   "price_per_post": 12000,
+   "posts": 1,
+   "amount": 12000,
+   "low": 567,
+   "mid": 1112,
+   "high": 2161,
+   "publish_chance": [
+    0.96
+   ],
+   "audit_risk": 0.0,
+   "reasons": [
+    "no audit warnings"
+   ]
+  },
+  {
+   "creator_id": "c057",
+   "followers": 633367,
+   "price_per_post": 120000,
+   "posts": 1,
+   "amount": 120000,
+   "low": 5135,
+   "mid": 10069,
+   "high": 19549,
+   "publish_chance": [
+    0.96
+   ],
+   "audit_risk": 0.33,
+   "reasons": [
+    "no audit warnings"
+   ]
+  },
+  {
+   "creator_id": "c060",
+   "followers": 6681,
+   "price_per_post": 5000,
+   "posts": 1,
+   "amount": 5000,
+   "low": 180,
+   "mid": 354,
+   "high": 688,
+   "publish_chance": [
+    0.82
+   ],
+   "audit_risk": 0.18,
+   "reasons": [
+    "no audit warnings"
+   ]
+  },
+  {
+   "creator_id": "c087",
+   "followers": 279892,
+   "price_per_post": 120000,
+   "posts": 1,
+   "amount": 120000,
+   "low": 5748,
+   "mid": 11270,
+   "high": 21882,
+   "publish_chance": [
+    0.89
+   ],
+   "audit_risk": 0.0,
+   "reasons": [
+    "no audit warnings"
+   ]
+  },
+  {
+   "creator_id": "c093",
+   "followers": 42503,
+   "price_per_post": 12000,
+   "posts": 3,
+   "amount": 36000,
+   "low": 936,
+   "mid": 1837,
+   "high": 3567,
+   "publish_chance": [
+    0.96,
+    0.96,
+    0.96
+   ],
+   "audit_risk": 0.07,
+   "reasons": [
+    "no audit warnings"
+   ]
+  },
+  {
+   "creator_id": "c126",
+   "followers": 264289,
+   "price_per_post": 120000,
+   "posts": 1,
+   "amount": 120000,
+   "low": 15233,
+   "mid": 29869,
+   "high": 57989,
+   "publish_chance": [
+    0.96
+   ],
+   "audit_risk": 0.0,
+   "reasons": [
+    "no audit warnings"
+   ]
+  }
+ ],
+ "total": {
+  "low": 65333,
+  "mid": 93886,
+  "high": 132196
+ },
+ "rejected": [
+  {
+   "creator_id": "c099",
+   "why": "high audit risk: long gap in posting"
+  },
+  {
+   "creator_id": "c141",
+   "why": "high audit risk: long gap in posting"
+  },
+  {
+   "creator_id": "c003",
+   "why": "less expected result per rupee within the limits"
+  },
+  {
+   "creator_id": "c033",
+   "why": "less expected result per rupee within the limits"
+  },
+  {
+   "creator_id": "c114",
+   "why": "less expected result per rupee within the limits"
+  }
+ ],
+ "what_would_change_it": [],
+ "approved": false
+}

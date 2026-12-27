@@ -1,0 +1,28 @@
+{
+ "decisions": [
+  {
+   "creator_id": "c021",
+   "action": "cap1",
+   "reason": "medium audit risk: long gap in posting",
+   "by": "placeholder-rule"
+  },
+  {
+   "creator_id": "c099",
+   "action": "exclude",
+   "reason": "high audit risk: long gap in posting",
+   "by": "placeholder-rule"
+  },
+  {
+   "creator_id": "c102",
+   "action": "cap1",
+   "reason": "medium audit risk: long gap in posting",
+   "by": "placeholder-rule"
+  },
+  {
+   "creator_id": "c141",
+   "action": "exclude",
+   "reason": "high audit risk: long gap in posting",
+   "by": "placeholder-rule"
+  }
+ ]
+}

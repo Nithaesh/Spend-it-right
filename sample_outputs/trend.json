@@ -1,0 +1,89 @@
+{
+ "as_of": "2026-10-02",
+ "topics": [
+  {
+   "topic": "headset",
+   "past_posts": 45,
+   "predicted_posts": 76,
+   "growth": 1.613,
+   "rank": 1
+  },
+  {
+   "topic": "outdoor",
+   "past_posts": 35,
+   "predicted_posts": 52,
+   "growth": 1.429,
+   "rank": 2
+  },
+  {
+   "topic": "routine",
+   "past_posts": 77,
+   "predicted_posts": 109,
+   "growth": 1.39,
+   "rank": 3
+  },
+  {
+   "topic": "esports",
+   "past_posts": 35,
+   "predicted_posts": 50,
+   "growth": 1.379,
+   "rank": 4
+  },
+  {
+   "topic": "skincare",
+   "past_posts": 37,
+   "predicted_posts": 41,
+   "growth": 1.105,
+   "rank": 5
+  },
+  {
+   "topic": "fitness",
+   "past_posts": 32,
+   "predicted_posts": 33,
+   "growth": 1.028,
+   "rank": 6
+  },
+  {
+   "topic": "sunscreen",
+   "past_posts": 96,
+   "predicted_posts": 95,
+   "growth": 0.99,
+   "rank": 7
+  },
+  {
+   "topic": "cooking",
+   "past_posts": 87,
+   "predicted_posts": 86,
+   "growth": 0.989,
+   "rank": 8
+  },
+  {
+   "topic": "tech",
+   "past_posts": 103,
+   "predicted_posts": 97,
+   "growth": 0.947,
+   "rank": 9
+  },
+  {
+   "topic": "snacks",
+   "past_posts": 33,
+   "predicted_posts": 30,
+   "growth": 0.927,
+   "rank": 10
+  },
+  {
+   "topic": "gaming",
+   "past_posts": 31,
+   "predicted_posts": 25,
+   "growth": 0.837,
+   "rank": 11
+  },
+  {
+   "topic": "beauty",
+   "past_posts": 30,
+   "predicted_posts": 23,
+   "growth": 0.814,
+   "rank": 12
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+# Secrets and local environment
+.env
+.env.*
+HANDOFF.md
+
+# Private ID mapping and collector output
+private/
+data/
+*.parquet
+*.csv
+
+# Python caches and local environments
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/

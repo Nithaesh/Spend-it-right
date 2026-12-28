@@ -1,0 +1,354 @@
+{
+  "is_mock_data": true,
+  "accepted_for_competition": false,
+  "embedding_backend": "tfidf_word_ngram_cached",
+  "selected_combiner": "percentile_max (base)",
+  "risk_calibration": "ecdf_on_clean_build_pool (monotonic; preserves ranking; clean median ~0.50 for d_planner.py)",
+  "acceptance_report": {
+    "is_mock": true,
+    "n_raw_posts": 9081,
+    "n_raw_creators": 150,
+    "n_unseen": 16,
+    "n_build_pool": 67,
+    "n_eval_pool": 67,
+    "history_span_days": 418,
+    "warnings": [
+      "Creator count (150) is below ideal 500-600 range; team_kit fake data only."
+    ]
+  },
+  "cleaning_audit": {
+    "raw_rows": 9081,
+    "null_captions": 0,
+    "duplicate_post_ids": 0,
+    "negative_results": 0,
+    "zero_results": 0,
+    "clean_rows": 9081
+  },
+  "baseline_open_readings": [
+    {
+      "gap_mode": "posts",
+      "replace_mode": "keep_dates_and_results",
+      "early_usual": "skip",
+      "avg_caught": {
+        "total": 3.0,
+        "spike": 2.05,
+        "gap": 0.3,
+        "replacement": 0.65
+      }
+    },
+    {
+      "gap_mode": "posts",
+      "replace_mode": "swap_content_and_results",
+      "early_usual": "skip",
+      "avg_caught": {
+        "total": 4.0,
+        "spike": 2.05,
+        "gap": 0.25,
+        "replacement": 1.7
+      }
+    },
+    {
+      "gap_mode": "time",
+      "replace_mode": "keep_dates_and_results",
+      "early_usual": "skip",
+      "avg_caught": {
+        "total": 2.8,
+        "spike": 2.0,
+        "gap": 0.15,
+        "replacement": 0.65
+      }
+    },
+    {
+      "gap_mode": "time",
+      "replace_mode": "swap_content_and_results",
+      "early_usual": "skip",
+      "avg_caught": {
+        "total": 3.7,
+        "spike": 2.0,
+        "gap": 0.1,
+        "replacement": 1.6
+      }
+    }
+  ],
+  "ablation_val": [
+    {
+      "label": "percentile_max (base)",
+      "avg_caught": {
+        "total": 6.2,
+        "spike": 1.8,
+        "gap": 1.0,
+        "replacement": 3.4
+      }
+    },
+    {
+      "label": "logreg (3 pct features)",
+      "avg_caught": {
+        "total": 4.2,
+        "spike": 1.1,
+        "gap": 0.7,
+        "replacement": 2.4
+      }
+    },
+    {
+      "label": "percentile_max + history_span",
+      "avg_caught": {
+        "total": 6.2,
+        "spike": 1.8,
+        "gap": 1.0,
+        "replacement": 3.4
+      }
+    },
+    {
+      "label": "percentile_max + rep:hashtag_jaccard_dist",
+      "avg_caught": {
+        "total": 6.8,
+        "spike": 1.9,
+        "gap": 1.0,
+        "replacement": 3.9
+      }
+    },
+    {
+      "label": "percentile_max + rep:rhythm_shift",
+      "avg_caught": {
+        "total": 6.5,
+        "spike": 1.8,
+        "gap": 1.0,
+        "replacement": 3.7
+      }
+    }
+  ],
+  "final_eval_20_draws": [
+    {
+      "gap_mode": "posts",
+      "replace_mode": "keep_dates_and_results",
+      "auditor_avg": {
+        "total": 7.35,
+        "spike": 1.95,
+        "gap": 1.9,
+        "replacement": 3.5
+      },
+      "jump_baseline_avg": {
+        "total": 3.0,
+        "spike": 2.05,
+        "gap": 0.3,
+        "replacement": 0.65
+      },
+      "improvement": 4.35
+    },
+    {
+      "gap_mode": "posts",
+      "replace_mode": "swap_content_and_results",
+      "auditor_avg": {
+        "total": 7.5,
+        "spike": 1.95,
+        "gap": 1.9,
+        "replacement": 3.65
+      },
+      "jump_baseline_avg": {
+        "total": 4.0,
+        "spike": 2.05,
+        "gap": 0.25,
+        "replacement": 1.7
+      },
+      "improvement": 3.5
+    },
+    {
+      "gap_mode": "time",
+      "replace_mode": "keep_dates_and_results",
+      "auditor_avg": {
+        "total": 7.65,
+        "spike": 2.0,
+        "gap": 2.2,
+        "replacement": 3.45
+      },
+      "jump_baseline_avg": {
+        "total": 2.8,
+        "spike": 2.0,
+        "gap": 0.15,
+        "replacement": 0.65
+      },
+      "improvement": 4.85
+    },
+    {
+      "gap_mode": "time",
+      "replace_mode": "swap_content_and_results",
+      "auditor_avg": {
+        "total": 7.75,
+        "spike": 2.0,
+        "gap": 2.15,
+        "replacement": 3.6
+      },
+      "jump_baseline_avg": {
+        "total": 3.7,
+        "spike": 2.0,
+        "gap": 0.1,
+        "replacement": 1.6
+      },
+      "improvement": 4.05
+    }
+  ],
+  "sample_missed_cases": [
+    {
+      "draw": 0,
+      "creator_id": "c012",
+      "fault": "gap",
+      "risk": 0.791,
+      "percentiles": {
+        "spike": 0.851,
+        "gap": 0.925,
+        "replacement": 0.239
+      },
+      "top_reason": "Longest posting gap was 115.0 days (between 2026-01-27 and 2026-05-22), 13.5x typical gap of 8.5 days."
+    },
+    {
+      "draw": 0,
+      "creator_id": "c117",
+      "fault": "gap",
+      "risk": 0.403,
+      "percentiles": {
+        "spike": 0.567,
+        "gap": 0.746,
+        "replacement": 0.119
+      },
+      "top_reason": "Longest posting gap was 83.0 days (between 2025-12-16 and 2026-03-09), 9.2x typical gap of 9.0 days."
+    },
+    {
+      "draw": 0,
+      "creator_id": "c092",
+      "fault": "replacement",
+      "risk": 0.7463,
+      "percentiles": {
+        "spike": 0.746,
+        "gap": 0.179,
+        "replacement": 0.91
+      },
+      "top_reason": "Last 5 posts differed from earlier topics (embedding distance 1.00, drift score 2.68, hashtag distance 1.00)."
+    },
+    {
+      "draw": 1,
+      "creator_id": "c079",
+      "fault": "gap",
+      "risk": 0.791,
+      "percentiles": {
+        "spike": 0.746,
+        "gap": 0.925,
+        "replacement": 0.06
+      },
+      "top_reason": "Longest posting gap was 132.0 days (between 2026-04-30 and 2026-09-09), 14.7x typical gap of 9.0 days."
+    },
+    {
+      "draw": 1,
+      "creator_id": "c139",
+      "fault": "spike",
+      "risk": 0.8358,
+      "percentiles": {
+        "spike": 0.94,
+        "gap": 0.687,
+        "replacement": 0.045
+      },
+      "top_reason": "2 posts between 2026-05-21 and 2026-05-30 had raised results (median 137,759 vs 38,790; scaled score 2.41)."
+    }
+  ],
+  "sample_false_flags": [
+    {
+      "draw": 0,
+      "creator_id": "c060",
+      "risk": 1.0,
+      "percentiles": {
+        "spike": 1.0,
+        "gap": 0.358,
+        "replacement": 0.925
+      },
+      "top_reason": "2 posts between 2026-05-08 and 2026-05-12 had raised results (median 892 vs 303; scaled score 3.21)."
+    },
+    {
+      "draw": 0,
+      "creator_id": "c061",
+      "risk": 0.9552,
+      "percentiles": {
+        "spike": 0.045,
+        "gap": 0.134,
+        "replacement": 0.985
+      },
+      "top_reason": "Last 5 posts differed from earlier topics (embedding distance 0.41, drift score 5.63, hashtag distance 0.25)."
+    },
+    {
+      "draw": 0,
+      "creator_id": "c028",
+      "risk": 0.8358,
+      "percentiles": {
+        "spike": 0.94,
+        "gap": 0.075,
+        "replacement": 0.104
+      },
+      "top_reason": "2 posts between 2026-08-08 and 2026-08-19 had raised results (median 1,528 vs 520; scaled score 2.42)."
+    },
+    {
+      "draw": 1,
+      "creator_id": "c060",
+      "risk": 1.0,
+      "percentiles": {
+        "spike": 1.0,
+        "gap": 0.358,
+        "replacement": 0.925
+      },
+      "top_reason": "2 posts between 2026-05-08 and 2026-05-12 had raised results (median 892 vs 303; scaled score 3.21)."
+    },
+    {
+      "draw": 1,
+      "creator_id": "c061",
+      "risk": 0.9552,
+      "percentiles": {
+        "spike": 0.045,
+        "gap": 0.134,
+        "replacement": 0.985
+      },
+      "top_reason": "Last 5 posts differed from earlier topics (embedding distance 0.41, drift score 5.63, hashtag distance 0.25)."
+    }
+  ],
+  "brief_fit_summary": {
+    "active_brief": {
+      "brand": "Sunscreen for daily use",
+      "goal": "Reach first-time buyers",
+      "topics": [
+        "skincare",
+        "sunscreen",
+        "beauty",
+        "outdoor"
+      ],
+      "avoid": [
+        "medical claims"
+      ],
+      "budget": 1000000
+    },
+    "fit_threshold": 0.5,
+    "creators_fit_ge_0_5": 50,
+    "d_planner_non_excluded_risk_lt_0_7": 33,
+    "d_planner_cap1_0_4_to_0_7": 14,
+    "manual_label_status": "PENDING_MANUAL_LABELS"
+  },
+  "disagreement_summary": {
+    "intel_source": "ML/intel.json",
+    "discount_factor": 0.75,
+    "n_decisions": 47,
+    "action_counts": {
+      "discount": 32,
+      "keep": 13,
+      "cap1": 2
+    }
+  },
+  "llm_baseline_status": {
+    "mode": "tuning_dry_run_only",
+    "model": "offline_no_key",
+    "final_200_post_run": "BLOCKED_UNTIL_FREEZE"
+  },
+  "reproducibility": {
+    "seed": 42,
+    "build_seed_base": 10000,
+    "eval_seed_base": 50000,
+    "collection_date": "2026-12-27",
+    "tune_start": "2026-08-07",
+    "test_start": "2026-10-02",
+    "test_end": "2026-11-27"
+  }
+}

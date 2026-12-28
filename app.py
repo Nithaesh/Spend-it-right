@@ -47,14 +47,23 @@ if not all(plan["toggles"].values()):
 
 st.subheader("Spending plan")
 table = pd.DataFrame(plan["creators"])
-table["reasons"] = table["reasons"].str.join(", ")
 names = {"creator_id": "Creator", "followers": "Followers", "posts": "Posts", "price_per_post": "₹ per post",
          "amount": "Cost (₹)", "expected": "Expected result", "low": "Low / post", "high": "High / post",
-         "audit_risk": "Audit risk", "reasons": "Notes"}
+         "audit_risk": "Audit risk", "reason": "Reason"}
 st.dataframe(table[list(names)].rename(columns=names), hide_index=True)
 
-with st.expander("Rejected top candidates"):
-    st.dataframe(pd.DataFrame(plan["rejected"]), hide_index=True)
+st.subheader("Strongest rejected candidates")
+st.dataframe(pd.DataFrame(plan["rejected"], columns=["creator_id", "followers", "price_per_post", "why"]),
+             hide_index=True)
+st.subheader("Disagreements and risk notes")
+for d in plan["disagreements"]:
+    st.markdown(f"- **{', '.join(d['creators'])}**: {d['detail']}. _{d['settled']}_")
+if not plan["disagreements"]:
+    st.caption("No disagreements detected for these settings.")
+for note in plan["risk_notes"]:
+    st.markdown(f"- {note}")
+with st.expander("What would change the plan"):
+    st.dataframe(pd.DataFrame(plan["what_would_change_it"]), hide_index=True)
 with st.expander("Trending topics"):
     st.dataframe(pd.DataFrame(read_json("trend.json")["topics"]), hide_index=True)
 

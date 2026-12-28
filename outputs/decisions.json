@@ -3,31 +3,31 @@
   {
    "creator_id": "c000",
    "action": "keep",
-   "reason": "Conflict noted with risk score 0.19 and predicted result 3180; kept unchanged.",
+   "reason": "Conflict noted with risk score 0.22 and predicted result 3180; kept unchanged.",
    "by": "rule_fallback"
   },
   {
    "creator_id": "c003",
    "action": "keep",
-   "reason": "Conflict noted with risk score 0.48 and predicted result 62960; kept unchanged.",
+   "reason": "Conflict noted with risk score 0.42 and predicted result 62960; kept unchanged.",
    "by": "rule_fallback"
   },
   {
    "creator_id": "c006",
    "action": "keep",
-   "reason": "Conflict noted with risk score 0.12 and predicted result 1571; kept unchanged.",
+   "reason": "Conflict noted with risk score 0.18 and predicted result 1571; kept unchanged.",
    "by": "rule_fallback"
   },
   {
    "creator_id": "c009",
    "action": "keep",
-   "reason": "Conflict noted with risk score 0.06 and predicted result 11213; kept unchanged.",
+   "reason": "Conflict noted with risk score 0.09 and predicted result 11213; kept unchanged.",
    "by": "rule_fallback"
   },
   {
    "creator_id": "c012",
-   "action": "discount",
-   "reason": "Similar value carries higher risk score 0.84 vs peer 0.48; discount factor 0.75.",
+   "action": "keep",
+   "reason": "Conflict noted with risk score 0.42 and predicted result 2267; kept unchanged.",
    "by": "rule_fallback"
   },
   {
@@ -39,37 +39,43 @@
   {
    "creator_id": "c018",
    "action": "discount",
-   "reason": "Similar value carries higher risk score 0.75 vs peer 0.12; discount factor 0.75.",
+   "reason": "Similar value carries higher risk score 0.87 vs peer 0.18; discount factor 0.75.",
    "by": "rule_fallback"
   },
   {
    "creator_id": "c021",
    "action": "cap1",
-   "reason": "Predicted result 8540 conflicts with risk score 0.79; capped at 1 post by fallback rule.",
+   "reason": "Predicted result 8540 conflicts with risk score 0.76; capped at 1 post by fallback rule.",
+   "by": "rule_fallback"
+  },
+  {
+   "creator_id": "c024",
+   "action": "discount",
+   "reason": "Similar value carries higher risk score 0.72 vs peer 0.42; discount factor 0.75.",
    "by": "rule_fallback"
   },
   {
    "creator_id": "c027",
    "action": "keep",
-   "reason": "Conflict noted with risk score 0.33 and predicted result 997; kept unchanged.",
+   "reason": "Conflict noted with risk score 0.03 and predicted result 997; kept unchanged.",
    "by": "rule_fallback"
   },
   {
    "creator_id": "c030",
    "action": "keep",
-   "reason": "Conflict noted with risk score 0.00 and predicted result 1369; kept unchanged.",
+   "reason": "Conflict noted with risk score 0.07 and predicted result 1369; kept unchanged.",
    "by": "rule_fallback"
   },
   {
    "creator_id": "c033",
    "action": "discount",
-   "reason": "Similar value carries higher risk score 0.64 vs peer 0.00; discount factor 0.75.",
+   "reason": "Similar value carries higher risk score 0.40 vs peer 0.07; discount factor 0.75.",
    "by": "rule_fallback"
   },
   {
    "creator_id": "c036",
-   "action": "keep",
-   "reason": "Conflict noted with risk score 0.36 and predicted result 1785; kept unchanged.",
+   "action": "discount",
+   "reason": "Similar value carries higher risk score 0.64 vs peer 0.18; discount factor 0.75.",
    "by": "rule_fallback"
   },
   {
@@ -80,20 +86,20 @@
   },
   {
    "creator_id": "c042",
-   "action": "discount",
-   "reason": "Similar value carries higher risk score 0.84 vs peer 0.58; discount factor 0.75.",
+   "action": "keep",
+   "reason": "Conflict noted with risk score 0.43 and predicted result 820; kept unchanged.",
    "by": "rule_fallback"
   },
   {
    "creator_id": "c045",
    "action": "discount",
-   "reason": "Similar value carries higher risk score 1.00 vs peer 0.48; discount factor 0.75.",
+   "reason": "Similar value carries higher risk score 0.88 vs peer 0.12; discount factor 0.75.",
    "by": "rule_fallback"
   },
   {
    "creator_id": "c048",
    "action": "discount",
-   "reason": "Topic growth 1.43 conflicts with weak predicted result 112; discount factor 0.75.",
+   "reason": "Similar value carries higher risk score 0.64 vs peer 0.10; discount factor 0.75.",
    "by": "rule_fallback"
   },
   {
@@ -104,20 +110,20 @@
   },
   {
    "creator_id": "c054",
-   "action": "cap1",
-   "reason": "Predicted result 36961 conflicts with risk score 0.84; capped at 1 post by fallback rule.",
+   "action": "exclude",
+   "reason": "Risk score 0.94 is high despite predicted result 36961; excluded by fallback rule.",
    "by": "rule_fallback"
   },
   {
    "creator_id": "c057",
-   "action": "discount",
-   "reason": "Similar value carries higher risk score 0.75 vs peer 0.00; discount factor 0.75.",
+   "action": "cap1",
+   "reason": "Predicted result 12466 conflicts with risk score 0.78; capped at 1 post by fallback rule.",
    "by": "rule_fallback"
   },
   {
    "creator_id": "c060",
    "action": "discount",
-   "reason": "Similar value carries higher risk score 1.00 vs peer 0.48; discount factor 0.75.",
+   "reason": "Similar value carries higher risk score 1.00 vs peer 0.12; discount factor 0.75.",
    "by": "rule_fallback"
   },
   {
@@ -134,26 +140,26 @@
   },
   {
    "creator_id": "c069",
-   "action": "discount",
-   "reason": "Similar value carries higher risk score 0.40 vs peer 0.12; discount factor 0.75.",
+   "action": "keep",
+   "reason": "Conflict noted with risk score 0.25 and predicted result 5515; kept unchanged.",
    "by": "rule_fallback"
   },
   {
    "creator_id": "c072",
-   "action": "discount",
-   "reason": "Similar value carries higher risk score 0.57 vs peer 0.03; discount factor 0.75.",
+   "action": "keep",
+   "reason": "Conflict noted with risk score 0.33 and predicted result 14814; kept unchanged.",
    "by": "rule_fallback"
   },
   {
    "creator_id": "c075",
    "action": "discount",
-   "reason": "Similar value carries higher risk score 0.93 vs peer 0.16; discount factor 0.75.",
+   "reason": "Similar value carries higher risk score 0.82 vs peer 0.31; discount factor 0.75.",
    "by": "rule_fallback"
   },
   {
    "creator_id": "c078",
    "action": "discount",
-   "reason": "Similar value carries higher risk score 0.84 vs peer 0.48; discount factor 0.75.",
+   "reason": "Similar value carries higher risk score 0.60 vs peer 0.12; discount factor 0.75.",
    "by": "rule_fallback"
   },
   {
@@ -165,61 +171,73 @@
   {
    "creator_id": "c084",
    "action": "discount",
-   "reason": "Similar value carries higher risk score 0.84 vs peer 0.19; discount factor 0.75.",
+   "reason": "Similar value carries higher risk score 0.81 vs peer 0.22; discount factor 0.75.",
    "by": "rule_fallback"
   },
   {
    "creator_id": "c087",
    "action": "keep",
-   "reason": "Conflict noted with risk score 0.16 and predicted result 9427; kept unchanged.",
+   "reason": "Conflict noted with risk score 0.18 and predicted result 9427; kept unchanged.",
    "by": "rule_fallback"
   },
   {
    "creator_id": "c090",
    "action": "discount",
-   "reason": "Similar value carries higher risk score 1.00 vs peer 0.12; discount factor 0.75.",
+   "reason": "Similar value carries higher risk score 0.84 vs peer 0.18; discount factor 0.75.",
+   "by": "rule_fallback"
+  },
+  {
+   "creator_id": "c093",
+   "action": "discount",
+   "reason": "Similar value carries higher risk score 0.51 vs peer 0.12; discount factor 0.75.",
+   "by": "rule_fallback"
+  },
+  {
+   "creator_id": "c096",
+   "action": "discount",
+   "reason": "Similar value carries higher risk score 0.48 vs peer 0.12; discount factor 0.75.",
    "by": "rule_fallback"
   },
   {
    "creator_id": "c099",
    "action": "discount",
-   "reason": "Similar value carries higher risk score 0.93 vs peer 0.58; discount factor 0.75.",
+   "reason": "Similar value carries higher risk score 0.76 vs peer 0.31; discount factor 0.75.",
    "by": "rule_fallback"
   },
   {
    "creator_id": "c102",
    "action": "discount",
-   "reason": "Similar value carries higher risk score 0.84 vs peer 0.12; discount factor 0.75.",
+   "reason": "Similar value carries higher risk score 0.85 vs peer 0.18; discount factor 0.75.",
    "by": "rule_fallback"
   },
   {
    "creator_id": "c105",
-   "action": "keep",
-   "reason": "Conflict noted with risk score 0.57 and predicted result 732; kept unchanged.",
+   "action": "discount",
+   "reason": "Similar value carries higher risk score 0.75 vs peer 0.43; discount factor 0.75.",
    "by": "rule_fallback"
   },
   {
    "creator_id": "c108",
-   "action": "discount",
-   "reason": "Similar value carries higher risk score 0.48 vs peer 0.00; discount factor 0.75.",
+   "action": "keep",
+   "reason": "Conflict noted with risk score 0.12 and predicted result 15729; kept unchanged.",
    "by": "rule_fallback"
   },
   {
    "creator_id": "c111",
    "action": "discount",
-   "reason": "Similar value carries higher risk score 0.28 vs peer 0.03; discount factor 0.75.",
+   "reason": "Similar value carries higher risk score 0.60 vs peer 0.03; discount factor 0.75.",
    "by": "rule_fallback"
   },
   {
    "creator_id": "c114",
-   "action": "discount",
-   "reason": "Similar value carries higher risk score 0.48 vs peer 0.19; discount factor 0.75.",
+   "action": "keep",
+   "reason": "Conflict noted with risk score 0.22 and predicted result 9901; kept unchanged.",
    "by": "rule_fallback"
   },
   {
    "creator_id": "c117",
    "action": "keep",
-   "reason": "Conflict noted with risk score 0.00 and predicted result 2814; kept unchanged.",
+   "reason": "Conflict noted with risk score 0.07 and predicted result 2814; kept unchanged.",
    "by": "rule_fallback"
   },
   {
@@ -230,14 +248,14 @@
   },
   {
    "creator_id": "c123",
-   "action": "keep",
-   "reason": "Conflict noted with risk score 0.52 and predicted result 825; kept unchanged.",
+   "action": "discount",
+   "reason": "Similar value carries higher risk score 0.64 vs peer 0.12; discount factor 0.75.",
    "by": "rule_fallback"
   },
   {
    "creator_id": "c126",
    "action": "keep",
-   "reason": "Conflict noted with risk score 0.03 and predicted result 29261; kept unchanged.",
+   "reason": "Conflict noted with risk score 0.06 and predicted result 29261; kept unchanged.",
    "by": "rule_fallback"
   },
   {
@@ -249,13 +267,13 @@
   {
    "creator_id": "c132",
    "action": "discount",
-   "reason": "Similar value carries higher risk score 0.96 vs peer 0.12; discount factor 0.75.",
+   "reason": "Similar value carries higher risk score 0.97 vs peer 0.18; discount factor 0.75.",
    "by": "rule_fallback"
   },
   {
    "creator_id": "c135",
-   "action": "discount",
-   "reason": "Similar value carries higher risk score 0.75 vs peer 0.19; discount factor 0.75.",
+   "action": "cap1",
+   "reason": "Predicted result 27238 conflicts with risk score 0.84; capped at 1 post by fallback rule.",
    "by": "rule_fallback"
   },
   {
@@ -267,7 +285,7 @@
   {
    "creator_id": "c141",
    "action": "discount",
-   "reason": "Similar value carries higher risk score 1.00 vs peer 0.57; discount factor 0.75.",
+   "reason": "Similar value carries higher risk score 1.00 vs peer 0.43; discount factor 0.75.",
    "by": "rule_fallback"
   },
   {
@@ -279,7 +297,7 @@
   {
    "creator_id": "c147",
    "action": "keep",
-   "reason": "Conflict noted with risk score 0.00 and predicted result 2135; kept unchanged.",
+   "reason": "Conflict noted with risk score 0.01 and predicted result 2135; kept unchanged.",
    "by": "rule_fallback"
   }
  ]

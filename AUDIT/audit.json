@@ -3,112 +3,112 @@
  "creators": [
   {
    "creator_id": "c000",
-   "risk": 0.194,
+   "risk": 0.2239,
    "fit": 0.86,
    "reasons": [
-    "2 posts between 2025-12-27 and 2026-01-07 had raised results (median 5,913 vs 3,173; scaled score 1.50).",
+    "2 posts between 2025-12-27 and 2026-01-07 had raised results (median 5,913 vs 3,105; scaled score 1.86).",
     "Last 5 posts differed from earlier topics (embedding distance 0.12, drift score -0.38, hashtag distance 0.25).",
     "Longest posting gap was 17.0 days (between 2026-04-03 and 2026-04-20), 4.2x typical gap of 4.0 days."
    ]
   },
   {
    "creator_id": "c001",
-   "risk": 0.6418,
+   "risk": 0.4627,
    "fit": 0.0,
    "reasons": [
-    "2 posts between 2026-08-15 and 2026-08-19 had raised results (median 5,833 vs 2,113; scaled score 2.16).",
     "Longest posting gap was 29.0 days (between 2026-01-23 and 2026-02-21), 9.7x typical gap of 3.0 days.",
+    "2 posts between 2026-08-15 and 2026-08-19 had raised results (median 5,833 vs 2,030; scaled score 2.11).",
     "Last 5 posts differed from earlier topics (embedding distance 0.18, drift score 0.13, hashtag distance 0.25)."
    ]
   },
   {
    "creator_id": "c002",
-   "risk": 0.2388,
+   "risk": 0.2239,
    "fit": 0.0,
    "reasons": [
-    "2 posts between 2026-03-30 and 2026-03-31 had raised results (median 638 vs 303; scaled score 1.54).",
     "Longest posting gap was 38.0 days (between 2026-08-06 and 2026-09-13), 6.3x typical gap of 6.0 days.",
+    "2 posts between 2026-03-30 and 2026-03-31 had raised results (median 638 vs 328; scaled score 1.08).",
     "Last 5 posts differed from earlier topics (embedding distance 0.13, drift score -0.64, hashtag distance 0.00)."
    ]
   },
   {
    "creator_id": "c003",
-   "risk": 0.4776,
+   "risk": 0.4179,
    "fit": 0.9,
    "reasons": [
-    "2 posts between 2026-01-02 and 2026-01-03 had raised results (median 107,573 vs 45,356; scaled score 1.88).",
+    "2 posts between 2026-01-02 and 2026-01-03 had raised results (median 107,573 vs 43,326; scaled score 2.16).",
     "Longest posting gap was 16.0 days (between 2025-11-23 and 2025-12-09), 8.0x typical gap of 2.0 days.",
     "Last 5 posts differed from earlier topics (embedding distance 0.15, drift score -0.20, hashtag distance 0.25)."
    ]
   },
   {
    "creator_id": "c004",
-   "risk": 0.8358,
+   "risk": 0.7313,
    "fit": 0.0,
    "reasons": [
-    "2 posts between 2026-04-24 and 2026-05-03 had raised results (median 56,881 vs 17,613; scaled score 2.35).",
-    "Last 5 posts differed from earlier topics (embedding distance 0.13, drift score -0.74, hashtag distance 0.00).",
-    "Longest posting gap was 41.0 days (between 2026-02-14 and 2026-03-27), 3.7x typical gap of 11.0 days."
+    "2 posts between 2026-04-24 and 2026-05-03 had raised results (median 56,881 vs 17,733; scaled score 2.68).",
+    "Longest posting gap was 41.0 days (between 2026-02-14 and 2026-03-27), 3.7x typical gap of 11.0 days.",
+    "Last 5 posts differed from earlier topics (embedding distance 0.13, drift score -0.74, hashtag distance 0.00)."
    ]
   },
   {
    "creator_id": "c005",
-   "risk": 0.6716,
+   "risk": 0.806,
    "fit": 0.0,
    "reasons": [
-    "Last 5 posts differed from earlier topics (embedding distance 0.45, drift score 2.32, hashtag distance 0.25).",
     "Longest posting gap was 59.0 days (between last post (2026-07-28) and cutoff (2026-09-25)), 9.8x typical gap of 6.0 days.",
-    "2 posts between 2026-03-12 and 2026-03-14 had raised results (median 2,496 vs 1,266; scaled score 1.04)."
+    "Last 5 posts differed from earlier topics (embedding distance 0.45, drift score 2.32, hashtag distance 0.25).",
+    "2 posts between 2025-12-01 and 2025-12-13 had raised results (median 2,123 vs 1,070; scaled score 1.61)."
    ]
   },
   {
    "creator_id": "c006",
-   "risk": 0.1194,
+   "risk": 0.1791,
    "fit": 0.88,
    "reasons": [
     "Last 5 posts differed from earlier topics (embedding distance 0.32, drift score 0.47, hashtag distance 0.25).",
-    "2 posts between 2025-11-23 and 2025-12-01 had raised results (median 2,529 vs 1,417; scaled score 1.26).",
+    "2 posts between 2025-11-23 and 2025-12-01 had raised results (median 2,529 vs 1,384; scaled score 1.30).",
     "Longest posting gap was 28.0 days (between 2026-07-27 and 2026-08-24), 4.7x typical gap of 6.0 days."
    ]
   },
   {
    "creator_id": "c007",
-   "risk": 0.4478,
+   "risk": 0.1493,
    "fit": 0.0,
    "reasons": [
-    "2 posts between 2026-01-17 and 2026-01-20 had raised results (median 2,337 vs 946; scaled score 1.78).",
+    "2 posts between 2026-01-17 and 2026-01-20 had raised results (median 2,337 vs 1,018; scaled score 1.77).",
     "Last 5 posts differed from earlier topics (embedding distance 0.20, drift score -0.38, hashtag distance 0.25).",
     "Longest posting gap was 31.0 days (between 2026-07-31 and 2026-08-31), 3.4x typical gap of 9.0 days."
    ]
   },
   {
    "creator_id": "c008",
-   "risk": 0.6716,
+   "risk": 0.6418,
    "fit": 0.0,
    "reasons": [
-    "2 posts between 2025-12-09 and 2025-12-11 had raised results (median 5,997 vs 1,818; scaled score 2.21).",
+    "2 posts between 2025-12-09 and 2025-12-11 had raised results (median 5,997 vs 1,823; scaled score 2.52).",
     "Longest posting gap was 30.0 days (between 2025-12-25 and 2026-01-24), 10.0x typical gap of 3.0 days.",
     "Last 5 posts differed from earlier topics (embedding distance 0.39, drift score 1.05, hashtag distance 0.25)."
    ]
   },
   {
    "creator_id": "c009",
-   "risk": 0.0597,
+   "risk": 0.0896,
    "fit": 0.87,
    "reasons": [
     "Last 5 posts differed from earlier topics (embedding distance 0.18, drift score -0.04, hashtag distance 0.50).",
-    "2 posts between 2025-12-26 and 2025-12-28 had raised results (median 15,302 vs 8,899; scaled score 1.24).",
-    "Longest posting gap was 44.0 days (between 2026-01-06 and 2026-02-19), 4.9x typical gap of 9.0 days."
+    "Longest posting gap was 44.0 days (between 2026-01-06 and 2026-02-19), 4.9x typical gap of 9.0 days.",
+    "2 posts between 2025-12-26 and 2025-12-28 had raised results (median 15,302 vs 9,354; scaled score 0.92)."
    ]
   },
   {
    "creator_id": "c010",
-   "risk": 0.1045,
+   "risk": 0.3881,
    "fit": 0.0,
    "reasons": [
-    "Last 5 posts differed from earlier topics (embedding distance 0.17, drift score 0.23, hashtag distance 0.00).",
     "Longest posting gap was 58.0 days (between 2026-05-28 and 2026-07-25), 6.4x typical gap of 9.0 days.",
-    "2 posts between 2026-07-25 and 2026-07-28 had raised results (median 1,313 vs 852; scaled score 0.79)."
+    "Last 5 posts differed from earlier topics (embedding distance 0.17, drift score 0.23, hashtag distance 0.00).",
+    "2 posts between 2026-07-25 and 2026-07-28 had raised results (median 1,313 vs 852; scaled score 0.67)."
    ]
   },
   {
@@ -118,226 +118,226 @@
    "reasons": [
     "Longest posting gap was 29.0 days (between 2025-11-13 and 2025-12-12), 5.8x typical gap of 5.0 days.",
     "Last 5 posts differed from earlier topics (embedding distance 0.05, drift score -0.77, hashtag distance 0.00).",
-    "3 posts between 2025-11-05 and 2025-11-13 had raised results (median 408 vs 175; scaled score 0.65)."
+    "2 posts between 2026-04-07 and 2026-04-19 had raised results (median 214 vs 162; scaled score 0.75)."
    ]
   },
   {
    "creator_id": "c012",
-   "risk": 0.8358,
+   "risk": 0.4179,
    "fit": 0.86,
    "reasons": [
-    "2 posts between 2026-05-09 and 2026-05-13 had raised results (median 7,279 vs 2,344; scaled score 2.55).",
+    "3 posts between 2026-05-09 and 2026-05-22 had raised results (median 6,594 vs 2,343; scaled score 2.15).",
     "Last 5 posts differed from earlier topics (embedding distance 0.19, drift score -0.33, hashtag distance 0.25).",
     "Longest posting gap was 31.0 days (between 2026-07-02 and 2026-08-02), 4.1x typical gap of 7.5 days."
    ]
   },
   {
    "creator_id": "c013",
-   "risk": 0.791,
+   "risk": 0.806,
    "fit": 0.0,
    "reasons": [
     "Longest posting gap was 46.0 days (between 2026-07-09 and 2026-08-24), 13.1x typical gap of 3.5 days.",
     "Last 5 posts differed from earlier topics (embedding distance 0.28, drift score 1.31, hashtag distance 0.25).",
-    "2 posts between 2026-03-21 and 2026-04-01 had raised results (median 586 vs 337; scaled score 1.22)."
+    "2 posts between 2026-04-01 and 2026-04-05 had raised results (median 655 vs 308; scaled score 2.08)."
    ]
   },
   {
    "creator_id": "c014",
-   "risk": 0.1045,
+   "risk": 0.1791,
    "fit": 0.0,
    "reasons": [
     "Last 5 posts differed from earlier topics (embedding distance 0.41, drift score 0.35, hashtag distance 0.25).",
-    "2 posts between 2026-01-19 and 2026-01-26 had raised results (median 430 vs 286; scaled score 0.90).",
+    "2 posts between 2026-01-26 and 2026-02-05 had raised results (median 453 vs 322; scaled score 0.79).",
     "Longest posting gap was 26.0 days (between 2025-12-24 and 2026-01-19), 2.3x typical gap of 11.5 days."
    ]
   },
   {
    "creator_id": "c015",
-   "risk": 0.4776,
+   "risk": 0.1194,
    "fit": 0.86,
    "reasons": [
-    "2 posts between 2026-03-07 and 2026-03-11 had raised results (median 1,502 vs 618; scaled score 1.79).",
     "Last 5 posts differed from earlier topics (embedding distance 0.24, drift score 0.42, hashtag distance 0.25).",
-    "Longest posting gap was 46.0 days (between 2026-07-22 and 2026-09-06), 5.4x typical gap of 8.5 days."
+    "Longest posting gap was 46.0 days (between 2026-07-22 and 2026-09-06), 5.4x typical gap of 8.5 days.",
+    "2 posts between 2026-03-07 and 2026-03-11 had raised results (median 1,502 vs 698; scaled score 1.21)."
    ]
   },
   {
    "creator_id": "c016",
-   "risk": 0.403,
+   "risk": 0.4776,
    "fit": 0.0,
    "reasons": [
+    "2 posts between 2025-11-16 and 2025-11-19 had raised results (median 3,736 vs 1,900; scaled score 2.19).",
     "Longest posting gap was 37.0 days (between 2025-12-05 and 2026-01-11), 9.2x typical gap of 4.0 days.",
-    "2 posts between 2026-03-27 and 2026-03-30 had raised results (median 4,563 vs 1,923; scaled score 1.59).",
     "Last 5 posts differed from earlier topics (embedding distance 0.16, drift score 0.48, hashtag distance 0.00)."
    ]
   },
   {
    "creator_id": "c017",
-   "risk": 0.403,
+   "risk": 0.1493,
    "fit": 0.0,
    "reasons": [
     "Longest posting gap was 27.0 days (between 2026-07-07 and 2026-08-03), 9.0x typical gap of 3.0 days.",
-    "2 posts between 2026-05-09 and 2026-05-10 had raised results (median 1,865 vs 911; scaled score 1.23).",
+    "4 posts between 2026-05-04 and 2026-05-10 had raised results (median 1,527 vs 868; scaled score 1.34).",
     "Last 5 posts differed from earlier topics (embedding distance 0.01, drift score -1.50, hashtag distance 0.00)."
    ]
   },
   {
    "creator_id": "c018",
-   "risk": 0.7463,
+   "risk": 0.8657,
    "fit": 0.89,
    "reasons": [
     "Longest posting gap was 72.0 days (between 2025-12-16 and 2026-02-26), 12.0x typical gap of 6.0 days.",
-    "2 posts between 2026-04-11 and 2026-04-15 had raised results (median 957 vs 500; scaled score 1.60).",
-    "Last 5 posts differed from earlier topics (embedding distance 0.28, drift score 1.10, hashtag distance 0.25)."
+    "2 posts between 2026-04-11 and 2026-04-15 had raised results (median 957 vs 452; scaled score 2.06).",
+    "Last 5 posts differed from earlier topics (embedding distance 0.28, drift score 0.75, hashtag distance 0.25)."
    ]
   },
   {
    "creator_id": "c019",
-   "risk": 0.3134,
+   "risk": 0.4179,
    "fit": 0.0,
    "reasons": [
     "Last 5 posts differed from earlier topics (embedding distance 0.38, drift score 1.10, hashtag distance 0.25).",
     "Longest posting gap was 30.0 days (between 2026-05-24 and 2026-06-23), 6.0x typical gap of 5.0 days.",
-    "2 posts between 2026-03-19 and 2026-04-02 had raised results (median 1,715 vs 1,059; scaled score 0.84)."
+    "2 posts between 2026-02-25 and 2026-02-26 had raised results (median 1,652 vs 1,088; scaled score 1.23)."
    ]
   },
   {
    "creator_id": "c020",
-   "risk": 0.2537,
+   "risk": 0.0746,
    "fit": 0.0,
    "reasons": [
     "Longest posting gap was 24.0 days (between 2025-11-06 and 2025-11-30), 8.0x typical gap of 3.0 days.",
-    "3 posts between 2026-03-28 and 2026-04-09 had raised results (median 40,076 vs 18,011; scaled score 1.14).",
-    "Last 5 posts differed from earlier topics (embedding distance 0.02, drift score -1.34, hashtag distance 0.00)."
+    "2 posts between 2025-12-21 and 2025-12-25 had raised results (median 35,315 vs 18,823; scaled score 1.47).",
+    "Last 5 posts differed from earlier topics (embedding distance 0.02, drift score -0.94, hashtag distance 0.00)."
    ]
   },
   {
    "creator_id": "c021",
-   "risk": 0.791,
+   "risk": 0.7612,
    "fit": 0.87,
    "reasons": [
     "Longest posting gap was 52.0 days (between 2025-11-24 and 2026-01-15), 13.0x typical gap of 4.0 days.",
-    "2 posts between 2026-09-05 and 2026-09-19 had raised results (median 15,331 vs 7,060; scaled score 1.66).",
-    "Last 5 posts differed from earlier topics (embedding distance 0.19, drift score -0.49, hashtag distance 0.00)."
+    "2 posts between 2025-11-07 and 2025-11-18 had raised results (median 12,007 vs 5,933; scaled score 1.90).",
+    "Last 5 posts differed from earlier topics (embedding distance 0.19, drift score -0.42, hashtag distance 0.00)."
    ]
   },
   {
    "creator_id": "c022",
-   "risk": 0.0149,
+   "risk": 0.1791,
    "fit": 0.0,
    "reasons": [
     "Longest posting gap was 53.0 days (between 2026-03-04 and 2026-04-26), 5.9x typical gap of 9.0 days.",
-    "3 posts between 2026-07-30 and 2026-08-04 had raised results (median 5,514 vs 3,389; scaled score 0.51).",
-    "Last 5 posts differed from earlier topics (embedding distance 0.09, drift score -3.33, hashtag distance 0.25)."
+    "2 posts between 2026-02-08 and 2026-02-21 had raised results (median 4,726 vs 2,851; scaled score 0.71).",
+    "Last 5 posts differed from earlier topics (embedding distance 0.09, drift score -1.66, hashtag distance 0.25)."
    ]
   },
   {
    "creator_id": "c023",
-   "risk": 0.4776,
+   "risk": 0.0597,
    "fit": 0.0,
    "reasons": [
-    "2 posts between 2026-05-27 and 2026-05-29 had raised results (median 5,206 vs 2,429; scaled score 1.83).",
     "Last 5 posts differed from earlier topics (embedding distance 0.27, drift score -0.52, hashtag distance 0.50).",
+    "2 posts between 2026-05-27 and 2026-05-29 had raised results (median 5,206 vs 2,526; scaled score 1.30).",
     "Longest posting gap was 21.0 days (between 2025-12-30 and 2026-01-20), 2.1x typical gap of 10.0 days."
    ]
   },
   {
    "creator_id": "c024",
-   "risk": 0.6418,
+   "risk": 0.7164,
    "fit": 0.8,
    "reasons": [
-    "Longest posting gap was 33.0 days (between 2026-04-02 and 2026-05-05), 11.0x typical gap of 3.0 days.",
-    "2 posts between 2026-03-06 and 2026-03-08 had raised results (median 59,744 vs 24,620; scaled score 2.02).",
-    "Last 5 posts differed from earlier topics (embedding distance 0.40, drift score 1.40, hashtag distance 0.75)."
+    "Last 5 posts differed from earlier topics (embedding distance 0.40, drift score 1.40, hashtag distance 0.75).",
+    "2 posts between 2026-03-06 and 2026-03-08 had raised results (median 59,744 vs 25,431; scaled score 2.33).",
+    "Longest posting gap was 33.0 days (between 2026-04-02 and 2026-05-05), 11.0x typical gap of 3.0 days."
    ]
   },
   {
    "creator_id": "c025",
-   "risk": 0.1343,
+   "risk": 0.194,
    "fit": 0.0,
    "reasons": [
     "Last 5 posts differed from earlier topics (embedding distance 0.30, drift score 0.56, hashtag distance 0.25).",
-    "2 posts between 2026-09-05 and 2026-09-14 had raised results (median 366 vs 204; scaled score 1.17).",
+    "2 posts between 2026-09-05 and 2026-09-14 had raised results (median 366 vs 218; scaled score 0.88).",
     "Longest posting gap was 27.0 days (between 2026-06-18 and 2026-07-15), 1.9x typical gap of 14.0 days."
    ]
   },
   {
    "creator_id": "c026",
-   "risk": 0.4776,
+   "risk": 0.5522,
    "fit": 0.0,
    "reasons": [
     "Longest posting gap was 48.0 days (between 2025-11-29 and 2026-01-16), 9.6x typical gap of 5.0 days.",
-    "Last 5 posts differed from earlier topics (embedding distance 0.34, drift score 0.59, hashtag distance 0.50).",
-    "2 posts between 2026-09-08 and 2026-09-18 had raised results (median 13,449 vs 5,137; scaled score 1.34)."
+    "2 posts between 2026-06-06 and 2026-06-13 had raised results (median 10,248 vs 4,529; scaled score 2.11).",
+    "Last 5 posts differed from earlier topics (embedding distance 0.34, drift score 0.59, hashtag distance 0.50)."
    ]
   },
   {
    "creator_id": "c027",
-   "risk": 0.3284,
+   "risk": 0.0299,
    "fit": 0.86,
    "reasons": [
-    "2 posts between 2025-11-16 and 2025-11-26 had raised results (median 1,719 vs 961; scaled score 1.60).",
     "Longest posting gap was 24.0 days (between 2026-06-17 and 2026-07-11), 6.0x typical gap of 4.0 days.",
+    "2 posts between 2025-11-16 and 2025-11-26 had raised results (median 1,719 vs 1,020; scaled score 1.25).",
     "Last 5 posts differed from earlier topics (embedding distance 0.06, drift score -0.34, hashtag distance 0.00)."
    ]
   },
   {
    "creator_id": "c028",
-   "risk": 0.8358,
+   "risk": 0.6418,
    "fit": 0.0,
    "reasons": [
-    "2 posts between 2026-08-08 and 2026-08-19 had raised results (median 1,528 vs 520; scaled score 2.42).",
-    "Last 5 posts differed from earlier topics (embedding distance 0.12, drift score -0.75, hashtag distance 0.25).",
+    "2 posts between 2026-08-08 and 2026-08-19 had raised results (median 1,528 vs 590; scaled score 2.49).",
+    "Last 5 posts differed from earlier topics (embedding distance 0.12, drift score -0.60, hashtag distance 0.25).",
     "Longest posting gap was 35.0 days (between 2026-03-17 and 2026-04-21), 3.9x typical gap of 9.0 days."
    ]
   },
   {
    "creator_id": "c029",
-   "risk": 0.4478,
+   "risk": 0.6418,
    "fit": 0.0,
    "reasons": [
-    "3 posts between 2026-02-04 and 2026-02-15 had raised results (median 27,975 vs 13,463; scaled score 1.79).",
-    "Last 5 posts differed from earlier topics (embedding distance 0.09, drift score -0.35, hashtag distance 0.25).",
-    "Longest posting gap was 61.0 days (between 2025-12-05 and 2026-02-04), 5.1x typical gap of 12.0 days."
+    "3 posts between 2026-02-04 and 2026-02-15 had raised results (median 27,975 vs 12,873; scaled score 2.46).",
+    "Longest posting gap was 61.0 days (between 2025-12-05 and 2026-02-04), 5.1x typical gap of 12.0 days.",
+    "Last 5 posts differed from earlier topics (embedding distance 0.09, drift score -0.35, hashtag distance 0.25)."
    ]
   },
   {
    "creator_id": "c030",
-   "risk": 0.0,
+   "risk": 0.0746,
    "fit": 0.89,
    "reasons": [
+    "2 posts between 2026-03-13 and 2026-03-15 had raised results (median 1,785 vs 1,063; scaled score 1.62).",
     "Longest posting gap was 22.0 days (between 2026-06-04 and 2026-06-26), 4.4x typical gap of 5.0 days.",
-    "2 posts between 2026-03-13 and 2026-03-15 had raised results (median 1,785 vs 1,147; scaled score 0.94).",
-    "Last 5 posts differed from earlier topics (embedding distance 0.04, drift score -3.10, hashtag distance 0.00)."
+    "Last 5 posts differed from earlier topics (embedding distance 0.04, drift score -2.84, hashtag distance 0.00)."
    ]
   },
   {
    "creator_id": "c031",
-   "risk": 0.3582,
+   "risk": 0.3433,
    "fit": 0.0,
    "reasons": [
-    "2 posts between 2026-04-21 and 2026-05-02 had raised results (median 976 vs 521; scaled score 1.63).",
     "Last 5 posts differed from earlier topics (embedding distance 0.25, drift score 0.81, hashtag distance 0.50).",
+    "2 posts between 2026-04-21 and 2026-05-02 had raised results (median 976 vs 567; scaled score 1.68).",
     "Longest posting gap was 29.0 days (between 2026-07-04 and 2026-08-02), 4.8x typical gap of 6.0 days."
    ]
   },
   {
    "creator_id": "c032",
-   "risk": 0.7463,
+   "risk": 0.8209,
    "fit": 0.0,
    "reasons": [
-    "Last 5 posts differed from earlier topics (embedding distance 0.46, drift score 2.66, hashtag distance 0.25).",
-    "2 posts between 2026-01-26 and 2026-02-03 had raised results (median 109,150 vs 62,067; scaled score 1.15).",
+    "Last 5 posts differed from earlier topics (embedding distance 0.46, drift score 2.59, hashtag distance 0.25).",
+    "2 posts between 2026-01-26 and 2026-02-03 had raised results (median 109,150 vs 64,868; scaled score 1.17).",
     "Longest posting gap was 26.0 days (between 2026-04-18 and 2026-05-14), 4.3x typical gap of 6.0 days."
    ]
   },
   {
    "creator_id": "c033",
-   "risk": 0.6418,
+   "risk": 0.403,
    "fit": 0.88,
    "reasons": [
-    "Last 5 posts differed from earlier topics (embedding distance 0.24, drift score 2.01, hashtag distance 0.50).",
-    "2 posts between 2026-07-20 and 2026-08-01 had raised results (median 45,947 vs 27,038; scaled score 1.41).",
+    "Last 5 posts differed from earlier topics (embedding distance 0.24, drift score 1.01, hashtag distance 0.50).",
+    "2 posts between 2026-07-20 and 2026-08-01 had raised results (median 45,947 vs 27,923; scaled score 1.63).",
     "Longest posting gap was 14.0 days (between 2026-02-19 and 2026-03-05), 7.0x typical gap of 2.0 days."
    ]
   },
@@ -346,49 +346,49 @@
    "risk": 0.9552,
    "fit": 0.0,
    "reasons": [
-    "2 posts between 2026-06-14 and 2026-06-27 had raised results (median 306 vs 124; scaled score 2.94).",
-    "Last 5 posts differed from earlier topics (embedding distance 0.52, drift score 4.90, hashtag distance 0.25).",
+    "2 posts between 2026-06-14 and 2026-06-27 had raised results (median 306 vs 121; scaled score 3.82).",
+    "Last 5 posts differed from earlier topics (embedding distance 0.52, drift score 3.03, hashtag distance 0.25).",
     "Longest posting gap was 35.0 days (between 2026-02-05 and 2026-03-12), 3.9x typical gap of 9.0 days."
    ]
   },
   {
    "creator_id": "c035",
-   "risk": 0.2388,
+   "risk": 0.2687,
    "fit": 0.0,
    "reasons": [
     "Last 5 posts differed from earlier topics (embedding distance 0.31, drift score 0.79, hashtag distance 0.25).",
-    "3 posts between 2025-12-21 and 2026-01-03 had raised results (median 813 vs 434; scaled score 1.20).",
-    "Longest posting gap was 48.0 days (between last post (2026-08-08) and cutoff (2026-09-25)), 5.3x typical gap of 9.0 days."
+    "Longest posting gap was 48.0 days (between last post (2026-08-08) and cutoff (2026-09-25)), 5.3x typical gap of 9.0 days.",
+    "3 posts between 2025-12-21 and 2026-01-03 had raised results (median 813 vs 417; scaled score 1.44)."
    ]
   },
   {
    "creator_id": "c036",
-   "risk": 0.3582,
+   "risk": 0.6418,
    "fit": 0.9,
    "reasons": [
-    "2 posts between 2026-06-15 and 2026-06-21 had raised results (median 4,198 vs 1,553; scaled score 1.66).",
     "Longest posting gap was 76.0 days (between 2025-11-19 and 2026-02-03), 6.1x typical gap of 12.5 days.",
+    "2 posts between 2026-06-15 and 2026-06-21 had raised results (median 4,198 vs 1,636; scaled score 2.01).",
     "Last 5 posts differed from earlier topics (embedding distance 0.20, drift score -0.90, hashtag distance 0.25)."
    ]
   },
   {
    "creator_id": "c037",
-   "risk": 0.5672,
+   "risk": 0.8209,
    "fit": 0.0,
    "reasons": [
     "Last 5 posts differed from earlier topics (embedding distance 0.62, drift score 1.89, hashtag distance 0.50).",
     "Longest posting gap was 42.0 days (between 2026-01-07 and 2026-02-18), 8.4x typical gap of 5.0 days.",
-    "3 posts between 2026-04-03 and 2026-04-13 had raised results (median 1,434 vs 927; scaled score 0.82)."
+    "3 posts between 2026-08-07 and 2026-08-09 had raised results (median 1,642 vs 925; scaled score 1.58)."
    ]
   },
   {
    "creator_id": "c038",
-   "risk": 0.9254,
+   "risk": 0.6866,
    "fit": 0.0,
    "reasons": [
-    "Last 5 posts differed from earlier topics (embedding distance 0.34, drift score 3.84, hashtag distance 0.25).",
-    "2 posts between 2026-02-01 and 2026-02-07 had raised results (median 6,255 vs 2,412; scaled score 1.55).",
-    "Longest posting gap was 57.0 days (between 2026-07-19 and 2026-09-14), 5.2x typical gap of 11.0 days."
+    "Last 5 posts differed from earlier topics (embedding distance 0.34, drift score 2.20, hashtag distance 0.25).",
+    "Longest posting gap was 57.0 days (between 2026-07-19 and 2026-09-14), 5.2x typical gap of 11.0 days.",
+    "2 posts between 2026-02-01 and 2026-02-07 had raised results (median 6,255 vs 2,958; scaled score 1.12)."
    ]
   },
   {
@@ -396,208 +396,208 @@
    "risk": 0.0299,
    "fit": 0.88,
    "reasons": [
+    "2 posts between 2026-04-29 and 2026-04-30 had raised results (median 671 vs 458; scaled score 1.34).",
     "Longest posting gap was 24.0 days (between 2025-12-22 and 2026-01-15), 6.0x typical gap of 4.0 days.",
-    "3 posts between 2026-01-17 and 2026-01-23 had raised results (median 799 vs 480; scaled score 1.05).",
     "Last 5 posts differed from earlier topics (embedding distance 0.19, drift score -0.94, hashtag distance 0.25)."
    ]
   },
   {
    "creator_id": "c040",
-   "risk": 0.7463,
+   "risk": 0.6269,
    "fit": 0.0,
    "reasons": [
-    "2 posts between 2026-01-31 and 2026-02-01 had raised results (median 968 vs 340; scaled score 2.22).",
-    "Longest posting gap was 14.0 days (between 2025-11-25 and 2025-12-09), 7.0x typical gap of 2.0 days.",
-    "Last 5 posts differed from earlier topics (embedding distance 0.18, drift score -0.13, hashtag distance 0.25)."
+    "2 posts between 2026-08-07 and 2026-08-08 had raised results (median 904 vs 315; scaled score 2.39).",
+    "Last 5 posts differed from earlier topics (embedding distance 0.18, drift score -0.13, hashtag distance 0.25).",
+    "Longest posting gap was 14.0 days (between 2025-11-25 and 2025-12-09), 7.0x typical gap of 2.0 days."
    ]
   },
   {
    "creator_id": "c041",
-   "risk": 0.2836,
+   "risk": 0.4179,
    "fit": 0.0,
    "reasons": [
-    "2 posts between 2026-04-02 and 2026-04-10 had raised results (median 9,716 vs 3,499; scaled score 1.58).",
+    "2 posts between 2025-12-27 and 2026-01-05 had raised results (median 8,313 vs 2,959; scaled score 2.15).",
     "Last 5 posts differed from earlier topics (embedding distance 0.22, drift score 0.35, hashtag distance 0.25).",
     "Longest posting gap was 17.0 days (between 2026-01-06 and 2026-01-23), 4.2x typical gap of 4.0 days."
    ]
   },
   {
    "creator_id": "c042",
-   "risk": 0.8358,
+   "risk": 0.4328,
    "fit": 0.88,
    "reasons": [
-    "2 posts between 2025-12-24 and 2025-12-25 had raised results (median 1,614 vs 769; scaled score 2.35).",
-    "Last 5 posts differed from earlier topics (embedding distance 0.31, drift score 2.45, hashtag distance 0.25).",
+    "Last 5 posts differed from earlier topics (embedding distance 0.31, drift score 1.31, hashtag distance 0.25).",
+    "2 posts between 2025-12-24 and 2025-12-25 had raised results (median 1,614 vs 790; scaled score 1.95).",
     "Longest posting gap was 25.0 days (between 2026-04-17 and 2026-05-12), 5.0x typical gap of 5.0 days."
    ]
   },
   {
    "creator_id": "c043",
-   "risk": 0.2836,
+   "risk": 0.1642,
    "fit": 0.0,
    "reasons": [
     "Longest posting gap was 33.0 days (between 2026-04-05 and 2026-05-08), 8.2x typical gap of 4.0 days.",
     "Last 5 posts differed from earlier topics (embedding distance 0.22, drift score 0.61, hashtag distance 0.25).",
-    "2 posts between 2026-07-04 and 2026-07-11 had raised results (median 79,915 vs 29,386; scaled score 1.23)."
+    "3 posts between 2026-07-02 and 2026-07-11 had raised results (median 75,128 vs 29,099; scaled score 1.66)."
    ]
   },
   {
    "creator_id": "c044",
-   "risk": 0.194,
+   "risk": 0.4776,
    "fit": 0.0,
    "reasons": [
     "Last 5 posts differed from earlier topics (embedding distance 0.42, drift score 0.72, hashtag distance 0.50).",
     "Longest posting gap was 51.0 days (between 2026-02-20 and 2026-04-12), 7.3x typical gap of 7.0 days.",
-    "2 posts between 2026-07-26 and 2026-08-01 had raised results (median 738 vs 410; scaled score 1.06)."
+    "2 posts between 2026-07-26 and 2026-08-01 had raised results (median 738 vs 364; scaled score 1.77)."
    ]
   },
   {
    "creator_id": "c045",
-   "risk": 1.0,
+   "risk": 0.8806,
    "fit": 0.87,
    "reasons": [
-    "Last 5 posts differed from earlier topics (embedding distance 0.43, drift score 5.63, hashtag distance 0.50).",
-    "3 posts between 2026-03-30 and 2026-04-12 had raised results (median 1,415 vs 721; scaled score 1.25).",
-    "Longest posting gap was 56.0 days (between last post (2026-07-31) and cutoff (2026-09-25)), 5.1x typical gap of 11.0 days."
+    "Last 5 posts differed from earlier topics (embedding distance 0.43, drift score 2.82, hashtag distance 0.50).",
+    "Longest posting gap was 56.0 days (between last post (2026-07-31) and cutoff (2026-09-25)), 5.1x typical gap of 11.0 days.",
+    "3 posts between 2026-03-30 and 2026-04-12 had raised results (median 1,415 vs 802; scaled score 1.08)."
    ]
   },
   {
    "creator_id": "c046",
-   "risk": 0.8806,
+   "risk": 0.8955,
    "fit": 0.0,
    "reasons": [
     "Longest posting gap was 62.0 days (between 2026-03-11 and 2026-05-12), 15.5x typical gap of 4.0 days.",
-    "2 posts between 2026-08-10 and 2026-08-14 had raised results (median 11,801 vs 6,405; scaled score 1.58).",
+    "2 posts between 2026-08-10 and 2026-08-14 had raised results (median 11,801 vs 6,191; scaled score 1.83).",
     "Last 5 posts differed from earlier topics (embedding distance 0.20, drift score 0.41, hashtag distance 0.25)."
    ]
   },
   {
    "creator_id": "c047",
-   "risk": 0.7463,
+   "risk": 0.6418,
    "fit": 0.0,
    "reasons": [
-    "2 posts between 2026-01-22 and 2026-01-26 had raised results (median 4,207 vs 1,649; scaled score 2.25).",
+    "2 posts between 2026-01-22 and 2026-01-26 had raised results (median 4,207 vs 1,618; scaled score 2.45).",
     "Last 5 posts differed from earlier topics (embedding distance 0.18, drift score -0.19, hashtag distance 0.25).",
     "Longest posting gap was 23.0 days (between 2025-12-07 and 2025-12-30), 5.8x typical gap of 4.0 days."
    ]
   },
   {
    "creator_id": "c048",
-   "risk": 0.5821,
+   "risk": 0.6418,
    "fit": 0.83,
    "reasons": [
-    "2 posts between 2026-06-26 and 2026-07-03 had raised results (median 276 vs 101; scaled score 2.05).",
+    "2 posts between 2026-06-26 and 2026-07-03 had raised results (median 276 vs 99; scaled score 2.44).",
     "Last 5 posts differed from earlier topics (embedding distance 0.10, drift score -0.50, hashtag distance 0.50).",
     "Longest posting gap was 23.0 days (between 2025-11-12 and 2025-12-05), 4.6x typical gap of 5.0 days."
    ]
   },
   {
    "creator_id": "c049",
-   "risk": 0.2836,
+   "risk": 0.1642,
    "fit": 0.0,
    "reasons": [
-    "2 posts between 2026-05-20 and 2026-05-25 had raised results (median 3,280 vs 1,830; scaled score 1.57).",
     "Last 5 posts differed from earlier topics (embedding distance 0.27, drift score 0.19, hashtag distance 0.50).",
+    "2 posts between 2026-05-20 and 2026-05-25 had raised results (median 3,280 vs 1,778; scaled score 1.62).",
     "Longest posting gap was 19.0 days (between 2026-01-26 and 2026-02-14), 6.3x typical gap of 3.0 days."
    ]
   },
   {
    "creator_id": "c050",
-   "risk": 0.8358,
+   "risk": 0.3881,
    "fit": 0.0,
    "reasons": [
-    "2 posts between 2025-12-07 and 2025-12-09 had raised results (median 43,727 vs 12,232; scaled score 2.35).",
+    "2 posts between 2025-12-07 and 2025-12-09 had raised results (median 43,727 vs 15,892; scaled score 2.12).",
     "Last 5 posts differed from earlier topics (embedding distance 0.20, drift score -0.60, hashtag distance 0.25).",
     "Longest posting gap was 30.0 days (between 2026-05-25 and 2026-06-24), 3.8x typical gap of 8.0 days."
    ]
   },
   {
    "creator_id": "c051",
-   "risk": 0.0597,
+   "risk": 0.0299,
    "fit": 0.85,
    "reasons": [
     "Last 5 posts differed from earlier topics (embedding distance 0.21, drift score 0.01, hashtag distance 0.00).",
-    "2 posts between 2026-01-25 and 2026-01-31 had raised results (median 808 vs 567; scaled score 1.03).",
+    "2 posts between 2026-01-25 and 2026-01-31 had raised results (median 808 vs 585; scaled score 1.08).",
     "Longest posting gap was 22.0 days (between 2025-11-29 and 2025-12-21), 2.2x typical gap of 10.0 days."
    ]
   },
   {
    "creator_id": "c052",
-   "risk": 0.4478,
+   "risk": 0.5821,
    "fit": 0.0,
    "reasons": [
-    "Last 5 posts differed from earlier topics (embedding distance 0.37, drift score 1.33, hashtag distance 0.50).",
-    "2 posts between 2026-01-07 and 2026-01-14 had raised results (median 8,079 vs 4,048; scaled score 1.24).",
+    "Last 5 posts differed from earlier topics (embedding distance 0.37, drift score 1.14, hashtag distance 0.50).",
+    "2 posts between 2026-01-07 and 2026-01-14 had raised results (median 8,079 vs 3,880; scaled score 1.48).",
     "Longest posting gap was 31.0 days (between 2026-03-27 and 2026-04-27), 5.2x typical gap of 6.0 days."
    ]
   },
   {
    "creator_id": "c053",
-   "risk": 0.8806,
+   "risk": 0.6418,
    "fit": 0.0,
    "reasons": [
-    "Last 5 posts differed from earlier topics (embedding distance 0.33, drift score 3.68, hashtag distance 0.25).",
-    "2 posts between 2026-04-21 and 2026-04-27 had raised results (median 19,293 vs 10,015; scaled score 1.69).",
+    "Last 5 posts differed from earlier topics (embedding distance 0.33, drift score 2.06, hashtag distance 0.25).",
+    "2 posts between 2026-09-04 and 2026-09-05 had raised results (median 17,271 vs 9,436; scaled score 2.01).",
     "Longest posting gap was 31.0 days (between 2026-07-14 and 2026-08-14), 6.2x typical gap of 5.0 days."
    ]
   },
   {
    "creator_id": "c054",
-   "risk": 0.8358,
+   "risk": 0.9403,
    "fit": 0.84,
    "reasons": [
     "Longest posting gap was 89.0 days (between 2026-01-03 and 2026-04-02), 14.8x typical gap of 6.0 days.",
     "Last 5 posts differed from earlier topics (embedding distance 0.42, drift score 1.80, hashtag distance 0.25).",
-    "2 posts between 2026-08-05 and 2026-08-11 had raised results (median 59,676 vs 27,926; scaled score 1.16)."
+    "3 posts between 2025-12-09 and 2025-12-13 had raised results (median 41,872 vs 22,332; scaled score 1.41)."
    ]
   },
   {
    "creator_id": "c055",
-   "risk": 0.1045,
+   "risk": 0.2836,
    "fit": 0.0,
    "reasons": [
     "Longest posting gap was 48.0 days (between 2026-05-08 and 2026-06-25), 6.9x typical gap of 7.0 days.",
-    "2 posts between 2026-02-12 and 2026-02-17 had raised results (median 93,671 vs 51,330; scaled score 1.26).",
+    "2 posts between 2026-02-12 and 2026-02-17 had raised results (median 93,671 vs 48,747; scaled score 1.83).",
     "Last 5 posts differed from earlier topics (embedding distance 0.26, drift score -0.29, hashtag distance 0.50)."
    ]
   },
   {
    "creator_id": "c056",
-   "risk": 0.9552,
+   "risk": 0.8358,
    "fit": 0.0,
    "reasons": [
-    "Last 5 posts differed from earlier topics (embedding distance 0.34, drift score 5.33, hashtag distance 0.50).",
-    "2 posts between 2026-06-20 and 2026-06-24 had raised results (median 5,977 vs 1,821; scaled score 1.44).",
+    "Last 5 posts differed from earlier topics (embedding distance 0.34, drift score 2.66, hashtag distance 0.50).",
+    "2 posts between 2026-06-20 and 2026-06-24 had raised results (median 5,977 vs 1,864; scaled score 1.67).",
     "Longest posting gap was 35.0 days (between 2026-01-13 and 2026-02-17), 5.8x typical gap of 6.0 days."
    ]
   },
   {
    "creator_id": "c057",
-   "risk": 0.7463,
+   "risk": 0.7761,
    "fit": 0.87,
    "reasons": [
     "Longest posting gap was 60.0 days (between 2025-11-16 and 2026-01-15), 12.0x typical gap of 5.0 days.",
-    "2 posts between 2026-04-23 and 2026-04-25 had raised results (median 35,132 vs 15,106; scaled score 1.55).",
+    "2 posts between 2026-04-23 and 2026-04-25 had raised results (median 35,132 vs 15,707; scaled score 1.75).",
     "Last 5 posts differed from earlier topics (embedding distance 0.23, drift score -0.21, hashtag distance 0.25)."
    ]
   },
   {
    "creator_id": "c058",
-   "risk": 0.4478,
+   "risk": 0.209,
    "fit": 0.0,
    "reasons": [
     "Longest posting gap was 28.0 days (between 2025-11-07 and 2025-12-05), 9.3x typical gap of 3.0 days.",
     "Last 5 posts differed from earlier topics (embedding distance 0.19, drift score -0.19, hashtag distance 0.25).",
-    "3 posts between 2026-08-05 and 2026-08-09 had raised results (median 400 vs 213; scaled score 1.22)."
+    "3 posts between 2026-08-05 and 2026-08-09 had raised results (median 400 vs 213; scaled score 1.20)."
    ]
   },
   {
    "creator_id": "c059",
-   "risk": 0.5821,
+   "risk": 0.0746,
    "fit": 0.0,
    "reasons": [
-    "2 posts between 2025-12-07 and 2025-12-13 had raised results (median 13,798 vs 7,251; scaled score 2.10).",
     "Last 5 posts differed from earlier topics (embedding distance 0.16, drift score 0.26, hashtag distance 0.25).",
+    "2 posts between 2025-12-07 and 2025-12-13 had raised results (median 13,798 vs 7,204; scaled score 1.58).",
     "Longest posting gap was 25.0 days (between 2026-06-05 and 2026-06-30), 5.0x typical gap of 5.0 days."
    ]
   },
@@ -606,79 +606,79 @@
    "risk": 1.0,
    "fit": 0.82,
    "reasons": [
-    "2 posts between 2026-05-08 and 2026-05-12 had raised results (median 892 vs 303; scaled score 3.21).",
+    "2 posts between 2026-05-08 and 2026-05-12 had raised results (median 892 vs 282; scaled score 5.23).",
     "Last 5 posts differed from earlier topics (embedding distance 0.61, drift score 3.14, hashtag distance 0.50).",
     "Longest posting gap was 44.0 days (between 2025-12-14 and 2026-01-27), 6.3x typical gap of 7.0 days."
    ]
   },
   {
    "creator_id": "c061",
-   "risk": 0.9552,
+   "risk": 0.8358,
    "fit": 0.0,
    "reasons": [
-    "Last 5 posts differed from earlier topics (embedding distance 0.41, drift score 5.63, hashtag distance 0.25).",
+    "Last 5 posts differed from earlier topics (embedding distance 0.41, drift score 2.82, hashtag distance 0.25).",
     "Longest posting gap was 61.0 days (between 2026-06-10 and 2026-08-10), 4.9x typical gap of 12.5 days.",
-    "2 posts between 2026-08-10 and 2026-08-18 had raised results (median 667 vs 364; scaled score 0.83)."
+    "2 posts between 2026-08-10 and 2026-08-18 had raised results (median 667 vs 364; scaled score 0.80)."
    ]
   },
   {
    "creator_id": "c062",
-   "risk": 0.8806,
+   "risk": 0.7313,
    "fit": 0.0,
    "reasons": [
-    "2 posts between 2026-05-02 and 2026-05-09 had raised results (median 11,479 vs 4,231; scaled score 2.55).",
+    "2 posts between 2026-05-02 and 2026-05-09 had raised results (median 11,479 vs 4,231; scaled score 2.67).",
     "Longest posting gap was 46.0 days (between last post (2026-08-10) and cutoff (2026-09-25)), 11.5x typical gap of 4.0 days.",
-    "Last 5 posts differed from earlier topics (embedding distance 0.08, drift score -1.48, hashtag distance 0.25)."
+    "Last 5 posts differed from earlier topics (embedding distance 0.08, drift score -1.44, hashtag distance 0.25)."
    ]
   },
   {
    "creator_id": "c063",
-   "risk": 0.1045,
+   "risk": 0.1194,
    "fit": 0.87,
    "reasons": [
+    "2 posts between 2026-05-01 and 2026-05-06 had raised results (median 87 vs 47; scaled score 1.73).",
     "Longest posting gap was 36.0 days (between 2026-05-24 and 2026-06-29), 7.2x typical gap of 5.0 days.",
-    "Last 5 posts differed from earlier topics (embedding distance 0.18, drift score 0.01, hashtag distance 0.50).",
-    "2 posts between 2025-12-20 and 2025-12-31 had raised results (median 133 vs 50; scaled score 1.19)."
+    "Last 5 posts differed from earlier topics (embedding distance 0.18, drift score 0.01, hashtag distance 0.50)."
    ]
   },
   {
    "creator_id": "c064",
-   "risk": 0.6716,
+   "risk": 0.5373,
    "fit": 0.0,
    "reasons": [
-    "3 posts between 2026-07-08 and 2026-07-15 had raised results (median 4,051 vs 1,341; scaled score 2.17).",
+    "3 posts between 2026-07-08 and 2026-07-15 had raised results (median 4,051 vs 1,383; scaled score 2.30).",
     "Longest posting gap was 23.0 days (between 2026-05-04 and 2026-05-27), 7.7x typical gap of 3.0 days.",
-    "Last 5 posts differed from earlier topics (embedding distance 0.18, drift score -0.56, hashtag distance 0.25)."
+    "Last 5 posts differed from earlier topics (embedding distance 0.18, drift score -0.45, hashtag distance 0.25)."
    ]
   },
   {
    "creator_id": "c065",
-   "risk": 0.209,
+   "risk": 0.1045,
    "fit": 0.0,
    "reasons": [
-    "2 posts between 2026-07-25 and 2026-08-01 had raised results (median 52,087 vs 24,139; scaled score 1.52).",
-    "Last 5 posts differed from earlier topics (embedding distance 0.27, drift score 0.36, hashtag distance 0.25).",
+    "Last 5 posts differed from earlier topics (embedding distance 0.27, drift score 0.33, hashtag distance 0.25).",
+    "2 posts between 2026-07-25 and 2026-08-01 had raised results (median 52,087 vs 28,304; scaled score 1.11).",
     "Longest posting gap was 20.0 days (between 2026-04-12 and 2026-05-02), 3.1x typical gap of 6.5 days."
    ]
   },
   {
    "creator_id": "c066",
-   "risk": 0.1642,
+   "risk": 0.3134,
    "fit": 0.88,
    "reasons": [
-    "2 posts between 2026-03-15 and 2026-03-26 had raised results (median 355 vs 135; scaled score 1.46).",
+    "2 posts between 2026-03-15 and 2026-03-26 had raised results (median 355 vs 127; scaled score 2.02).",
     "Longest posting gap was 22.0 days (between 2026-07-19 and 2026-08-10), 5.5x typical gap of 4.0 days.",
-    "Last 5 posts differed from earlier topics (embedding distance 0.02, drift score -1.61, hashtag distance 0.00)."
+    "Last 5 posts differed from earlier topics (embedding distance 0.02, drift score -1.39, hashtag distance 0.00)."
    ]
   },
   {
    "creator_id": "c067",
-   "risk": 0.5224,
+   "risk": 0.9104,
    "fit": 0.0,
    "reasons": [
-    "Longest posting gap was 20.0 days (between 2026-02-23 and 2026-03-15), 10.0x typical gap of 2.0 days.",
+    "2 posts between 2025-11-15 and 2025-11-16 had raised results (median 28,717 vs 14,650; scaled score 3.35).",
     "Last 5 posts differed from earlier topics (embedding distance 0.30, drift score 0.67, hashtag distance 0.50).",
-    "2 posts between 2026-05-02 and 2026-05-07 had raised results (median 30,031 vs 13,884; scaled score 1.18)."
+    "Longest posting gap was 20.0 days (between 2026-02-23 and 2026-03-15), 10.0x typical gap of 2.0 days."
    ]
   },
   {
@@ -686,729 +686,729 @@
    "risk": 0.7015,
    "fit": 0.0,
    "reasons": [
-    "Last 5 posts differed from earlier topics (embedding distance 0.36, drift score 2.38, hashtag distance 0.25).",
-    "Longest posting gap was 37.0 days (between 2026-05-17 and 2026-06-23), 6.7x typical gap of 5.5 days.",
-    "2 posts between 2026-08-22 and 2026-08-23 had raised results (median 6,173 vs 2,944; scaled score 1.19)."
+    "2 posts between 2026-08-22 and 2026-08-23 had raised results (median 6,173 vs 2,301; scaled score 2.60).",
+    "Last 5 posts differed from earlier topics (embedding distance 0.36, drift score 1.86, hashtag distance 0.25).",
+    "Longest posting gap was 37.0 days (between 2026-05-17 and 2026-06-23), 6.7x typical gap of 5.5 days."
    ]
   },
   {
    "creator_id": "c069",
-   "risk": 0.403,
+   "risk": 0.2537,
    "fit": 0.83,
    "reasons": [
+    "Last 5 posts differed from earlier topics (embedding distance 0.20, drift score 0.93, hashtag distance 0.25).",
     "Longest posting gap was 18.0 days (between 2026-03-04 and 2026-03-22), 9.0x typical gap of 2.0 days.",
-    "Last 5 posts differed from earlier topics (embedding distance 0.20, drift score 1.17, hashtag distance 0.25).",
-    "2 posts between 2025-11-03 and 2025-11-09 had raised results (median 13,012 vs 5,607; scaled score 1.37)."
+    "2 posts between 2025-11-03 and 2025-11-09 had raised results (median 13,012 vs 5,626; scaled score 1.42)."
    ]
   },
   {
    "creator_id": "c070",
-   "risk": 0.5821,
+   "risk": 0.6716,
    "fit": 0.0,
    "reasons": [
-    "Last 5 posts differed from earlier topics (embedding distance 0.32, drift score 1.99, hashtag distance 0.75).",
-    "Longest posting gap was 25.0 days (between 2026-01-17 and 2026-02-11), 6.2x typical gap of 4.0 days.",
-    "2 posts between 2026-05-07 and 2026-05-08 had raised results (median 8,677 vs 4,280; scaled score 1.19)."
+    "Last 5 posts differed from earlier topics (embedding distance 0.32, drift score 1.41, hashtag distance 0.75).",
+    "2 posts between 2026-05-07 and 2026-05-08 had raised results (median 8,677 vs 4,375; scaled score 1.42).",
+    "Longest posting gap was 25.0 days (between 2026-01-17 and 2026-02-11), 6.2x typical gap of 4.0 days."
    ]
   },
   {
    "creator_id": "c071",
-   "risk": 0.791,
+   "risk": 0.4776,
    "fit": 0.0,
    "reasons": [
+    "Last 5 posts differed from earlier topics (embedding distance 0.33, drift score 1.34, hashtag distance 0.25).",
     "Longest posting gap was 13.0 days (between 2026-06-18 and 2026-07-01), 13.0x typical gap of 1.0 days.",
-    "2 posts between 2025-11-15 and 2025-11-16 had raised results (median 1,087 vs 355; scaled score 1.79).",
-    "Last 5 posts differed from earlier topics (embedding distance 0.33, drift score 1.34, hashtag distance 0.25)."
+    "2 posts between 2025-11-15 and 2025-11-16 had raised results (median 1,087 vs 381; scaled score 1.83)."
    ]
   },
   {
    "creator_id": "c072",
-   "risk": 0.5672,
+   "risk": 0.3284,
    "fit": 0.85,
    "reasons": [
-    "Longest posting gap was 21.0 days (between 2026-07-14 and 2026-08-04), 10.5x typical gap of 2.0 days.",
     "Last 5 posts differed from earlier topics (embedding distance 0.32, drift score 0.60, hashtag distance 0.50).",
-    "2 posts between 2026-01-18 and 2026-01-19 had raised results (median 25,849 vs 12,295; scaled score 1.33)."
+    "Longest posting gap was 21.0 days (between 2026-07-14 and 2026-08-04), 10.5x typical gap of 2.0 days.",
+    "2 posts between 2026-01-18 and 2026-01-19 had raised results (median 25,849 vs 12,012; scaled score 1.49)."
    ]
   },
   {
    "creator_id": "c073",
-   "risk": 0.0,
+   "risk": 0.0149,
    "fit": 0.0,
    "reasons": [
     "Longest posting gap was 39.0 days (between 2026-04-21 and 2026-05-30), 4.1x typical gap of 9.5 days.",
-    "Last 5 posts differed from earlier topics (embedding distance 0.02, drift score -1.44, hashtag distance 0.00).",
-    "2 posts between 2026-05-30 and 2026-06-05 had raised results (median 295 vs 205; scaled score 0.68)."
+    "2 posts between 2026-05-30 and 2026-06-05 had raised results (median 295 vs 195; scaled score 0.91).",
+    "Last 5 posts differed from earlier topics (embedding distance 0.02, drift score -1.44, hashtag distance 0.00)."
    ]
   },
   {
    "creator_id": "c074",
-   "risk": 0.5224,
+   "risk": 0.5075,
    "fit": 0.0,
    "reasons": [
+    "2 posts between 2026-01-25 and 2026-01-26 had raised results (median 12,786 vs 6,765; scaled score 2.26).",
     "Longest posting gap was 29.0 days (between 2026-01-29 and 2026-02-27), 9.7x typical gap of 3.0 days.",
-    "Last 5 posts differed from earlier topics (embedding distance 0.21, drift score 0.57, hashtag distance 0.25).",
-    "2 posts between 2026-08-01 and 2026-08-02 had raised results (median 12,042 vs 6,485; scaled score 1.01)."
+    "Last 5 posts differed from earlier topics (embedding distance 0.21, drift score 0.49, hashtag distance 0.25)."
    ]
   },
   {
    "creator_id": "c075",
-   "risk": 0.9254,
+   "risk": 0.8209,
    "fit": 0.8,
    "reasons": [
-    "2 posts between 2026-01-29 and 2026-01-30 had raised results (median 292 vs 128; scaled score 2.60).",
+    "2 posts between 2026-01-29 and 2026-01-30 had raised results (median 292 vs 122; scaled score 2.86).",
     "Last 5 posts differed from earlier topics (embedding distance 0.46, drift score 1.71, hashtag distance 0.50).",
     "Longest posting gap was 41.0 days (between 2025-12-19 and 2026-01-29), 6.8x typical gap of 6.0 days."
    ]
   },
   {
    "creator_id": "c076",
-   "risk": 0.403,
+   "risk": 0.1791,
    "fit": 0.0,
    "reasons": [
-    "Longest posting gap was 18.0 days (between 2025-12-10 and 2025-12-28), 9.0x typical gap of 2.0 days.",
-    "2 posts between 2026-06-01 and 2026-06-04 had raised results (median 2,349 vs 965; scaled score 1.60).",
-    "Last 5 posts differed from earlier topics (embedding distance 0.26, drift score 0.23, hashtag distance 0.25)."
+    "2 posts between 2026-06-01 and 2026-06-04 had raised results (median 2,349 vs 925; scaled score 1.81).",
+    "Last 5 posts differed from earlier topics (embedding distance 0.26, drift score 0.23, hashtag distance 0.25).",
+    "Longest posting gap was 18.0 days (between 2025-12-10 and 2025-12-28), 9.0x typical gap of 2.0 days."
    ]
   },
   {
    "creator_id": "c077",
-   "risk": 0.2388,
+   "risk": 0.4179,
    "fit": 0.0,
    "reasons": [
     "Last 5 posts differed from earlier topics (embedding distance 0.36, drift score 0.82, hashtag distance 0.50).",
-    "3 posts between 2026-08-01 and 2026-08-03 had raised results (median 412 vs 228; scaled score 1.50).",
-    "Longest posting gap was 36.0 days (between 2026-06-26 and 2026-08-01), 7.2x typical gap of 5.0 days."
+    "Longest posting gap was 36.0 days (between 2026-06-26 and 2026-08-01), 7.2x typical gap of 5.0 days.",
+    "3 posts between 2026-08-01 and 2026-08-03 had raised results (median 412 vs 240; scaled score 1.59)."
    ]
   },
   {
    "creator_id": "c078",
-   "risk": 0.8358,
+   "risk": 0.597,
    "fit": 0.83,
    "reasons": [
-    "2 posts between 2025-12-27 and 2026-01-03 had raised results (median 5,143 vs 1,898; scaled score 2.53).",
     "Last 5 posts differed from earlier topics (embedding distance 0.38, drift score 1.56, hashtag distance 0.25).",
-    "Longest posting gap was 51.0 days (between 2026-05-06 and 2026-06-26), 6.8x typical gap of 7.5 days."
+    "Longest posting gap was 51.0 days (between 2026-05-06 and 2026-06-26), 6.8x typical gap of 7.5 days.",
+    "2 posts between 2026-06-26 and 2026-07-05 had raised results (median 3,374 vs 1,791; scaled score 1.53)."
    ]
   },
   {
    "creator_id": "c079",
-   "risk": 0.0149,
+   "risk": 0.0299,
    "fit": 0.0,
    "reasons": [
+    "2 posts between 2026-04-19 and 2026-04-26 had raised results (median 1,859 vs 962; scaled score 1.40).",
     "Last 5 posts differed from earlier topics (embedding distance 0.17, drift score -0.36, hashtag distance 0.25).",
-    "2 posts between 2026-04-19 and 2026-04-26 had raised results (median 1,859 vs 997; scaled score 1.09).",
     "Longest posting gap was 38.0 days (between 2026-02-05 and 2026-03-15), 4.2x typical gap of 9.0 days."
    ]
   },
   {
    "creator_id": "c080",
-   "risk": 0.1194,
+   "risk": 0.0149,
    "fit": 0.0,
    "reasons": [
-    "3 posts between 2026-01-04 and 2026-01-13 had raised results (median 5,413 vs 2,826; scaled score 1.36).",
-    "Longest posting gap was 16.0 days (between 2026-07-21 and 2026-08-06), 5.3x typical gap of 3.0 days.",
-    "Last 5 posts differed from earlier topics (embedding distance 0.11, drift score -0.36, hashtag distance 0.00)."
+    "3 posts between 2026-01-04 and 2026-01-13 had raised results (median 5,413 vs 3,240; scaled score 1.18).",
+    "Last 5 posts differed from earlier topics (embedding distance 0.11, drift score -0.19, hashtag distance 0.00).",
+    "Longest posting gap was 16.0 days (between 2026-07-21 and 2026-08-06), 5.3x typical gap of 3.0 days."
    ]
   },
   {
    "creator_id": "c081",
-   "risk": 0.1642,
+   "risk": 0.2239,
    "fit": 0.84,
    "reasons": [
     "Last 5 posts differed from earlier topics (embedding distance 0.29, drift score 0.68, hashtag distance 0.25).",
     "Longest posting gap was 41.0 days (between 2025-11-13 and 2025-12-24), 6.3x typical gap of 6.5 days.",
-    "2 posts between 2026-07-19 and 2026-07-26 had raised results (median 201 vs 133; scaled score 0.98)."
+    "2 posts between 2026-07-19 and 2026-07-26 had raised results (median 201 vs 138; scaled score 1.29)."
    ]
   },
   {
    "creator_id": "c082",
-   "risk": 0.791,
+   "risk": 0.5672,
    "fit": 0.0,
    "reasons": [
-    "Last 5 posts differed from earlier topics (embedding distance 0.25, drift score 2.75, hashtag distance 0.50).",
-    "2 posts between 2025-11-08 and 2025-11-09 had raised results (median 19,303 vs 9,195; scaled score 1.25).",
+    "Last 5 posts differed from earlier topics (embedding distance 0.25, drift score 1.38, hashtag distance 0.50).",
+    "3 posts between 2026-07-01 and 2026-07-09 had raised results (median 16,667 vs 9,047; scaled score 1.24).",
     "Longest posting gap was 12.0 days (between 2026-06-08 and 2026-06-20), 6.0x typical gap of 2.0 days."
    ]
   },
   {
    "creator_id": "c083",
-   "risk": 0.1045,
+   "risk": 0.5522,
    "fit": 0.0,
    "reasons": [
     "Longest posting gap was 48.0 days (between 2026-01-09 and 2026-02-26), 6.9x typical gap of 7.0 days.",
-    "2 posts between 2026-03-13 and 2026-03-27 had raised results (median 3,282 vs 2,200; scaled score 1.08).",
+    "2 posts between 2026-07-18 and 2026-07-19 had raised results (median 2,200 vs 1,600; scaled score 1.25).",
     "Last 5 posts differed from earlier topics (embedding distance 0.25, drift score -0.91, hashtag distance 0.25)."
    ]
   },
   {
    "creator_id": "c084",
-   "risk": 0.8358,
+   "risk": 0.806,
    "fit": 0.89,
    "reasons": [
-    "Last 5 posts differed from earlier topics (embedding distance 0.44, drift score 3.38, hashtag distance 0.25).",
-    "2 posts between 2026-03-08 and 2026-03-11 had raised results (median 8,140 vs 4,218; scaled score 1.31).",
-    "Longest posting gap was 38.0 days (between 2026-07-05 and 2026-08-12), 5.8x typical gap of 6.5 days."
+    "Last 5 posts differed from earlier topics (embedding distance 0.44, drift score 2.46, hashtag distance 0.25).",
+    "Longest posting gap was 38.0 days (between 2026-07-05 and 2026-08-12), 5.8x typical gap of 6.5 days.",
+    "2 posts between 2026-04-15 and 2026-04-16 had raised results (median 8,213 vs 4,448; scaled score 1.42)."
    ]
   },
   {
    "creator_id": "c085",
-   "risk": 0.791,
+   "risk": 0.8358,
    "fit": 0.0,
    "reasons": [
     "Longest posting gap was 65.0 days (between 2026-03-25 and 2026-05-29), 13.0x typical gap of 5.0 days.",
-    "2 posts between 2026-08-16 and 2026-08-20 had raised results (median 5,338 vs 1,937; scaled score 2.22).",
-    "Last 5 posts differed from earlier topics (embedding distance 0.05, drift score -1.68, hashtag distance 0.25)."
+    "4 posts between 2026-03-08 and 2026-03-19 had raised results (median 3,421 vs 1,758; scaled score 2.04).",
+    "Last 5 posts differed from earlier topics (embedding distance 0.05, drift score -0.92, hashtag distance 0.25)."
    ]
   },
   {
    "creator_id": "c086",
-   "risk": 0.1642,
+   "risk": 0.0448,
    "fit": 0.0,
    "reasons": [
     "Longest posting gap was 22.0 days (between 2026-04-09 and 2026-05-01), 7.3x typical gap of 3.0 days.",
-    "Last 5 posts differed from earlier topics (embedding distance 0.25, drift score -0.28, hashtag distance 0.25).",
-    "2 posts between 2026-02-12 and 2026-02-16 had raised results (median 1,502 vs 950; scaled score 1.17)."
+    "Last 5 posts differed from earlier topics (embedding distance 0.25, drift score -0.26, hashtag distance 0.25).",
+    "2 posts between 2026-02-12 and 2026-02-16 had raised results (median 1,502 vs 965; scaled score 1.24)."
    ]
   },
   {
    "creator_id": "c087",
-   "risk": 0.1642,
+   "risk": 0.1791,
    "fit": 0.85,
    "reasons": [
     "Last 5 posts differed from earlier topics (embedding distance 0.23, drift score 0.64, hashtag distance 0.25).",
-    "Longest posting gap was 40.0 days (between 2026-06-14 and 2026-07-24), 5.0x typical gap of 8.0 days.",
-    "2 posts between 2026-06-06 and 2026-06-07 had raised results (median 16,521 vs 10,071; scaled score 1.07)."
+    "2 posts between 2026-06-06 and 2026-06-07 had raised results (median 16,521 vs 9,331; scaled score 1.42).",
+    "Longest posting gap was 40.0 days (between 2026-06-14 and 2026-07-24), 5.0x typical gap of 8.0 days."
    ]
   },
   {
    "creator_id": "c088",
-   "risk": 0.3134,
+   "risk": 0.4925,
    "fit": 0.0,
    "reasons": [
+    "2 posts between 2026-08-15 and 2026-08-20 had raised results (median 876 vs 464; scaled score 2.24).",
     "Longest posting gap was 26.0 days (between 2026-04-08 and 2026-05-04), 8.7x typical gap of 3.0 days.",
-    "2 posts between 2026-08-15 and 2026-08-20 had raised results (median 876 vs 464; scaled score 1.28).",
     "Last 5 posts differed from earlier topics (embedding distance 0.23, drift score -0.25, hashtag distance 0.50)."
    ]
   },
   {
    "creator_id": "c089",
-   "risk": 0.194,
+   "risk": 0.2985,
    "fit": 0.0,
    "reasons": [
     "Longest posting gap was 42.0 days (between 2026-06-24 and 2026-08-05), 7.6x typical gap of 5.5 days.",
-    "2 posts between 2025-12-14 and 2025-12-27 had raised results (median 466 vs 181; scaled score 1.20).",
-    "Last 5 posts differed from earlier topics (embedding distance 0.17, drift score -2.02, hashtag distance 0.00)."
+    "2 posts between 2025-12-14 and 2025-12-27 had raised results (median 466 vs 147; scaled score 1.68).",
+    "Last 5 posts differed from earlier topics (embedding distance 0.17, drift score -1.38, hashtag distance 0.00)."
    ]
   },
   {
    "creator_id": "c090",
-   "risk": 1.0,
+   "risk": 0.8358,
    "fit": 0.84,
    "reasons": [
-    "2 posts between 2026-08-16 and 2026-08-24 had raised results (median 4,438 vs 1,588; scaled score 2.97).",
-    "Last 5 posts differed from earlier topics (embedding distance 0.27, drift score 1.42, hashtag distance 0.50).",
-    "Longest posting gap was 56.0 days (between 2026-03-31 and 2026-05-26), 7.5x typical gap of 7.5 days."
+    "2 posts between 2026-08-16 and 2026-08-24 had raised results (median 4,438 vs 1,580; scaled score 2.92).",
+    "Longest posting gap was 56.0 days (between 2026-03-31 and 2026-05-26), 7.5x typical gap of 7.5 days.",
+    "Last 5 posts differed from earlier topics (embedding distance 0.27, drift score 0.71, hashtag distance 0.50)."
    ]
   },
   {
    "creator_id": "c091",
-   "risk": 0.3582,
+   "risk": 0.5224,
    "fit": 0.0,
    "reasons": [
     "Last 5 posts differed from earlier topics (embedding distance 0.35, drift score 1.14, hashtag distance 0.50).",
     "Longest posting gap was 47.0 days (between 2026-05-15 and 2026-07-01), 7.8x typical gap of 6.0 days.",
-    "2 posts between 2026-09-13 and 2026-09-19 had raised results (median 210 vs 100; scaled score 0.85)."
+    "2 posts between 2026-09-13 and 2026-09-19 had raised results (median 210 vs 95; scaled score 1.47)."
    ]
   },
   {
    "creator_id": "c092",
-   "risk": 0.403,
+   "risk": 0.7164,
    "fit": 0.0,
    "reasons": [
-    "2 posts between 2026-07-18 and 2026-07-28 had raised results (median 3,562 vs 1,543; scaled score 1.72).",
+    "2 posts between 2026-07-18 and 2026-07-28 had raised results (median 3,562 vs 1,365; scaled score 2.63).",
     "Longest posting gap was 49.0 days (between 2026-04-21 and 2026-06-09), 5.2x typical gap of 9.5 days.",
     "Last 5 posts differed from earlier topics (embedding distance 0.16, drift score -0.67, hashtag distance 0.25)."
    ]
   },
   {
    "creator_id": "c093",
-   "risk": 0.6418,
+   "risk": 0.5075,
    "fit": 0.85,
    "reasons": [
-    "Last 5 posts differed from earlier topics (embedding distance 0.25, drift score 2.07, hashtag distance 0.50).",
-    "Longest posting gap was 16.0 days (between 2026-07-15 and 2026-07-31), 8.0x typical gap of 2.0 days.",
-    "2 posts between 2026-07-14 and 2026-07-15 had raised results (median 5,495 vs 1,802; scaled score 1.52)."
+    "Last 5 posts differed from earlier topics (embedding distance 0.25, drift score 1.29, hashtag distance 0.50).",
+    "2 posts between 2026-07-14 and 2026-07-15 had raised results (median 5,495 vs 1,828; scaled score 2.23).",
+    "Longest posting gap was 16.0 days (between 2026-07-15 and 2026-07-31), 8.0x typical gap of 2.0 days."
    ]
   },
   {
    "creator_id": "c094",
-   "risk": 0.7463,
+   "risk": 0.9403,
    "fit": 0.0,
    "reasons": [
-    "2 posts between 2026-02-21 and 2026-02-25 had raised results (median 18,165 vs 4,682; scaled score 2.25).",
+    "2 posts between 2026-02-21 and 2026-02-25 had raised results (median 18,165 vs 4,376; scaled score 3.65).",
     "Last 5 posts differed from earlier topics (embedding distance 0.41, drift score 1.15, hashtag distance 0.25).",
     "Longest posting gap was 23.0 days (between 2025-12-02 and 2025-12-25), 7.7x typical gap of 3.0 days."
    ]
   },
   {
    "creator_id": "c095",
-   "risk": 0.5672,
+   "risk": 0.4478,
    "fit": 0.0,
    "reasons": [
-    "2 posts between 2026-03-09 and 2026-03-14 had raised results (median 4,715 vs 1,537; scaled score 1.95).",
+    "2 posts between 2026-03-09 and 2026-03-14 had raised results (median 4,715 vs 1,591; scaled score 2.17).",
     "Longest posting gap was 25.0 days (between 2026-04-26 and 2026-05-21), 8.3x typical gap of 3.0 days.",
-    "Last 5 posts differed from earlier topics (embedding distance 0.25, drift score -0.09, hashtag distance 0.25)."
+    "Last 5 posts differed from earlier topics (embedding distance 0.25, drift score -0.08, hashtag distance 0.25)."
    ]
   },
   {
    "creator_id": "c096",
-   "risk": 0.5672,
+   "risk": 0.4776,
    "fit": 0.9,
    "reasons": [
-    "Last 5 posts differed from earlier topics (embedding distance 0.30, drift score 1.89, hashtag distance 0.25).",
-    "2 posts between 2026-07-09 and 2026-07-14 had raised results (median 48,637 vs 31,936; scaled score 1.08).",
-    "Longest posting gap was 27.0 days (between 2025-12-11 and 2026-01-07), 4.5x typical gap of 6.0 days."
+    "Last 5 posts differed from earlier topics (embedding distance 0.30, drift score 1.40, hashtag distance 0.25).",
+    "Longest posting gap was 27.0 days (between 2025-12-11 and 2026-01-07), 4.5x typical gap of 6.0 days.",
+    "2 posts between 2026-07-09 and 2026-07-14 had raised results (median 48,637 vs 35,106; scaled score 0.72)."
    ]
   },
   {
    "creator_id": "c097",
-   "risk": 0.1493,
+   "risk": 0.3134,
    "fit": 0.0,
    "reasons": [
-    "3 posts between 2026-05-26 and 2026-05-28 had raised results (median 3,424 vs 1,541; scaled score 1.39).",
+    "2 posts between 2026-05-07 and 2026-05-08 had raised results (median 4,321 vs 1,433; scaled score 2.02).",
     "Longest posting gap was 17.0 days (between 2026-01-27 and 2026-02-13), 6.8x typical gap of 2.5 days.",
     "Last 5 posts differed from earlier topics (embedding distance 0.17, drift score -0.22, hashtag distance 0.25)."
    ]
   },
   {
    "creator_id": "c098",
-   "risk": 0.4776,
+   "risk": 0.3433,
    "fit": 0.0,
    "reasons": [
-    "2 posts between 2026-02-10 and 2026-02-22 had raised results (median 29,044 vs 11,566; scaled score 1.80).",
+    "2 posts between 2026-02-10 and 2026-02-22 had raised results (median 29,044 vs 11,108; scaled score 2.06).",
     "Longest posting gap was 34.0 days (between 2025-12-08 and 2026-01-11), 4.5x typical gap of 7.5 days.",
-    "Last 5 posts differed from earlier topics (embedding distance 0.09, drift score -0.71, hashtag distance 0.25)."
+    "Last 5 posts differed from earlier topics (embedding distance 0.09, drift score -0.70, hashtag distance 0.25)."
    ]
   },
   {
    "creator_id": "c099",
-   "risk": 0.9254,
+   "risk": 0.7612,
    "fit": 0.85,
    "reasons": [
     "Longest posting gap was 20.0 days (between 2025-11-29 and 2025-12-19), 20.0x typical gap of 1.0 days.",
-    "Last 5 posts differed from earlier topics (embedding distance 0.23, drift score 1.69, hashtag distance 0.50).",
-    "2 posts between 2026-07-18 and 2026-07-19 had raised results (median 2,099 vs 1,213; scaled score 1.06)."
+    "Last 5 posts differed from earlier topics (embedding distance 0.23, drift score 0.85, hashtag distance 0.50).",
+    "2 posts between 2026-07-10 and 2026-07-14 had raised results (median 2,053 vs 1,166; scaled score 1.66)."
    ]
   },
   {
    "creator_id": "c100",
-   "risk": 0.3284,
+   "risk": 0.3433,
    "fit": 0.0,
    "reasons": [
     "Last 5 posts differed from earlier topics (embedding distance 0.27, drift score 1.11, hashtag distance 0.25).",
-    "2 posts between 2026-08-28 and 2026-08-30 had raised results (median 239 vs 107; scaled score 1.50).",
-    "Longest posting gap was 43.0 days (between 2026-01-29 and 2026-03-13), 6.1x typical gap of 7.0 days."
+    "Longest posting gap was 43.0 days (between 2026-01-29 and 2026-03-13), 6.1x typical gap of 7.0 days.",
+    "2 posts between 2026-08-28 and 2026-08-30 had raised results (median 239 vs 102; scaled score 1.86)."
    ]
   },
   {
    "creator_id": "c101",
-   "risk": 0.4478,
+   "risk": 0.5672,
    "fit": 0.0,
    "reasons": [
-    "2 posts between 2026-06-04 and 2026-06-11 had raised results (median 1,223 vs 832; scaled score 1.78).",
     "Last 5 posts differed from earlier topics (embedding distance 0.32, drift score 1.23, hashtag distance 0.50).",
+    "2 posts between 2026-06-04 and 2026-06-11 had raised results (median 1,223 vs 813; scaled score 1.30).",
     "Longest posting gap was 25.0 days (between 2026-02-15 and 2026-03-12), 3.1x typical gap of 8.0 days."
    ]
   },
   {
    "creator_id": "c102",
-   "risk": 0.8358,
+   "risk": 0.8507,
    "fit": 0.84,
    "reasons": [
-    "2 posts between 2026-05-14 and 2026-05-20 had raised results (median 557 vs 222; scaled score 2.52).",
     "Longest posting gap was 59.0 days (between 2026-01-11 and 2026-03-11), 13.1x typical gap of 4.5 days.",
-    "Last 5 posts differed from earlier topics (embedding distance 0.19, drift score 0.12, hashtag distance 0.25)."
+    "2 posts between 2026-05-14 and 2026-05-20 had raised results (median 557 vs 240; scaled score 2.16).",
+    "Last 5 posts differed from earlier topics (embedding distance 0.19, drift score 0.08, hashtag distance 0.25)."
    ]
   },
   {
    "creator_id": "c103",
-   "risk": 0.403,
+   "risk": 0.9254,
    "fit": 0.0,
    "reasons": [
     "Longest posting gap was 108.0 days (between 2026-05-11 and 2026-08-27), 9.0x typical gap of 12.0 days.",
     "Last 5 posts differed from earlier topics (embedding distance 0.38, drift score 0.88, hashtag distance 0.25).",
-    "2 posts between 2026-03-08 and 2026-03-15 had raised results (median 2,914 vs 1,691; scaled score 0.39)."
+    "2 posts between 2026-03-08 and 2026-03-15 had raised results (median 2,914 vs 1,790; scaled score 0.24)."
    ]
   },
   {
    "creator_id": "c104",
-   "risk": 0.5373,
+   "risk": 0.3731,
    "fit": 0.0,
    "reasons": [
     "Longest posting gap was 31.0 days (between 2025-12-05 and 2026-01-05), 10.3x typical gap of 3.0 days.",
-    "2 posts between 2026-01-26 and 2026-02-05 had raised results (median 3,159 vs 1,406; scaled score 1.32).",
+    "2 posts between 2026-01-26 and 2026-02-05 had raised results (median 3,159 vs 1,376; scaled score 1.72).",
     "Last 5 posts differed from earlier topics (embedding distance 0.18, drift score -0.14, hashtag distance 0.25)."
    ]
   },
   {
    "creator_id": "c105",
-   "risk": 0.5672,
+   "risk": 0.7463,
    "fit": 0.89,
    "reasons": [
     "Longest posting gap was 59.0 days (between 2026-07-07 and 2026-09-04), 10.7x typical gap of 5.5 days.",
-    "2 posts between 2026-09-19 and 2026-09-22 had raised results (median 1,493 vs 598; scaled score 1.26).",
+    "2 posts between 2026-03-03 and 2026-03-12 had raised results (median 1,121 vs 598; scaled score 1.71).",
     "Last 5 posts differed from earlier topics (embedding distance 0.06, drift score -1.35, hashtag distance 0.00)."
    ]
   },
   {
    "creator_id": "c106",
-   "risk": 0.791,
+   "risk": 0.9104,
    "fit": 0.0,
    "reasons": [
-    "Last 5 posts differed from earlier topics (embedding distance 0.48, drift score 3.20, hashtag distance 0.50).",
-    "2 posts between 2026-07-09 and 2026-07-11 had raised results (median 11,260 vs 4,835; scaled score 1.60).",
+    "Last 5 posts differed from earlier topics (embedding distance 0.48, drift score 3.13, hashtag distance 0.50).",
+    "2 posts between 2026-01-12 and 2026-01-16 had raised results (median 9,374 vs 4,263; scaled score 1.92).",
     "Longest posting gap was 39.0 days (between 2026-01-16 and 2026-02-24), 5.6x typical gap of 7.0 days."
    ]
   },
   {
    "creator_id": "c107",
-   "risk": 0.0149,
+   "risk": 0.0299,
    "fit": 0.0,
    "reasons": [
     "Last 5 posts differed from earlier topics (embedding distance 0.16, drift score -0.41, hashtag distance 0.25).",
     "Longest posting gap was 28.0 days (between 2026-01-21 and 2026-02-18), 4.7x typical gap of 6.0 days.",
-    "2 posts between 2026-06-05 and 2026-06-11 had raised results (median 1,268 vs 725; scaled score 1.01)."
+    "4 posts between 2026-06-05 and 2026-06-14 had raised results (median 1,268 vs 756; scaled score 0.93)."
    ]
   },
   {
    "creator_id": "c108",
-   "risk": 0.4776,
+   "risk": 0.1194,
    "fit": 0.88,
    "reasons": [
-    "3 posts between 2025-12-28 and 2025-12-30 had raised results (median 42,059 vs 13,788; scaled score 1.84).",
+    "Longest posting gap was 37.0 days (between 2026-05-29 and 2026-07-05), 7.4x typical gap of 5.0 days.",
     "Last 5 posts differed from earlier topics (embedding distance 0.21, drift score 0.81, hashtag distance 0.00).",
-    "Longest posting gap was 37.0 days (between 2026-05-29 and 2026-07-05), 7.4x typical gap of 5.0 days."
+    "3 posts between 2025-12-28 and 2025-12-30 had raised results (median 42,059 vs 14,869; scaled score 1.66)."
    ]
   },
   {
    "creator_id": "c109",
-   "risk": 0.5224,
+   "risk": 0.4179,
    "fit": 0.0,
    "reasons": [
     "Longest posting gap was 40.0 days (between 2026-03-13 and 2026-04-22), 10.0x typical gap of 4.0 days.",
-    "2 posts between 2025-11-29 and 2025-11-30 had raised results (median 252 vs 110; scaled score 1.82).",
+    "2 posts between 2025-11-29 and 2025-11-30 had raised results (median 252 vs 107; scaled score 2.02).",
     "Last 5 posts differed from earlier topics (embedding distance 0.31, drift score 0.34, hashtag distance 0.50)."
    ]
   },
   {
    "creator_id": "c110",
-   "risk": 0.9552,
+   "risk": 0.9851,
    "fit": 0.0,
    "reasons": [
     "Longest posting gap was 111.0 days (between 2026-04-03 and 2026-07-23), 22.2x typical gap of 5.0 days.",
-    "2 posts between 2026-07-27 and 2026-08-01 had raised results (median 33,969 vs 15,251; scaled score 1.93).",
-    "Last 5 posts differed from earlier topics (embedding distance 0.16, drift score -0.92, hashtag distance 0.50)."
+    "2 posts between 2026-07-27 and 2026-08-01 had raised results (median 33,969 vs 15,251; scaled score 1.71).",
+    "Last 5 posts differed from earlier topics (embedding distance 0.16, drift score -0.53, hashtag distance 0.50)."
    ]
   },
   {
    "creator_id": "c111",
-   "risk": 0.2836,
+   "risk": 0.597,
    "fit": 0.8,
    "reasons": [
-    "Last 5 posts differed from earlier topics (embedding distance 0.42, drift score 0.96, hashtag distance 0.25).",
     "Longest posting gap was 66.0 days (between 2026-03-03 and 2026-05-08), 7.3x typical gap of 9.0 days.",
-    "2 posts between 2026-06-29 and 2026-06-30 had raised results (median 1,000 vs 532; scaled score 0.60)."
+    "Last 5 posts differed from earlier topics (embedding distance 0.42, drift score 0.96, hashtag distance 0.25).",
+    "2 posts between 2026-06-29 and 2026-06-30 had raised results (median 1,000 vs 506; scaled score 0.57)."
    ]
   },
   {
    "creator_id": "c112",
-   "risk": 0.0,
+   "risk": 0.0149,
    "fit": 0.0,
    "reasons": [
     "Longest posting gap was 36.0 days (between 2026-05-10 and 2026-06-15), 4.8x typical gap of 7.5 days.",
-    "Last 5 posts differed from earlier topics (embedding distance 0.02, drift score -1.14, hashtag distance 0.00).",
-    "2 posts between 2026-04-12 and 2026-04-20 had raised results (median 131,289 vs 59,373; scaled score 0.82)."
+    "2 posts between 2026-09-19 and 2026-09-20 had raised results (median 77,909 vs 54,976; scaled score 0.75).",
+    "Last 5 posts differed from earlier topics (embedding distance 0.02, drift score -1.14, hashtag distance 0.00)."
    ]
   },
   {
    "creator_id": "c113",
-   "risk": 0.3582,
+   "risk": 0.791,
    "fit": 0.0,
    "reasons": [
-    "2 posts between 2025-11-07 and 2025-11-10 had raised results (median 13,045 vs 5,225; scaled score 1.62).",
-    "Longest posting gap was 22.0 days (between 2026-01-04 and 2026-01-26), 3.7x typical gap of 6.0 days.",
-    "Last 5 posts differed from earlier topics (embedding distance 0.15, drift score -2.06, hashtag distance 0.25)."
+    "2 posts between 2026-09-12 and 2026-09-25 had raised results (median 9,863 vs 4,233; scaled score 2.78).",
+    "Last 5 posts differed from earlier topics (embedding distance 0.15, drift score -1.27, hashtag distance 0.25).",
+    "Longest posting gap was 22.0 days (between 2026-01-04 and 2026-01-26), 3.7x typical gap of 6.0 days."
    ]
   },
   {
    "creator_id": "c114",
-   "risk": 0.4776,
+   "risk": 0.2239,
    "fit": 0.83,
    "reasons": [
-    "2 posts between 2026-01-17 and 2026-01-18 had raised results (median 17,923 vs 9,024; scaled score 1.87).",
+    "2 posts between 2026-01-17 and 2026-01-18 had raised results (median 17,923 vs 9,545; scaled score 1.86).",
     "Longest posting gap was 32.0 days (between 2025-12-16 and 2026-01-17), 8.0x typical gap of 4.0 days.",
     "Last 5 posts differed from earlier topics (embedding distance 0.20, drift score 0.43, hashtag distance 0.25)."
    ]
   },
   {
    "creator_id": "c115",
-   "risk": 0.5373,
+   "risk": 0.4925,
    "fit": 0.0,
    "reasons": [
-    "Last 5 posts differed from earlier topics (embedding distance 0.32, drift score 1.72, hashtag distance 0.25).",
-    "2 posts between 2026-05-30 and 2026-05-31 had raised results (median 3,847 vs 1,673; scaled score 1.62).",
+    "2 posts between 2026-08-24 and 2026-08-25 had raised results (median 3,351 vs 1,613; scaled score 2.24).",
+    "Last 5 posts differed from earlier topics (embedding distance 0.32, drift score 1.39, hashtag distance 0.25).",
     "Longest posting gap was 20.0 days (between 2025-11-23 and 2025-12-13), 5.0x typical gap of 4.0 days."
    ]
   },
   {
    "creator_id": "c116",
-   "risk": 0.7463,
+   "risk": 0.3433,
    "fit": 0.0,
    "reasons": [
+    "2 posts between 2026-08-14 and 2026-08-15 had raised results (median 44,228 vs 15,682; scaled score 2.06).",
     "Longest posting gap was 12.0 days (between 2026-09-06 and 2026-09-18), 12.0x typical gap of 1.0 days.",
-    "3 posts between 2025-12-21 and 2025-12-24 had raised results (median 44,629 vs 19,708; scaled score 1.51).",
-    "Last 5 posts differed from earlier topics (embedding distance 0.16, drift score -0.19, hashtag distance 0.50)."
+    "Last 5 posts differed from earlier topics (embedding distance 0.16, drift score -0.14, hashtag distance 0.50)."
    ]
   },
   {
    "creator_id": "c117",
-   "risk": 0.0,
+   "risk": 0.0746,
    "fit": 0.86,
    "reasons": [
+    "4 posts between 2026-01-05 and 2026-01-18 had raised results (median 4,831 vs 2,410; scaled score 1.55).",
     "Last 5 posts differed from earlier topics (embedding distance 0.12, drift score -0.53, hashtag distance 0.25).",
-    "4 posts between 2026-01-05 and 2026-01-18 had raised results (median 4,831 vs 2,657; scaled score 1.07).",
     "Longest posting gap was 32.0 days (between 2026-06-19 and 2026-07-21), 4.0x typical gap of 8.0 days."
    ]
   },
   {
    "creator_id": "c118",
-   "risk": 0.0896,
+   "risk": 0.0746,
    "fit": 0.0,
    "reasons": [
-    "Last 5 posts differed from earlier topics (embedding distance 0.13, drift score 0.04, hashtag distance 0.00).",
     "Longest posting gap was 37.0 days (between 2025-12-15 and 2026-01-21), 6.2x typical gap of 6.0 days.",
-    "3 posts between 2026-01-21 and 2026-01-28 had raised results (median 9,290 vs 6,163; scaled score 0.73)."
+    "Last 5 posts differed from earlier topics (embedding distance 0.13, drift score 0.03, hashtag distance 0.00).",
+    "3 posts between 2026-08-29 and 2026-09-05 had raised results (median 7,128 vs 5,458; scaled score 0.48)."
    ]
   },
   {
    "creator_id": "c119",
-   "risk": 0.6418,
+   "risk": 0.1343,
    "fit": 0.0,
    "reasons": [
     "Longest posting gap was 11.0 days (between 2026-01-11 and 2026-01-22), 11.0x typical gap of 1.0 days.",
-    "2 posts between 2026-07-25 and 2026-07-26 had raised results (median 18,674 vs 8,090; scaled score 1.51).",
-    "Last 5 posts differed from earlier topics (embedding distance 0.03, drift score -1.61, hashtag distance 0.00)."
+    "2 posts between 2026-07-01 and 2026-07-02 had raised results (median 17,288 vs 7,701; scaled score 1.61).",
+    "Last 5 posts differed from earlier topics (embedding distance 0.03, drift score -1.48, hashtag distance 0.00)."
    ]
   },
   {
    "creator_id": "c120",
-   "risk": 0.1194,
+   "risk": 0.1045,
    "fit": 0.85,
    "reasons": [
+    "2 posts between 2026-09-04 and 2026-09-07 had raised results (median 377 vs 200; scaled score 1.64).",
     "Longest posting gap was 29.0 days (between 2026-01-09 and 2026-02-07), 7.2x typical gap of 4.0 days.",
-    "2 posts between 2026-05-10 and 2026-05-15 had raised results (median 460 vs 216; scaled score 1.31).",
-    "Last 5 posts differed from earlier topics (embedding distance 0.12, drift score -0.60, hashtag distance 0.25)."
+    "Last 5 posts differed from earlier topics (embedding distance 0.12, drift score -0.55, hashtag distance 0.25)."
    ]
   },
   {
    "creator_id": "c121",
-   "risk": 0.6716,
+   "risk": 0.7463,
    "fit": 0.0,
    "reasons": [
     "Last 5 posts differed from earlier topics (embedding distance 0.50, drift score 2.12, hashtag distance 0.25).",
-    "3 posts between 2026-01-04 and 2026-01-15 had raised results (median 3,671 vs 2,098; scaled score 1.89).",
+    "2 posts between 2026-01-11 and 2026-01-15 had raised results (median 3,787 vs 2,082; scaled score 2.38).",
     "Longest posting gap was 60.0 days (between 2026-03-14 and 2026-05-13), 4.0x typical gap of 15.0 days."
    ]
   },
   {
    "creator_id": "c122",
-   "risk": 0.4776,
+   "risk": 0.2836,
    "fit": 0.0,
    "reasons": [
-    "2 posts between 2026-06-13 and 2026-06-21 had raised results (median 895 vs 391; scaled score 1.91).",
     "Last 5 posts differed from earlier topics (embedding distance 0.31, drift score 0.83, hashtag distance 0.25).",
+    "2 posts between 2026-06-13 and 2026-06-21 had raised results (median 895 vs 373; scaled score 1.95).",
     "Longest posting gap was 23.0 days (between 2025-12-08 and 2025-12-31), 7.7x typical gap of 3.0 days."
    ]
   },
   {
    "creator_id": "c123",
-   "risk": 0.5224,
+   "risk": 0.6418,
    "fit": 0.8,
    "reasons": [
-    "2 posts between 2026-05-29 and 2026-05-30 had raised results (median 1,630 vs 729; scaled score 1.92).",
+    "2 posts between 2026-05-29 and 2026-05-30 had raised results (median 1,630 vs 844; scaled score 2.40).",
     "Longest posting gap was 41.0 days (between 2025-12-09 and 2026-01-19), 8.2x typical gap of 5.0 days.",
-    "Last 5 posts differed from earlier topics (embedding distance 0.27, drift score 0.88, hashtag distance 0.25)."
+    "Last 5 posts differed from earlier topics (embedding distance 0.27, drift score 0.44, hashtag distance 0.25)."
    ]
   },
   {
    "creator_id": "c124",
-   "risk": 0.2537,
+   "risk": 0.3881,
    "fit": 0.0,
    "reasons": [
+    "2 posts between 2026-09-21 and 2026-09-22 had raised results (median 619 vs 308; scaled score 2.11).",
     "Longest posting gap was 24.0 days (between 2025-12-27 and 2026-01-20), 8.0x typical gap of 3.0 days.",
-    "2 posts between 2026-09-21 and 2026-09-22 had raised results (median 619 vs 295; scaled score 1.49).",
-    "Last 5 posts differed from earlier topics (embedding distance 0.11, drift score -0.38, hashtag distance 0.25)."
+    "Last 5 posts differed from earlier topics (embedding distance 0.11, drift score -0.19, hashtag distance 0.25)."
    ]
   },
   {
    "creator_id": "c125",
-   "risk": 0.0448,
+   "risk": 0.3582,
    "fit": 0.0,
    "reasons": [
-    "2 posts between 2026-02-20 and 2026-02-22 had raised results (median 5,495 vs 2,455; scaled score 1.25).",
+    "2 posts between 2026-02-20 and 2026-02-22 had raised results (median 5,495 vs 2,372; scaled score 2.07).",
     "Last 5 posts differed from earlier topics (embedding distance 0.24, drift score -0.17, hashtag distance 0.50).",
     "Longest posting gap was 16.0 days (between 2026-03-16 and 2026-04-01), 4.0x typical gap of 4.0 days."
    ]
   },
   {
    "creator_id": "c126",
-   "risk": 0.0299,
+   "risk": 0.0597,
    "fit": 0.88,
    "reasons": [
-    "2 posts between 2026-02-01 and 2026-02-04 had raised results (median 51,510 vs 29,994; scaled score 1.23).",
-    "Longest posting gap was 16.0 days (between 2026-04-04 and 2026-04-20), 5.3x typical gap of 3.0 days.",
-    "Last 5 posts differed from earlier topics (embedding distance 0.18, drift score -0.97, hashtag distance 0.25)."
+    "2 posts between 2026-02-01 and 2026-02-04 had raised results (median 51,510 vs 30,053; scaled score 1.43).",
+    "Last 5 posts differed from earlier topics (embedding distance 0.18, drift score -0.84, hashtag distance 0.25).",
+    "Longest posting gap was 16.0 days (between 2026-04-04 and 2026-04-20), 5.3x typical gap of 3.0 days."
    ]
   },
   {
    "creator_id": "c127",
-   "risk": 0.7015,
+   "risk": 0.6119,
    "fit": 0.0,
    "reasons": [
-    "2 posts between 2026-07-04 and 2026-07-05 had raised results (median 21,729 vs 7,880; scaled score 2.22).",
+    "2 posts between 2026-07-04 and 2026-07-05 had raised results (median 21,729 vs 7,902; scaled score 2.36).",
     "Longest posting gap was 13.0 days (between 2026-02-28 and 2026-03-13), 6.5x typical gap of 2.0 days.",
-    "Last 5 posts differed from earlier topics (embedding distance 0.05, drift score -2.06, hashtag distance 0.00)."
+    "Last 5 posts differed from earlier topics (embedding distance 0.05, drift score -1.48, hashtag distance 0.00)."
    ]
   },
   {
    "creator_id": "c128",
-   "risk": 0.0,
+   "risk": 0.0299,
    "fit": 0.0,
    "reasons": [
-    "Longest posting gap was 31.0 days (between 2026-03-12 and 2026-04-12), 5.2x typical gap of 6.0 days.",
-    "Last 5 posts differed from earlier topics (embedding distance 0.21, drift score -0.79, hashtag distance 0.25).",
-    "3 posts between 2026-07-16 and 2026-07-19 had raised results (median 8,231 vs 4,441; scaled score 0.64)."
+    "2 posts between 2025-12-17 and 2025-12-18 had raised results (median 6,447 vs 2,992; scaled score 1.32).",
+    "Last 5 posts differed from earlier topics (embedding distance 0.21, drift score -0.53, hashtag distance 0.25).",
+    "Longest posting gap was 31.0 days (between 2026-03-12 and 2026-04-12), 5.2x typical gap of 6.0 days."
    ]
   },
   {
    "creator_id": "c129",
-   "risk": 0.1642,
+   "risk": 0.2985,
    "fit": 0.87,
    "reasons": [
     "Longest posting gap was 37.0 days (between 2026-03-13 and 2026-04-19), 7.4x typical gap of 5.0 days.",
-    "2 posts between 2026-01-17 and 2026-01-18 had raised results (median 451 vs 223; scaled score 1.16).",
+    "2 posts between 2026-01-17 and 2026-01-18 had raised results (median 451 vs 191; scaled score 1.56).",
     "Last 5 posts differed from earlier topics (embedding distance 0.12, drift score -0.83, hashtag distance 0.00)."
    ]
   },
   {
    "creator_id": "c130",
-   "risk": 0.4776,
+   "risk": 0.5672,
    "fit": 0.0,
    "reasons": [
-    "2 posts between 2026-07-25 and 2026-07-26 had raised results (median 3,029 vs 1,112; scaled score 1.87).",
     "Last 5 posts differed from earlier topics (embedding distance 0.42, drift score 1.03, hashtag distance 0.50).",
+    "2 posts between 2026-07-25 and 2026-07-26 had raised results (median 3,029 vs 1,156; scaled score 1.74).",
     "Longest posting gap was 18.0 days (between 2026-03-12 and 2026-03-30), 6.0x typical gap of 3.0 days."
    ]
   },
   {
    "creator_id": "c131",
-   "risk": 0.7463,
+   "risk": 0.8358,
    "fit": 0.0,
    "reasons": [
     "Last 5 posts differed from earlier topics (embedding distance 0.47, drift score 2.68, hashtag distance 0.25).",
-    "2 posts between 2026-06-19 and 2026-06-21 had raised results (median 623 vs 218; scaled score 1.58).",
+    "2 posts between 2026-06-19 and 2026-06-21 had raised results (median 623 vs 191; scaled score 1.68).",
     "Longest posting gap was 37.0 days (between 2026-06-21 and 2026-07-28), 4.1x typical gap of 9.0 days."
    ]
   },
   {
    "creator_id": "c132",
-   "risk": 0.9552,
+   "risk": 0.9701,
    "fit": 0.8,
    "reasons": [
-    "Last 5 posts differed from earlier topics (embedding distance 0.74, drift score 4.96, hashtag distance 0.75).",
-    "2 posts between 2026-02-25 and 2026-02-26 had raised results (median 3,742 vs 1,418; scaled score 1.59).",
+    "Last 5 posts differed from earlier topics (embedding distance 0.74, drift score 4.74, hashtag distance 0.75).",
+    "2 posts between 2026-02-25 and 2026-02-26 had raised results (median 3,742 vs 1,350; scaled score 1.52).",
     "Longest posting gap was 25.0 days (between 2026-05-28 and 2026-06-22), 4.2x typical gap of 6.0 days."
    ]
   },
   {
    "creator_id": "c133",
-   "risk": 0.2537,
+   "risk": 0.2985,
    "fit": 0.0,
    "reasons": [
     "Last 5 posts differed from earlier topics (embedding distance 0.32, drift score 0.89, hashtag distance 0.25).",
-    "2 posts between 2026-03-02 and 2026-03-15 had raised results (median 3,019 vs 1,202; scaled score 1.55).",
+    "2 posts between 2026-03-02 and 2026-03-15 had raised results (median 3,019 vs 1,202; scaled score 1.78).",
     "Longest posting gap was 53.0 days (between 2026-04-11 and 2026-06-03), 2.6x typical gap of 20.5 days."
    ]
   },
   {
    "creator_id": "c134",
-   "risk": 0.0896,
+   "risk": 0.0149,
    "fit": 0.0,
    "reasons": [
-    "2 posts between 2026-06-01 and 2026-06-02 had raised results (median 203 vs 91; scaled score 1.30).",
     "Last 5 posts differed from earlier topics (embedding distance 0.10, drift score -0.58, hashtag distance 0.25).",
-    "Longest posting gap was 45.0 days (between 2025-11-15 and 2025-12-30), 3.6x typical gap of 12.5 days."
+    "Longest posting gap was 45.0 days (between 2025-11-15 and 2025-12-30), 3.6x typical gap of 12.5 days.",
+    "2 posts between 2026-03-06 and 2026-03-14 had raised results (median 130 vs 81; scaled score 0.95)."
    ]
   },
   {
    "creator_id": "c135",
-   "risk": 0.7463,
+   "risk": 0.8358,
    "fit": 0.83,
    "reasons": [
-    "Last 5 posts differed from earlier topics (embedding distance 0.35, drift score 2.59, hashtag distance 0.33).",
     "Longest posting gap was 81.0 days (between 2026-06-07 and 2026-08-27), 10.1x typical gap of 8.0 days.",
-    "2 posts between 2026-04-03 and 2026-04-11 had raised results (median 37,878 vs 21,887; scaled score 0.42)."
+    "Last 5 posts differed from earlier topics (embedding distance 0.35, drift score 2.23, hashtag distance 0.33).",
+    "2 posts between 2026-04-03 and 2026-04-11 had raised results (median 37,878 vs 21,887; scaled score 0.45)."
    ]
   },
   {
    "creator_id": "c136",
-   "risk": 0.4776,
+   "risk": 0.2985,
    "fit": 0.0,
    "reasons": [
-    "2 posts between 2026-05-27 and 2026-05-31 had raised results (median 646 vs 234; scaled score 1.86).",
+    "2 posts between 2026-05-27 and 2026-05-31 had raised results (median 646 vs 201; scaled score 1.99).",
     "Longest posting gap was 25.0 days (between 2026-08-31 and 2026-09-25), 8.3x typical gap of 3.0 days.",
     "Last 5 posts differed from earlier topics (embedding distance 0.21, drift score -0.32, hashtag distance 0.25)."
    ]
   },
   {
    "creator_id": "c137",
-   "risk": 0.791,
+   "risk": 0.8806,
    "fit": 0.0,
    "reasons": [
     "Last 5 posts differed from earlier topics (embedding distance 0.46, drift score 2.84, hashtag distance 0.50).",
-    "2 posts between 2026-05-30 and 2026-06-06 had raised results (median 5,644 vs 2,941; scaled score 1.69).",
+    "2 posts between 2026-04-10 and 2026-04-22 had raised results (median 6,167 vs 2,929; scaled score 1.62).",
     "Longest posting gap was 27.0 days (between last post (2026-08-29) and cutoff (2026-09-25)), 6.8x typical gap of 4.0 days."
    ]
   },
   {
    "creator_id": "c138",
-   "risk": 0.0149,
+   "risk": 0.0597,
    "fit": 0.83,
    "reasons": [
     "Longest posting gap was 38.0 days (between 2026-06-05 and 2026-07-13), 5.4x typical gap of 7.0 days.",
-    "2 posts between 2026-07-13 and 2026-07-21 had raised results (median 212 vs 118; scaled score 1.19).",
-    "Last 5 posts differed from earlier topics (embedding distance 0.03, drift score -0.97, hashtag distance 0.00)."
+    "2 posts between 2026-07-13 and 2026-07-21 had raised results (median 212 vs 124; scaled score 1.41).",
+    "Last 5 posts differed from earlier topics (embedding distance 0.03, drift score -0.51, hashtag distance 0.00)."
    ]
   },
   {
    "creator_id": "c139",
-   "risk": 0.2836,
+   "risk": 0.3134,
    "fit": 0.0,
    "reasons": [
     "Longest posting gap was 43.0 days (between 2026-07-07 and 2026-08-19), 8.6x typical gap of 5.0 days.",
-    "2 posts between 2026-04-11 and 2026-04-13 had raised results (median 52,874 vs 34,001; scaled score 1.09).",
-    "Last 5 posts differed from earlier topics (embedding distance 0.07, drift score -1.79, hashtag distance 0.25)."
+    "2 posts between 2026-04-11 and 2026-04-13 had raised results (median 52,874 vs 33,961; scaled score 0.90).",
+    "Last 5 posts differed from earlier topics (embedding distance 0.07, drift score -1.77, hashtag distance 0.25)."
    ]
   },
   {
    "creator_id": "c140",
-   "risk": 0.209,
+   "risk": 0.2388,
    "fit": 0.0,
    "reasons": [
     "Last 5 posts differed from earlier topics (embedding distance 0.25, drift score 0.78, hashtag distance 0.25).",
     "Longest posting gap was 28.0 days (between 2025-12-02 and 2025-12-30), 7.0x typical gap of 4.0 days.",
-    "2 posts between 2025-11-18 and 2025-11-20 had raised results (median 11,271 vs 7,211; scaled score 1.01)."
+    "2 posts between 2026-05-14 and 2026-05-23 had raised results (median 13,742 vs 7,108; scaled score 1.07)."
    ]
   },
   {
@@ -1417,87 +1417,87 @@
    "fit": 0.83,
    "reasons": [
     "Longest posting gap was 76.0 days (between 2026-07-04 and 2026-09-18), 30.4x typical gap of 2.5 days.",
-    "2 posts between 2026-03-27 and 2026-03-28 had raised results (median 269 vs 90; scaled score 1.55).",
+    "2 posts between 2026-03-27 and 2026-03-28 had raised results (median 269 vs 85; scaled score 2.06).",
     "Last 5 posts differed from earlier topics (embedding distance 0.16, drift score -0.30, hashtag distance 0.25)."
    ]
   },
   {
    "creator_id": "c142",
-   "risk": 0.9254,
+   "risk": 0.9701,
    "fit": 0.0,
    "reasons": [
     "Longest posting gap was 92.0 days (between 2026-03-15 and 2026-06-15), 18.4x typical gap of 5.0 days.",
-    "3 posts between 2026-07-18 and 2026-07-23 had raised results (median 6,683 vs 3,146; scaled score 1.43).",
+    "3 posts between 2026-07-18 and 2026-07-23 had raised results (median 6,683 vs 3,197; scaled score 2.01).",
     "Last 5 posts differed from earlier topics (embedding distance 0.25, drift score 0.42, hashtag distance 0.25)."
    ]
   },
   {
    "creator_id": "c143",
-   "risk": 0.8806,
+   "risk": 0.9104,
    "fit": 0.0,
    "reasons": [
-    "Last 5 posts differed from earlier topics (embedding distance 0.47, drift score 3.66, hashtag distance 0.50).",
+    "Last 5 posts differed from earlier topics (embedding distance 0.47, drift score 2.89, hashtag distance 0.50).",
     "Longest posting gap was 29.0 days (between 2026-08-05 and 2026-09-03), 5.8x typical gap of 5.0 days.",
-    "4 posts between 2025-11-17 and 2025-11-22 had raised results (median 334 vs 193; scaled score 1.13)."
+    "4 posts between 2025-11-17 and 2025-11-22 had raised results (median 334 vs 238; scaled score 0.84)."
    ]
   },
   {
    "creator_id": "c144",
-   "risk": 0.403,
+   "risk": 0.5373,
    "fit": 0.85,
    "reasons": [
-    "2 posts between 2026-04-10 and 2026-04-24 had raised results (median 253 vs 108; scaled score 1.68).",
     "Last 5 posts differed from earlier topics (embedding distance 0.32, drift score 1.20, hashtag distance 0.50).",
+    "2 posts between 2026-04-10 and 2026-04-24 had raised results (median 253 vs 105; scaled score 1.76).",
     "Longest posting gap was 17.0 days (between 2025-12-09 and 2025-12-26), 8.5x typical gap of 2.0 days."
    ]
   },
   {
    "creator_id": "c145",
-   "risk": 0.2836,
+   "risk": 0.2239,
    "fit": 0.0,
    "reasons": [
-    "2 posts between 2026-03-02 and 2026-03-06 had raised results (median 969 vs 390; scaled score 1.59).",
-    "Longest posting gap was 13.0 days (between 2026-08-22 and 2026-09-04), 6.5x typical gap of 2.0 days.",
-    "Last 5 posts differed from earlier topics (embedding distance 0.26, drift score -0.13, hashtag distance 0.50)."
+    "2 posts between 2026-03-02 and 2026-03-06 had raised results (median 969 vs 376; scaled score 1.87).",
+    "Last 5 posts differed from earlier topics (embedding distance 0.26, drift score -0.09, hashtag distance 0.50).",
+    "Longest posting gap was 13.0 days (between 2026-08-22 and 2026-09-04), 6.5x typical gap of 2.0 days."
    ]
   },
   {
    "creator_id": "c146",
-   "risk": 0.5224,
+   "risk": 0.6567,
    "fit": 0.0,
    "reasons": [
     "Last 5 posts differed from earlier topics (embedding distance 0.39, drift score 1.62, hashtag distance 0.50).",
-    "2 posts between 2026-06-07 and 2026-06-21 had raised results (median 8,670 vs 4,838; scaled score 0.89).",
+    "2 posts between 2026-06-07 and 2026-06-21 had raised results (median 8,670 vs 4,630; scaled score 1.32).",
     "Longest posting gap was 39.0 days (between 2025-12-12 and 2026-01-20), 3.9x typical gap of 10.0 days."
    ]
   },
   {
    "creator_id": "c147",
-   "risk": 0.0,
+   "risk": 0.0149,
    "fit": 0.89,
    "reasons": [
+    "2 posts between 2026-08-17 and 2026-08-29 had raised results (median 3,772 vs 2,344; scaled score 1.24).",
     "Longest posting gap was 38.0 days (between 2026-02-05 and 2026-03-15), 4.8x typical gap of 8.0 days.",
-    "Last 5 posts differed from earlier topics (embedding distance 0.06, drift score -1.26, hashtag distance 0.00).",
-    "2 posts between 2026-08-17 and 2026-08-29 had raised results (median 3,772 vs 2,381; scaled score 0.71)."
+    "Last 5 posts differed from earlier topics (embedding distance 0.06, drift score -1.26, hashtag distance 0.00)."
    ]
   },
   {
    "creator_id": "c148",
-   "risk": 0.791,
+   "risk": 0.8507,
    "fit": 0.0,
    "reasons": [
-    "2 posts between 2026-09-14 and 2026-09-17 had raised results (median 1,244 vs 340; scaled score 2.28).",
+    "2 posts between 2026-09-14 and 2026-09-17 had raised results (median 1,244 vs 339; scaled score 3.02).",
     "Longest posting gap was 37.0 days (between 2025-12-04 and 2026-01-10), 7.4x typical gap of 5.0 days.",
     "Last 5 posts differed from earlier topics (embedding distance 0.17, drift score -0.49, hashtag distance 0.25)."
    ]
   },
   {
    "creator_id": "c149",
-   "risk": 0.4478,
+   "risk": 0.4776,
    "fit": 0.0,
    "reasons": [
     "Longest posting gap was 47.0 days (between 2026-01-06 and 2026-02-22), 9.4x typical gap of 5.0 days.",
-    "2 posts between 2026-04-25 and 2026-05-02 had raised results (median 8,727 vs 5,839; scaled score 0.92).",
+    "2 posts between 2026-04-25 and 2026-05-02 had raised results (median 8,727 vs 5,293; scaled score 1.47).",
     "Last 5 posts differed from earlier topics (embedding distance 0.06, drift score -1.17, hashtag distance 0.00)."
    ]
   }

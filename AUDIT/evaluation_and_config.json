@@ -1,20 +1,10 @@
 {
   "is_mock_data": true,
   "accepted_for_competition": false,
-  "runtime_seconds": 106.05,
+  "runtime_seconds": 172.31,
   "embedding_backend": "tfidf_word_ngram_cached",
-  "selected_combiner": "z_max + local_diff_roll + gap_log_span",
-  "selected_detector_config": {
-    "name": "z_max + local_diff_roll + gap_log_span",
-    "spike_rolling_hybrid": true,
-    "spike_local_diff": true,
-    "gap_mode": "log_ratio_plus_span",
-    "rep_mad_floor": 0.1,
-    "rep_hashtag_weight": 1.5,
-    "rep_raw_dist_weight": 2.0,
-    "combine_mode": "z_max"
-  },
-  "risk_calibration": "robust_z_max ranking (zero tie saturation) + ECDF on clean build pool -> [0, 1] for d_planner.py",
+  "selected_combiner": "3_fault_regularized_logreg_noisy_or",
+  "risk_calibration": "Noisy-OR posterior 1-(1-P_spike)(1-P_gap)(1-P_rep) from build-pool LogisticRegression (general features, zero hard-coded x5 rules)",
   "acceptance_report": {
     "is_mock": true,
     "n_raw_posts": 9081,
@@ -81,88 +71,14 @@
       }
     }
   ],
-  "ablation_val": [
-    {
-      "label": "baseline_pct_max",
-      "avg_caught": {
-        "total": 6.7,
-        "spike": 1.8,
-        "gap": 1.4,
-        "replacement": 3.5
-      }
-    },
-    {
-      "label": "z_max + tag1.5 + raw2.0 + gap_log_span",
-      "avg_caught": {
-        "total": 7.35,
-        "spike": 1.9,
-        "gap": 1.75,
-        "replacement": 3.7
-      }
-    },
-    {
-      "label": "z_max + local_diff_spike + gap_log_span",
-      "avg_caught": {
-        "total": 7.6,
-        "spike": 1.3,
-        "gap": 2.3,
-        "replacement": 4.0
-      }
-    },
-    {
-      "label": "z_max + local_diff_spike + gumbel_gap",
-      "avg_caught": {
-        "total": 7.25,
-        "spike": 0.75,
-        "gap": 2.5,
-        "replacement": 4.0
-      }
-    },
-    {
-      "label": "z_max + base_spike + gumbel_gap",
-      "avg_caught": {
-        "total": 7.6,
-        "spike": 1.75,
-        "gap": 2.2,
-        "replacement": 3.65
-      }
-    },
-    {
-      "label": "z_max + spike_roll + gumbel_gap",
-      "avg_caught": {
-        "total": 7.4,
-        "spike": 1.15,
-        "gap": 2.3,
-        "replacement": 3.95
-      }
-    },
-    {
-      "label": "z_max + local_diff_roll + gumbel_gap",
-      "avg_caught": {
-        "total": 7.4,
-        "spike": 1.05,
-        "gap": 2.45,
-        "replacement": 3.9
-      }
-    },
-    {
-      "label": "z_max + local_diff_roll + gap_log_span",
-      "avg_caught": {
-        "total": 7.7,
-        "spike": 1.45,
-        "gap": 2.25,
-        "replacement": 4.0
-      }
-    }
-  ],
   "final_eval_20_draws": [
     {
       "gap_mode": "posts",
       "replace_mode": "keep_dates_and_results",
       "auditor_avg": {
-        "total": 8.15,
-        "spike": 1.75,
-        "gap": 2.4,
+        "total": 9.1,
+        "spike": 2.5,
+        "gap": 2.6,
         "replacement": 4.0
       },
       "jump_baseline_avg": {
@@ -171,15 +87,15 @@
         "gap": 0.2,
         "replacement": 0.55
       },
-      "improvement": 5.2
+      "improvement": 6.15
     },
     {
       "gap_mode": "posts",
       "replace_mode": "swap_content_and_results",
       "auditor_avg": {
-        "total": 8.15,
-        "spike": 1.75,
-        "gap": 2.4,
+        "total": 9.1,
+        "spike": 2.5,
+        "gap": 2.6,
         "replacement": 4.0
       },
       "jump_baseline_avg": {
@@ -188,16 +104,16 @@
         "gap": 0.15,
         "replacement": 1.65
       },
-      "improvement": 4.15
+      "improvement": 5.1
     },
     {
       "gap_mode": "time",
       "replace_mode": "keep_dates_and_results",
       "auditor_avg": {
-        "total": 8.45,
-        "spike": 1.65,
-        "gap": 2.85,
-        "replacement": 3.95
+        "total": 9.3,
+        "spike": 2.5,
+        "gap": 2.8,
+        "replacement": 4.0
       },
       "jump_baseline_avg": {
         "total": 2.95,
@@ -205,16 +121,16 @@
         "gap": 0.15,
         "replacement": 0.6
       },
-      "improvement": 5.5
+      "improvement": 6.35
     },
     {
       "gap_mode": "time",
       "replace_mode": "swap_content_and_results",
       "auditor_avg": {
-        "total": 8.45,
-        "spike": 1.65,
-        "gap": 2.85,
-        "replacement": 3.95
+        "total": 9.3,
+        "spike": 2.5,
+        "gap": 2.8,
+        "replacement": 4.0
       },
       "jump_baseline_avg": {
         "total": 3.8,
@@ -222,126 +138,126 @@
         "gap": 0.1,
         "replacement": 1.5
       },
-      "improvement": 4.65
+      "improvement": 5.5
     }
   ],
   "sample_missed_cases": [
     {
       "draw": 0,
-      "creator_id": "c139",
-      "fault": "spike",
-      "risk": 0.8209,
-      "percentiles": {
-        "spike": 0.955,
-        "gap": 0.746,
-        "replacement": 0.03
-      },
-      "top_reason": "2 posts between 2026-03-04 and 2026-03-10 had raised results (median 207,920 vs 37,345; scaled score 2.87)."
-    },
-    {
-      "draw": 0,
       "creator_id": "c115",
       "fault": "spike",
-      "risk": 0.4776,
-      "percentiles": {
-        "spike": 0.776,
-        "gap": 0.06,
-        "replacement": 0.776
+      "risk": 0.0048,
+      "probs": {
+        "spike": 0.005,
+        "gap": 0.0,
+        "replacement": 0.0
       },
-      "top_reason": "Last 5 posts differed from earlier topics (embedding distance 0.32, drift score 1.39, hashtag distance 0.25)."
+      "top_reason": "2 posts between 2026-04-16 and 2026-04-20 had raised results (median 4,423 vs 1,734; log-fold shift 0.79)."
     },
     {
-      "draw": 1,
-      "creator_id": "c139",
+      "draw": 2,
+      "creator_id": "c060",
       "fault": "spike",
-      "risk": 0.8358,
-      "percentiles": {
-        "spike": 0.97,
-        "gap": 0.746,
-        "replacement": 0.03
+      "risk": 0.3623,
+      "probs": {
+        "spike": 0.36,
+        "gap": 0.0,
+        "replacement": 0.003
       },
-      "top_reason": "2 posts between 2026-05-19 and 2026-05-21 had raised results (median 231,043 vs 41,755; scaled score 2.94)."
+      "top_reason": "4 posts between 2026-04-15 and 2026-04-27 had raised results (median 1,334 vs 271; log-fold shift 1.46)."
     },
     {
-      "draw": 1,
-      "creator_id": "c115",
-      "fault": "spike",
-      "risk": 0.7313,
-      "percentiles": {
-        "spike": 0.925,
-        "gap": 0.06,
-        "replacement": 0.776
-      },
-      "top_reason": "3 posts between 2026-02-14 and 2026-02-22 had raised results (median 7,955 vs 1,896; scaled score 2.68)."
-    },
-    {
-      "draw": 1,
-      "creator_id": "c079",
+      "draw": 2,
+      "creator_id": "c073",
       "fault": "gap",
-      "risk": 0.8806,
-      "percentiles": {
-        "spike": 0.164,
-        "gap": 0.91,
-        "replacement": 0.269
+      "risk": 0.1231,
+      "probs": {
+        "spike": 0.0,
+        "gap": 0.123,
+        "replacement": 0.0
       },
-      "top_reason": "Longest posting gap was 104.0 days (between 2026-04-04 and 2026-07-17), 8.7x typical gap of 12.0 days."
+      "top_reason": "No multi-post window showed raised results above usual variation."
+    },
+    {
+      "draw": 3,
+      "creator_id": "c145",
+      "fault": "spike",
+      "risk": 0.0124,
+      "probs": {
+        "spike": 0.012,
+        "gap": 0.0,
+        "replacement": 0.0
+      },
+      "top_reason": "2 posts between 2026-03-14 and 2026-03-15 had raised results (median 1,559 vs 466; log-fold shift 1.02)."
+    },
+    {
+      "draw": 5,
+      "creator_id": "c073",
+      "fault": "gap",
+      "risk": 0.1488,
+      "probs": {
+        "spike": 0.0,
+        "gap": 0.149,
+        "replacement": 0.0
+      },
+      "top_reason": "2 posts between 2026-02-18 and 2026-02-19 had raised results (median 245 vs 191; log-fold shift 0.07)."
     }
   ],
   "sample_false_flags": [
     {
       "draw": 0,
-      "creator_id": "c060",
-      "risk": 1.0,
-      "percentiles": {
-        "spike": 1.0,
-        "gap": 0.522,
-        "replacement": 1.0
-      },
-      "top_reason": "2 posts between 2026-05-08 and 2026-05-12 had raised results (median 892 vs 282; scaled score 5.23)."
-    },
-    {
-      "draw": 0,
       "creator_id": "c094",
-      "risk": 0.9403,
-      "percentiles": {
-        "spike": 0.985,
-        "gap": 0.358,
-        "replacement": 0.776
+      "risk": 0.5504,
+      "probs": {
+        "spike": 0.55,
+        "gap": 0.0,
+        "replacement": 0.0
       },
-      "top_reason": "2 posts between 2026-02-21 and 2026-02-25 had raised results (median 18,165 vs 4,376; scaled score 3.65)."
+      "top_reason": "2 posts between 2026-02-21 and 2026-02-25 had raised results (median 18,165 vs 4,410; log-fold shift 1.30)."
     },
     {
-      "draw": 1,
-      "creator_id": "c060",
-      "risk": 1.0,
-      "percentiles": {
-        "spike": 1.0,
-        "gap": 0.522,
-        "replacement": 1.0
+      "draw": 2,
+      "creator_id": "c094",
+      "risk": 0.5504,
+      "probs": {
+        "spike": 0.55,
+        "gap": 0.0,
+        "replacement": 0.0
       },
-      "top_reason": "2 posts between 2026-05-08 and 2026-05-12 had raised results (median 892 vs 282; scaled score 5.23)."
+      "top_reason": "2 posts between 2026-02-21 and 2026-02-25 had raised results (median 18,165 vs 4,410; log-fold shift 1.30)."
     },
     {
-      "draw": 1,
-      "creator_id": "c067",
-      "risk": 0.9104,
-      "percentiles": {
-        "spike": 0.985,
-        "gap": 0.567,
-        "replacement": 0.657
+      "draw": 2,
+      "creator_id": "c135",
+      "risk": 0.3868,
+      "probs": {
+        "spike": 0.0,
+        "gap": 0.387,
+        "replacement": 0.0
       },
-      "top_reason": "2 posts between 2025-11-15 and 2025-11-16 had raised results (median 28,717 vs 14,650; scaled score 3.35)."
+      "top_reason": "2 posts between 2026-04-03 and 2026-04-11 had raised results (median 37,878 vs 21,887; log-fold shift 0.23)."
     },
     {
-      "draw": 1,
-      "creator_id": "c137",
-      "risk": 0.8806,
-      "percentiles": {
-        "spike": 0.418,
-        "gap": 0.358,
-        "replacement": 0.985
+      "draw": 3,
+      "creator_id": "c135",
+      "risk": 0.3868,
+      "probs": {
+        "spike": 0.0,
+        "gap": 0.387,
+        "replacement": 0.0
       },
-      "top_reason": "Last 5 posts differed from earlier topics (embedding distance 0.46, drift score 2.84, hashtag distance 0.50)."
+      "top_reason": "2 posts between 2026-04-03 and 2026-04-11 had raised results (median 37,878 vs 21,887; log-fold shift 0.23)."
+    },
+    {
+      "draw": 5,
+      "creator_id": "c094",
+      "risk": 0.5504,
+      "probs": {
+        "spike": 0.55,
+        "gap": 0.0,
+        "replacement": 0.0
+      },
+      "top_reason": "2 posts between 2026-02-21 and 2026-02-25 had raised results (median 18,165 vs 4,410; log-fold shift 1.30)."
     }
   ],
   "brief_fit_summary": {
@@ -361,19 +277,17 @@
     },
     "fit_threshold": 0.5,
     "creators_fit_ge_0_5": 50,
-    "d_planner_non_excluded_risk_lt_0_7": 34,
-    "d_planner_cap1_0_4_to_0_7": 12,
+    "d_planner_non_excluded_risk_lt_0_7": 50,
+    "d_planner_cap1_0_4_to_0_7": 0,
     "manual_label_status": "PENDING_MANUAL_LABELS"
   },
   "disagreement_summary": {
     "intel_source": "ML/intel.json",
     "discount_factor": 0.75,
-    "n_decisions": 50,
+    "n_decisions": 31,
     "action_counts": {
-      "discount": 30,
-      "keep": 16,
-      "cap1": 3,
-      "exclude": 1
+      "discount": 20,
+      "keep": 11
     }
   },
   "llm_baseline_status": {
@@ -383,7 +297,7 @@
   },
   "reproducibility": {
     "seed": 42,
-    "build_seed_base": 10000,
+    "train_seed_base": 20000,
     "eval_seed_base": 50000,
     "collection_date": "2026-12-27",
     "tune_start": "2026-08-07",

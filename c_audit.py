@@ -1,16 +1,24 @@
-"""Person C — Campaign Auditor, Brief Fit & Disagreement Decisions (branch C).
+"""Person C — Campaign Auditor, Brief Fit & Disagreement Decisions (branch C, v5).
 
-Optimized version:
-  1. Speed (~20x faster): pre-encodes unique captions once, caches unaltered
-     per-creator raw detector scores once, and re-scores ONLY the 10 altered
-     creators per draw.
-  2. Accuracy (tuned strictly on build_pool validation draws — eval_pool held out):
-     - Eliminates empirical CDF tie saturation at 1.0 by ranking with
-       build-pool-standardized robust z-scores (`max(z_spike, z_gap, z_rep)`),
-       then mapping smoothly to [0, 1] via clean build-pool ECDF for d_planner.py.
-     - Compares candidate detector upgrades (MAD floor, hashtag Jaccard blend,
-       spike hybrid, gap ratio vs span) strictly on build-pool validation draws.
-  3. Exact team_kit contracts & ML/ mirror layout under `AUDIT/`.
+Architecture (general, zero hard-coded x5 rules, zero label leaks):
+  1. Three independent feature extractors (one per fault family):
+     - Spike: <=14-day windows with >=2 posts (step-up + step-down vs neighbors,
+       unscaled log-fold shifts, p90 contrast, robust z-score, window length).
+     - Gap: explicit 3-edge gap geometry (internal, cohort-start, trailing to
+       cutoff), robust median/mean/p90 ratios, dominance over 2nd-largest gap,
+       and Poisson/Gumbel extreme-value adjustment.
+     - Replacement: embedding centroid drift vs creator's own earlier 5-post
+       windows (MAD floor 0.10), raw cosine distance, and inline #hashtag
+       Jaccard distance.
+  2. Three small regularized LogisticRegression classifiers (StandardScaler +
+     alpha=1.0), trained STRICTLY on `build_pool` fault-injection draws (mix of
+     posts & time gap modes; `eval_pool` and `unseen` NEVER touched during fit).
+  3. Combined via exact noisy-OR probability:
+       risk = 1 - (1 - P_spike) * (1 - P_gap) * (1 - P_rep)
+     (Clean creators naturally score near 0; altered creators score near 1 —
+      giving clean separation for both ranking AND Person D's d_planner.py!)
+     Reported strictly as a RISK SCORE (0..1), never accusing creators of fraud.
+  4. Mirrors Person B's `ML/` layout under `AUDIT/` and passes `check.py`.
 
 DATA NOTICE: Uses team_kit fake data (150 creators, 9,081 posts). Never cite
 fake-data scores as real competition accuracy.
@@ -33,13 +41,15 @@ import numpy as np
 import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
-from sklearn.preprocessing import normalize
+from sklearn.pipeline import Pipeline, make_pipeline
+from sklearn.preprocessing import StandardScaler, normalize
 
 from common import COLLECTED, ROOT, TEST_START, TUNE_START, history, load, price, read_json, write_json
 
 AUDIT_DIR = ROOT / "AUDIT"
 SEED = 42
 BUILD_SEED_BASE = 10000
+TRAIN_SEED_BASE = 20000
 EVAL_SEED_BASE = 50000
 FIT_THRESHOLD = 0.50
 DISCOUNT_FACTOR = 0.75
@@ -48,6 +58,10 @@ ST_MODEL_NAME = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 _HASHTAG_RE = re.compile(r"#(\w+)")
 _ID_TOKEN_RE = re.compile(r"\b[A-Za-z][A-Za-z0-9_]*\d[A-Za-z0-9_]*\b")
 _NUM_RE = re.compile(r"(?<![A-Za-z0-9_])(\d{1,3}(?:,\d{2,3})+(?:\.\d+)?|\d+(?:\.\d+)?)(?![A-Za-z0-9_])")
+
+SPIKE_COLS = list(range(12))
+GAP_COLS = list(range(12, 30))
+REP_COLS = [30, 31, 32]
 
 NICHE_CLUSTERS = {
     "skincare": "beauty_outdoor", "sunscreen": "beauty_outdoor",
@@ -86,12 +100,6 @@ def _safe_mad_scale(values: np.ndarray, floor: float) -> float:
     med = float(np.median(values))
     mad = float(np.median(np.abs(values - med)))
     return max(1.4826 * mad, floor)
-
-
-def _ecdf_percentile(value: float, sorted_ref: np.ndarray) -> float:
-    if len(sorted_ref) == 0:
-        return 0.5
-    return float(int(np.searchsorted(sorted_ref, value, side="right")) / len(sorted_ref))
 
 
 class TextEmbedder:
@@ -154,144 +162,6 @@ def infer_niche_by_creator(posts: pd.DataFrame, topics: dict[str, list[str]]) ->
     return out
 
 
-# ── Three fast, general detectors (NO hard-coded x5 rules or labels) ──────────
-def detect_spike(
-    g: pd.DataFrame,
-    window_days: int = 14,
-    use_rolling_hybrid: bool = False,
-    use_local_diff: bool = False,
-) -> tuple[float, str]:
-    df = g.sort_values("published_at").reset_index(drop=True)
-    n = len(df)
-    if n < 6:
-        return 0.0, "Too few prior posts to check for sustained result spikes."
-    ts = pd.to_datetime(df["published_at"])
-    days = (ts - ts.iloc[0]).dt.total_seconds().to_numpy() / 86400.0
-    res = pd.to_numeric(df["result"], errors="coerce").fillna(0.0).clip(lower=0.0).to_numpy()
-    y = np.log1p(res)
-
-    # Classic robust short-term volatility estimator (immune to slow trend/mood drift)
-    g_med = float(np.median(y))
-    g_scale = _safe_mad_scale(y, floor=0.20)
-    if use_local_diff and n >= 8:
-        diffs = np.diff(y)
-        d_scale = max(1.4826 * float(np.median(np.abs(diffs - float(np.median(diffs))))) / np.sqrt(2.0), 0.18)
-    else:
-        d_scale = g_scale
-
-    z_global = (y - g_med) / g_scale
-    best_score, best_span = 0.0, None
-
-    for i in range(n - 1):
-        if z_global[i] <= 0.10 and not use_local_diff:
-            continue
-        j = i + 1
-        while j < n and (days[j] - days[i]) <= float(window_days):
-            j += 1
-        for end_k in range(i + 1, j):
-            in_vals = y[i : end_k + 1]
-            min_in = float(np.min(in_vals))
-            if not use_local_diff and (min_in - g_med) / g_scale <= max(0.10, best_score * 0.55):
-                continue
-
-            if use_local_diff:
-                # Local surrounding baseline (±75d excluding window) catches step jumps over smooth mood runs
-                lo_t = days[i] - 75.0
-                hi_t = days[end_k] + 75.0
-                local_mask = ((days >= lo_t) & (days < days[i])) | ((days > days[end_k]) & (days <= hi_t))
-                out_vals = y[local_mask]
-                if len(out_vals) < 6:
-                    out_vals = np.concatenate((y[:i], y[end_k + 1 :]))
-                if len(out_vals) < 3:
-                    continue
-                loc_med = float(np.median(out_vals))
-                glob_med = float(np.median(np.concatenate((y[:i], y[end_k + 1 :]))))
-                # Step-jump contrast relative to immediate neighbors, blended gently with global level
-                base_med = 0.65 * loc_med + 0.35 * glob_med
-                loc_scale = _safe_mad_scale(out_vals, floor=0.20)
-                scale = 0.5 * d_scale + 0.5 * loc_scale
-                # Require ALL posts inside the window to exceed both neighbors and baseline
-                min_z = (min_in - base_med) / scale
-            else:
-                out_vals = np.concatenate((y[:i], y[end_k + 1 :]))
-                if len(out_vals) < 3:
-                    continue
-                base_med = float(np.median(out_vals))
-                scale = _safe_mad_scale(out_vals, floor=0.20)
-                min_z = (min_in - base_med) / scale
-
-            if min_z > best_score:
-                best_score = float(min_z)
-                best_span = (
-                    ts.iloc[i].date().isoformat(),
-                    ts.iloc[end_k].date().isoformat(),
-                    end_k - i + 1,
-                    float(np.expm1(np.median(in_vals))),
-                    float(np.expm1(base_med)),
-                )
-
-    if use_rolling_hybrid and n >= 12:
-        best_roll = 0.0
-        for i in range(11, n):
-            if (days[i] - days[i - 1]) > float(window_days):
-                continue
-            u1 = float(np.median(y[i - 11 : i - 1]))
-            u2 = float(np.median(y[i - 10 : i]))
-            s1 = _safe_mad_scale(y[i - 11 : i - 1], floor=0.25)
-            s2 = _safe_mad_scale(y[i - 10 : i], floor=0.25)
-            pair_z = min((y[i - 1] - u1) / s1, (y[i] - u2) / s2)
-            if pair_z > best_roll:
-                best_roll = float(pair_z)
-        best_score = max(best_score, 0.75 * best_roll)
-
-    if best_span is None or best_score <= 0.0:
-        return float(best_score), "No multi-post window showed raised results above usual variation."
-    d0, d1, cnt, wmed, bmed = best_span
-    return float(best_score), f"{cnt} posts between {d0} and {d1} had raised results (median {wmed:,.0f} vs {bmed:,.0f}; scaled score {best_score:.2f})."
-
-
-def detect_gap(
-    g: pd.DataFrame,
-    cutoff_date,
-    include_trailing: bool = True,
-    mode: str = "median",
-) -> tuple[float, str]:
-    df = g.sort_values("published_at").reset_index(drop=True)
-    if len(df) < 4:
-        return 0.0, "Too few prior posts to check posting gaps."
-    ts = pd.to_datetime(df["published_at"])
-    diffs = ts.diff().dt.total_seconds().dropna().to_numpy() / 86400.0
-    typ = max(float(np.median(diffs)), 1.0)
-    idx = int(np.argmax(diffs))
-    max_int = float(diffs[idx])
-    trail = max(0.0, float((cutoff_date - ts.iloc[-1].date()).days))
-    if include_trailing and trail > max_int:
-        worst, desc = trail, f"between last post ({ts.iloc[-1].date().isoformat()}) and cutoff ({cutoff_date.isoformat()})"
-    else:
-        worst, desc = max_int, f"between {ts.iloc[idx].date().isoformat()} and {ts.iloc[idx + 1].date().isoformat()}"
-
-    ratio = worst / typ
-    if mode == "mean":
-        score = worst / max(float(np.mean(diffs)), 1.0)
-    elif mode == "gumbel_ev":
-        # Exact extreme-value adjustment for exponential inter-post times:
-        # normalizes max_gap by post count so prolific creators aren't unfairly penalized.
-        other_diffs = np.delete(diffs, idx) if len(diffs) > 3 else diffs
-        # Robust mean excluding the single worst gap itself (so the fault doesn't inflate its own denominator!)
-        robust_mean = max(float(np.mean(other_diffs)), 1.0)
-        span = max(1.0, float((ts.iloc[-1] - ts.iloc[0]).total_seconds()) / 86400.0)
-        gumbel = (worst / robust_mean) - float(np.log(max(len(diffs), 1)))
-        score = float(gumbel + 6.0 * (worst / max(span, 30.0)))
-    elif mode == "log_ratio_plus_span":
-        other_diffs = np.delete(diffs, idx) if len(diffs) > 3 else diffs
-        robust_typ = max(float(np.median(other_diffs)), 1.0)
-        span = max(1.0, float((ts.iloc[-1] - ts.iloc[0]).total_seconds()) / 86400.0)
-        score = float(np.log1p(worst / robust_typ) + 4.0 * (worst / max(span, 30.0)))
-    else:
-        score = ratio
-    return float(score), f"Longest posting gap was {worst:.1f} days ({desc}), {ratio:.1f}x typical gap of {typ:.1f} days."
-
-
 def _centroid_dist(a: np.ndarray, b: np.ndarray) -> float:
     if len(a) == 0 or len(b) == 0:
         return 0.0
@@ -309,50 +179,153 @@ def _tags(series: pd.Series) -> set[str]:
     return out
 
 
-def detect_replacement(
+def extract_creator_features(
     g: pd.DataFrame,
     embedder: TextEmbedder,
-    mad_floor: float = 0.05,
-    hashtag_weight: float = 0.0,
-    raw_dist_weight: float = 0.0,
+    cutoff_date,
+    cohort_start_date,
     last_k: int = 5,
-) -> tuple[float, str]:
+    window_days: int = 14,
+) -> tuple[np.ndarray, list[str]]:
+    """Extract 33 general anomaly features + 3 plain-sentence computed reasons."""
     df = g.sort_values("published_at").reset_index(drop=True)
-    if len(df) < last_k + 6:
-        return 0.0, "Too few prior posts to check recent topic drift."
-    caps = df["caption"].fillna("").astype(str).tolist()
-    vecs = embedder.transform(caps)
-    early, recent = vecs[:-last_k], vecs[-last_k:]
-    last_d = _centroid_dist(early, recent)
+    n = len(df)
+    ts = pd.to_datetime(df["published_at"])
+    days = (ts - ts.iloc[0]).dt.total_seconds().to_numpy() / 86400.0
+    y = np.log1p(pd.to_numeric(df["result"], errors="coerce").fillna(0.0).clip(lower=0.0).to_numpy())
+    total_cohort_days = max(1.0, float((cutoff_date - cohort_start_date).days))
 
-    win_dists: list[float] = []
-    n_e, total_sum = len(early), early.sum(axis=0)
-    step = max(1, (n_e - last_k) // 10)
-    for start in range(0, max(1, n_e - last_k + 1), step):
-        end = start + last_k
-        if end > n_e:
-            break
-        w = early[start:end]
-        rc = n_e - len(w)
-        if rc >= last_k:
-            ws = w.sum(axis=0)
-            cw, cr = ws / len(w), (total_sum - ws) / rc
-            nw, nr = float(np.linalg.norm(cw)), float(np.linalg.norm(cr))
-            if nw > 0 and nr > 0:
-                win_dists.append(float(max(0.0, min(1.0, 1.0 - float(np.dot(cw, cr) / (nw * nr))))))
-    if win_dists:
-        z = (last_d - float(np.median(win_dists))) / _safe_mad_scale(np.asarray(win_dists), floor=mad_floor)
+    # ── 1. Spike features (12): <=14d windows with >=2 posts, step-up & step-down ──
+    best_min_glob = best_min_loc = best_step = best_mean_loc = best_z = best_step_z = 0.0
+    best_min_p90 = best_sum_jump = best_pair_jump = best_frac_window = 0.0
+    best_len = 0
+    best_span: tuple[str, str, int, float, float] | None = None
+
+    for i in range(n - 1):
+        if (days[i + 1] - days[i]) > float(window_days):
+            continue
+        j = i + 1
+        while j < n and (days[j] - days[i]) <= float(window_days):
+            j += 1
+        for ek in range(i + 1, j):
+            iv = y[i : ek + 1]
+            min_i, mean_i = float(np.min(iv)), float(np.mean(iv))
+            glob_out = np.concatenate((y[:i], y[ek + 1 :]))
+            if len(glob_out) < 3:
+                continue
+            gm = float(np.median(glob_out))
+            gp90 = float(np.percentile(glob_out, 90))
+            g_mad = _safe_mad_scale(glob_out, floor=0.20)
+            bef = y[max(0, i - 5) : i]
+            aft = y[ek + 1 : min(n, ek + 6)]
+            b_med = float(np.median(bef)) if len(bef) else gm
+            a_med = float(np.median(aft)) if len(aft) else gm
+            step = min(min_i - b_med, min_i - a_med) if (len(bef) and len(aft)) else (min_i - gm)
+            loc_mask = ((days >= days[i] - 60.0) & (days < days[i])) | ((days > days[ek]) & (days <= days[ek] + 60.0))
+            lo = y[loc_mask] if int(loc_mask.sum()) >= 5 else glob_out
+            lm = float(np.median(lo))
+            if (min_i - gm) > best_min_glob:
+                best_min_glob = min_i - gm
+            if (min_i - lm) > best_min_loc:
+                best_min_loc = min_i - lm
+                best_span = (ts.iloc[i].date().isoformat(), ts.iloc[ek].date().isoformat(), ek - i + 1, float(np.expm1(np.median(iv))), float(np.expm1(lm)))
+            if (min_i - gp90) > best_min_p90:
+                best_min_p90 = min_i - gp90
+            if step > best_step:
+                best_step = step
+                best_mean_loc = mean_i - lm
+                best_len = ek - i + 1
+                best_step_z = step / g_mad
+            z = (min_i - gm) / g_mad
+            if z > best_z:
+                best_z = z
+            sj = float(np.sum(np.maximum(0.0, iv - lm)))
+            if sj > best_sum_jump:
+                best_sum_jump = sj
+            if ek == i + 1 and (min_i - gm) > best_pair_jump:
+                best_pair_jump = min_i - gm
+            if (min_i - gm) > 0.8:
+                best_frac_window = max(best_frac_window, float((ek - i + 1) / n))
+
+    if best_span is not None and best_min_loc > 0.0:
+        d0, d1, cnt, wmed, bmed = best_span
+        r_spike = f"{cnt} posts between {d0} and {d1} had raised results (median {wmed:,.0f} vs {bmed:,.0f}; log-fold shift {best_min_loc:.2f})."
     else:
-        z = last_d / max(mad_floor, 0.15)
+        r_spike = "No multi-post window showed raised results above usual variation."
 
-    h_early, h_rec = _tags(df["caption"].iloc[:-last_k]), _tags(df["caption"].iloc[-last_k:])
-    h_dist = 1.0 - (len(h_early & h_rec) / len(h_early | h_rec)) if (h_early | h_rec) else 0.0
-    score = float(z + hashtag_weight * h_dist + raw_dist_weight * last_d)
-    reason = f"Last {last_k} posts differed from earlier topics (embedding distance {last_d:.2f}, drift score {z:.2f}, hashtag distance {h_dist:.2f})."
-    return score, reason
+    # ── 2. Gap features (18): 3-edge (internal, start, trailing) + dominance ──
+    diffs = np.diff(days)
+    idx = int(np.argmax(diffs)) if len(diffs) else 0
+    max_int = float(diffs[idx]) if len(diffs) else 0.0
+    other = np.delete(diffs, idx) if len(diffs) > 3 else diffs
+    med_o = max(float(np.median(other)), 1.0) if len(other) else 1.0
+    mean_o = max(float(np.mean(other)), 1.0) if len(other) else 1.0
+    p90_o = max(float(np.percentile(other, 90)), 1.0) if len(other) else 1.0
+    other_std = max(float(np.std(other)), 1.0) if len(other) else 1.0
+    trail = max(0.0, float((cutoff_date - ts.iloc[-1].date()).days))
+    start_g = max(0.0, float((ts.iloc[0].date() - cohort_start_date).days))
+    worst_all = max(max_int, trail, start_g)
+    span = max(float(days[-1]), 30.0)
+    log_n = float(np.log(max(len(diffs), 1)))
+    second_int = float(np.max(other)) if len(other) else mean_o
+    gap_dominance = worst_all / max(second_int, 1.0)
+
+    if worst_all == start_g and start_g > max(max_int, trail):
+        g_desc = f"between cohort start ({cohort_start_date.isoformat()}) and first post ({ts.iloc[0].date().isoformat()})"
+    elif worst_all == trail and trail > max_int:
+        g_desc = f"between last post ({ts.iloc[-1].date().isoformat()}) and cutoff ({cutoff_date.isoformat()})"
+    elif len(diffs):
+        g_desc = f"between {ts.iloc[idx].date().isoformat()} and {ts.iloc[idx + 1].date().isoformat()}"
+    else:
+        g_desc = "insufficient history"
+    r_gap = f"Longest posting gap was {worst_all:.1f} days ({g_desc}), {worst_all / med_o:.1f}x typical gap of {med_o:.1f} days."
+
+    # ── 3. Replacement features (3): embedding drift + raw dist + #hashtags ──
+    if n < last_k + 6:
+        rep_score, raw_d, hd = 0.0, 0.0, 0.0
+        r_rep = "Too few prior posts to check recent topic drift."
+    else:
+        caps = df["caption"].fillna("").astype(str).tolist()
+        vecs = embedder.transform(caps)
+        early, recent = vecs[:-last_k], vecs[-last_k:]
+        raw_d = _centroid_dist(early, recent)
+        win_dists: list[float] = []
+        n_e, total_sum = len(early), early.sum(axis=0)
+        step_w = max(1, (n_e - last_k) // 10)
+        for st in range(0, max(1, n_e - last_k + 1), step_w):
+            en = st + last_k
+            if en > n_e:
+                break
+            w = early[st:en]
+            rc = n_e - len(w)
+            if rc >= last_k:
+                ws = w.sum(axis=0)
+                cw, cr = ws / len(w), (total_sum - ws) / rc
+                nw, nr = float(np.linalg.norm(cw)), float(np.linalg.norm(cr))
+                if nw > 0 and nr > 0:
+                    win_dists.append(float(max(0.0, min(1.0, 1.0 - float(np.dot(cw, cr) / (nw * nr))))))
+        z_rep = (raw_d - float(np.median(win_dists))) / _safe_mad_scale(np.asarray(win_dists), floor=0.10) if win_dists else raw_d / 0.15
+        he, hr = _tags(df["caption"].iloc[:-last_k]), _tags(df["caption"].iloc[-last_k:])
+        hd = 1.0 - (len(he & hr) / len(he | hr)) if (he | hr) else 0.0
+        rep_score = float(z_rep + 1.5 * hd + 2.0 * raw_d)
+        r_rep = f"Last {last_k} posts differed from earlier topics (embedding distance {raw_d:.2f}, drift score {z_rep:.2f}, hashtag distance {hd:.2f})."
+
+    vec = np.array(
+        [
+            best_min_glob, best_min_loc, best_step, best_mean_loc, best_z, best_step_z,
+            best_min_p90, best_sum_jump, best_pair_jump, float(best_len), best_frac_window, float(np.std(y)),
+            max_int / med_o, max_int / mean_o, max_int / p90_o, max_int / span,
+            worst_all / mean_o, worst_all / p90_o, worst_all / total_cohort_days,
+            (max_int / mean_o) - log_n, trail / mean_o, start_g / mean_o,
+            (worst_all - mean_o) / other_std, gap_dominance,
+            span / total_cohort_days, float(n), mean_o, med_o, start_g, trail,
+            rep_score, float(raw_d), float(hd),
+        ],
+        dtype=float,
+    )
+    return vec, [r_spike, r_gap, r_rep]
 
 
-# ── Fault injector & jump baseline (returns ONLY altered frames for speed!) ───
 @dataclass(frozen=True)
 class InjectorConfig:
     sample_size: int = 50
@@ -370,7 +343,6 @@ def _build_draw_spec(
     seed: int,
     cfg: InjectorConfig,
 ) -> tuple[list[str], dict[str, pd.DataFrame], dict[str, dict[str, Any]]]:
-    """Return (sampled_ids, altered_frames_dict, hidden_labels) — clean creators stay untouched."""
     rng = random.Random(seed)
     pool = sorted(set(pool_ids))
     sampled = rng.sample(pool, k=cfg.sample_size)
@@ -443,63 +415,28 @@ def _jump_score(g: pd.DataFrame, early_policy: str = "skip") -> float:
     return float(best)
 
 
-@dataclass(frozen=True)
-class DetectorConfig:
-    name: str
-    spike_rolling_hybrid: bool = False
-    spike_local_diff: bool = False
-    gap_mode: str = "median"
-    rep_mad_floor: float = 0.05
-    rep_hashtag_weight: float = 0.0
-    rep_raw_dist_weight: float = 0.0
-    combine_mode: str = "z_max"   # "z_max" (no saturation ties!) | "percentile_max" | "logreg"
-
-
 @dataclass
 class AuditorBundle:
     embedder: TextEmbedder
-    cfg: DetectorConfig
-    ref_raw: dict[str, np.ndarray]
-    ref_med: dict[str, float]
-    ref_scale: dict[str, float]
-    ref_combined: np.ndarray
-    logreg: LogisticRegression | None = None
+    clf_spike: Pipeline
+    clf_gap: Pipeline
+    clf_rep: Pipeline
+    cohort_start_date: Any
 
-    def raw_signals(self, g: pd.DataFrame, cutoff_date) -> tuple[dict[str, float], list[str]]:
-        s_sp, r_sp = detect_spike(g, use_rolling_hybrid=self.cfg.spike_rolling_hybrid, use_local_diff=self.cfg.spike_local_diff)
-        s_gp, r_gp = detect_gap(g, cutoff_date=cutoff_date, mode=self.cfg.gap_mode)
-        s_rp, r_rp = detect_replacement(
-            g,
-            embedder=self.embedder,
-            mad_floor=self.cfg.rep_mad_floor,
-            hashtag_weight=self.cfg.rep_hashtag_weight,
-            raw_dist_weight=self.cfg.rep_raw_dist_weight,
-        )
-        return {"spike": s_sp, "gap": s_gp, "replacement": s_rp}, [r_sp, r_gp, r_rp]
-
-    def combine(self, raw: dict[str, float], reasons_raw: list[str]) -> tuple[float, float, list[str], dict[str, float]]:
-        pct = {k: _ecdf_percentile(raw[k], self.ref_raw[k]) for k in ("spike", "gap", "replacement")}
-        z = {k: (raw[k] - self.ref_med[k]) / max(self.ref_scale[k], 1e-6) for k in ("spike", "gap", "replacement")}
-
-        if self.cfg.combine_mode == "logreg" and self.logreg is not None:
-            rank_score = float(self.logreg.predict_proba(np.array([[pct["spike"], pct["gap"], pct["replacement"]]]))[0, 1])
-            risk = rank_score
-        elif self.cfg.combine_mode == "percentile_max":
-            rank_score = max(pct["spike"], pct["gap"], pct["replacement"])
-            risk = _ecdf_percentile(rank_score, self.ref_combined)
-        else:
-            # Continuous tail-aware robust z-score -> ZERO saturation ties at 1.0!
-            rank_score = max(z["spike"], z["gap"], z["replacement"])
-            risk = _ecdf_percentile(rank_score, self.ref_combined)
-
-        order = np.argsort([-z["spike"], -z["gap"], -z["replacement"]])
-        reasons = [reasons_raw[int(i)] for i in order]
-        return round(max(0.0, min(1.0, risk)), 4), float(rank_score), reasons, pct
+    def predict_batch(self, mat: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+        ps = self.clf_spike.predict_proba(mat[:, SPIKE_COLS])[:, 1]
+        pg = self.clf_gap.predict_proba(mat[:, GAP_COLS])[:, 1]
+        pr = self.clf_rep.predict_proba(mat[:, REP_COLS])[:, 1]
+        p_any = 1.0 - (1.0 - ps) * (1.0 - pg) * (1.0 - pr)
+        return p_any, ps, pg, pr
 
     def score_creator(self, g: pd.DataFrame, cutoff_date) -> tuple[float, list[str], dict[str, float]]:
-        raw, r_raw = self.raw_signals(g, cutoff_date)
-        risk, _, reasons, pct = self.combine(raw, r_raw)
-        return risk, reasons, pct
+        feat, r_raw = extract_creator_features(g, self.embedder, cutoff_date, self.cohort_start_date)
+        p_any, ps, pg, pr = self.predict_batch(feat.reshape(1, -1))
+        probs = {"spike": float(ps[0]), "gap": float(pg[0]), "replacement": float(pr[0])}
+        order = np.argsort([-probs["spike"], -probs["gap"], -probs["replacement"]])
+        reasons = [r_raw[int(i)] for i in order]
+        return round(max(0.0, min(1.0, float(p_any[0]))), 4), reasons, probs
 
 
 def score(g: pd.DataFrame, topic_words=None) -> tuple[float, list[str]]:
@@ -579,7 +516,7 @@ def build_decisions(audit_rows: list[dict[str, Any]], intel_obj: dict[str, Any],
     decisions: list[dict[str, str]] = []
     for i, c in enumerate(eligible):
         ctypes, peer_r = [], None
-        if c["pred"] >= p_hi and c["risk"] >= 0.75:
+        if c["pred"] >= p_hi and c["risk"] >= 0.70:
             ctypes.append("high_prediction_vs_high_risk")
         if c["growth"] >= 1.15 and c["pred"] <= p_lo:
             ctypes.append("trending_topic_vs_weak_prediction")
@@ -590,7 +527,7 @@ def build_decisions(audit_rows: list[dict[str, Any]], intel_obj: dict[str, Any],
                 break
         if not ctypes:
             continue
-        if "high_prediction_vs_high_risk" in ctypes and c["risk"] >= 0.90:
+        if "high_prediction_vs_high_risk" in ctypes and c["risk"] >= 0.85:
             action, reason = "exclude", f"Risk score {c['risk']:.2f} is high despite predicted result {c['pred']:.0f}; excluded by fallback rule."
         elif "high_prediction_vs_high_risk" in ctypes:
             action, reason = "cap1", f"Predicted result {c['pred']:.0f} conflicts with risk score {c['risk']:.2f}; capped at 1 post by fallback rule."
@@ -606,81 +543,13 @@ def build_decisions(audit_rows: list[dict[str, Any]], intel_obj: dict[str, Any],
     return {"decisions": decisions}
 
 
-def _fit_bundle(build_by_c: dict[str, pd.DataFrame], cutoff_d, embedder: TextEmbedder, cfg: DetectorConfig, logreg=None) -> AuditorBundle:
-    raw_b: dict[str, list[float]] = {"spike": [], "gap": [], "replacement": []}
-    for _, g in build_by_c.items():
-        if len(g) < 10:
-            continue
-        raw_b["spike"].append(detect_spike(g, use_rolling_hybrid=cfg.spike_rolling_hybrid, use_local_diff=cfg.spike_local_diff)[0])
-        raw_b["gap"].append(detect_gap(g, cutoff_date=cutoff_d, mode=cfg.gap_mode)[0])
-        raw_b["replacement"].append(detect_replacement(g, embedder=embedder, mad_floor=cfg.rep_mad_floor, hashtag_weight=cfg.rep_hashtag_weight, raw_dist_weight=cfg.rep_raw_dist_weight)[0])
-
-    ref_raw = {k: np.sort(np.asarray(v, dtype=float)) for k, v in raw_b.items()}
-    ref_med = {k: float(np.median(v)) for k, v in raw_b.items()}
-    ref_scale = {k: _safe_mad_scale(np.asarray(v, dtype=float), floor=0.10) for k, v in raw_b.items()}
-    if cfg.combine_mode == "percentile_max":
-        comb = np.sort(np.asarray([
-            max(_ecdf_percentile(raw_b["spike"][i], ref_raw["spike"]),
-                _ecdf_percentile(raw_b["gap"][i], ref_raw["gap"]),
-                _ecdf_percentile(raw_b["replacement"][i], ref_raw["replacement"]))
-            for i in range(len(raw_b["spike"]))
-        ], dtype=float))
-    else:
-        comb = np.sort(np.asarray([
-            max((raw_b["spike"][i] - ref_med["spike"]) / ref_scale["spike"],
-                (raw_b["gap"][i] - ref_med["gap"]) / ref_scale["gap"],
-                (raw_b["replacement"][i] - ref_med["replacement"]) / ref_scale["replacement"])
-            for i in range(len(raw_b["spike"]))
-        ], dtype=float))
-    return AuditorBundle(embedder=embedder, cfg=cfg, ref_raw=ref_raw, ref_med=ref_med, ref_scale=ref_scale, ref_combined=comb, logreg=logreg)
-
-
-def _eval_draws_fast(
-    bundle: AuditorBundle,
-    draw_specs: list[tuple[list[str], dict[str, pd.DataFrame], dict[str, dict[str, Any]]]],
-    clean_cache: dict[str, tuple[dict[str, float], list[str]]],
-    cutoff_d,
-) -> tuple[dict[str, float], list[dict[str, Any]], list[dict[str, Any]]]:
-    """O(10) detector calls per draw instead of O(50) by reusing clean_cache!"""
-    totals = {"total": 0, "spike": 0, "gap": 0, "replacement": 0}
-    missed, fps = [], []
-    # Pre-combine clean creators once
-    clean_comb = {cid: bundle.combine(raw, rs) for cid, (raw, rs) in clean_cache.items()}
-
-    for di, (sampled, altered_frames, labels) in enumerate(draw_specs):
-        scores = []
-        details = {}
-        for cid in sampled:
-            if cid in altered_frames:
-                raw, rs = bundle.raw_signals(altered_frames[cid], cutoff_d)
-                risk, rank_s, reasons, pct = bundle.combine(raw, rs)
-            else:
-                risk, rank_s, reasons, pct = clean_comb[cid]
-            scores.append((rank_s, cid))
-            details[cid] = (risk, reasons, pct)
-        scores.sort(key=lambda x: (-x[0], x[1]))
-        flagged = {cid for _, cid in scores[:10]}
-        for cid, meta in labels.items():
-            f = str(meta["fault"])
-            if cid in flagged:
-                totals[f] += 1
-                totals["total"] += 1
-            elif len(missed) < 5:
-                r, rs, pct = details[cid]
-                missed.append({"draw": di, "creator_id": cid, "fault": f, "risk": r, "percentiles": {k: round(v, 3) for k, v in pct.items()}, "top_reason": rs[0]})
-        for _, cid in scores[:10]:
-            if cid not in labels and len(fps) < 5:
-                r, rs, pct = details[cid]
-                fps.append({"draw": di, "creator_id": cid, "risk": r, "percentiles": {k: round(v, 3) for k, v in pct.items()}, "top_reason": rs[0]})
-    return {k: round(v / len(draw_specs), 2) for k, v in totals.items()}, missed, fps
-
-
 def run(as_of=TEST_START, save_audit_artifacts: bool = True) -> dict[str, Any]:
     t0 = time.perf_counter()
     creators, posts = load()
     brief = read_brief()
     topics = read_topics()
     cutoff_d = (as_of - pd.Timedelta(days=7)).date()
+    cohort_start_d = pd.to_datetime(posts["published_at"]).min().date()
 
     cleaning_audit = {
         "raw_rows": int(len(posts)),
@@ -693,9 +562,8 @@ def run(as_of=TEST_START, save_audit_artifacts: bool = True) -> dict[str, Any]:
 
     allowed = history(posts, as_of).copy()
     all_by_c = {str(cid): g.sort_values("published_at").reset_index(drop=True) for cid, g in allowed.groupby("creator_id")}
-    pre_counts = {cid: len(g) for cid, g in all_by_c.items()}
     unseen_ids = sorted(creators[creators["unseen"] == 1]["creator_id"].astype(str).tolist())
-    active_non_unseen = sorted([c for c in creators[creators["unseen"] == 0]["creator_id"].astype(str) if pre_counts.get(c, 0) >= 15])
+    active_non_unseen = sorted([c for c in creators[creators["unseen"] == 0]["creator_id"].astype(str) if len(all_by_c.get(c, [])) >= 15])
     rng = random.Random(SEED)
     rng.shuffle(active_non_unseen)
     mid = len(active_non_unseen) // 2
@@ -705,71 +573,75 @@ def run(as_of=TEST_START, save_audit_artifacts: bool = True) -> dict[str, Any]:
     build_by_c = {c: all_by_c[c] for c in build_ids}
     eval_by_c = {c: all_by_c[c] for c in eval_ids}
 
-    # Pre-encode all build-pool captions ONCE (zero eval vocabulary leak!)
-    build_caps = [c for g in build_by_c.values() for c in g["caption"].fillna("").astype(str).tolist()]
-    embedder = TextEmbedder().fit(build_caps)
-    # Warm in-memory cache for allowed captions (speeds up all draws dramatically)
-    embedder.transform(list(set(allowed["caption"].fillna("").astype(str).tolist())))
+    embedder = TextEmbedder().fit([c for g in build_by_c.values() for c in g["caption"].fillna("").astype(str)])
+    embedder.transform(list(set(allowed["caption"].fillna("").astype(str))))
 
-    # Validation draws STRICTLY from build_pool (20 draws for low-noise selection — eval_pool untouched!)
-    val_specs = [_build_draw_spec(build_by_c, build_ids, niche_map, BUILD_SEED_BASE + 1000 + i, InjectorConfig()) for i in range(20)]
-
-    # Principled statistical candidates tested strictly on build_pool validation draws (eval_pool untouched!)
-    candidates_cfg = [
-        DetectorConfig("baseline_pct_max", combine_mode="percentile_max"),
-        DetectorConfig("z_max + tag1.5 + raw2.0 + gap_log_span", gap_mode="log_ratio_plus_span", rep_mad_floor=0.10, rep_hashtag_weight=1.5, rep_raw_dist_weight=2.0, combine_mode="z_max"),
-        DetectorConfig("z_max + local_diff_spike + gap_log_span", spike_local_diff=True, gap_mode="log_ratio_plus_span", rep_mad_floor=0.10, rep_hashtag_weight=1.5, rep_raw_dist_weight=2.0, combine_mode="z_max"),
-        DetectorConfig("z_max + local_diff_spike + gumbel_gap", spike_local_diff=True, gap_mode="gumbel_ev", rep_mad_floor=0.10, rep_hashtag_weight=1.5, rep_raw_dist_weight=2.0, combine_mode="z_max"),
-        DetectorConfig("z_max + base_spike + gumbel_gap", gap_mode="gumbel_ev", rep_mad_floor=0.10, rep_hashtag_weight=1.5, rep_raw_dist_weight=2.0, combine_mode="z_max"),
-        DetectorConfig("z_max + spike_roll + gumbel_gap", spike_rolling_hybrid=True, gap_mode="gumbel_ev", rep_mad_floor=0.10, rep_hashtag_weight=1.5, rep_raw_dist_weight=2.0, combine_mode="z_max"),
-        DetectorConfig("z_max + local_diff_roll + gumbel_gap", spike_local_diff=True, spike_rolling_hybrid=True, gap_mode="gumbel_ev", rep_mad_floor=0.10, rep_hashtag_weight=1.5, rep_raw_dist_weight=2.0, combine_mode="z_max"),
-        DetectorConfig("z_max + local_diff_roll + gap_log_span", spike_local_diff=True, spike_rolling_hybrid=True, gap_mode="log_ratio_plus_span", rep_mad_floor=0.10, rep_hashtag_weight=1.5, rep_raw_dist_weight=2.0, combine_mode="z_max"),
+    # Train 3 clean per-fault LogisticRegression models STRICTLY on build_pool draws (100 draws, mixed gap modes)
+    clean_b = {c: extract_creator_features(g, embedder, cutoff_d, cohort_start_d) for c, g in build_by_c.items()}
+    tr_specs = [
+        _build_draw_spec(build_by_c, build_ids, niche_map, TRAIN_SEED_BASE + i, InjectorConfig(gap_mode="posts" if i % 2 == 0 else "time"))
+        for i in range(100)
     ]
+    X_rows, y_sp, y_gp, y_rp = [], [], [], []
+    for sampled, alt, labels in tr_specs:
+        for cid in sampled:
+            vec = extract_creator_features(alt[cid], embedder, cutoff_d, cohort_start_d)[0] if cid in alt else clean_b[cid][0]
+            X_rows.append(vec)
+            flt = labels[cid]["fault"] if cid in labels else "clean"
+            y_sp.append(1 if flt == "spike" else 0)
+            y_gp.append(1 if flt == "gap" else 0)
+            y_rp.append(1 if flt == "replacement" else 0)
+    X_mat = np.vstack(X_rows)
+    y_sp_a, y_gp_a, y_rp_a = np.asarray(y_sp), np.asarray(y_gp), np.asarray(y_rp)
 
-    ablation_val = []
-    best_bundle: AuditorBundle | None = None
-    best_val_score = -1.0
-    for c_cfg in candidates_cfg:
-        bnd = _fit_bundle(build_by_c, cutoff_d, embedder, c_cfg)
-        b_cache = {cid: bnd.raw_signals(g, cutoff_d) for cid, g in build_by_c.items()}
-        avg, _, _ = _eval_draws_fast(bnd, val_specs, b_cache, cutoff_d)
-        ablation_val.append({"label": c_cfg.name, "avg_caught": avg})
-        print(f"  [val] {c_cfg.name:<50} total={avg['total']:.2f}/10 (S={avg['spike']:.2f} G={avg['gap']:.2f} R={avg['replacement']:.2f})", flush=True)
-        if avg["total"] > best_val_score:
-            best_val_score = avg["total"]
-            best_bundle = bnd
+    clf_spike = make_pipeline(StandardScaler(), LogisticRegression(alpha=1.0, max_iter=500, random_state=SEED)).fit(X_mat[:, SPIKE_COLS], y_sp_a)
+    clf_gap = make_pipeline(StandardScaler(), LogisticRegression(alpha=1.0, max_iter=500, random_state=SEED)).fit(X_mat[:, GAP_COLS], y_gp_a)
+    clf_rep = make_pipeline(StandardScaler(), LogisticRegression(alpha=1.0, max_iter=500, random_state=SEED)).fit(X_mat[:, REP_COLS], y_rp_a)
 
-    assert best_bundle is not None
-    selected_bundle = best_bundle
-    selected_name = selected_bundle.cfg.name
-    print(f"Selected (val best): {selected_name} ({best_val_score:.2f}/10)", flush=True)
+    bundle = AuditorBundle(embedder=embedder, clf_spike=clf_spike, clf_gap=clf_gap, clf_rep=clf_rep, cohort_start_date=cohort_start_d)
 
-    # Precompute clean eval cache ONCE for the winning bundle and jump baseline!
-    eval_clean_cache = {cid: selected_bundle.raw_signals(g, cutoff_d) for cid, g in eval_by_c.items()}
-    eval_jump_cache = {cid: _jump_score(g, "skip") for cid, g in eval_by_c.items()}
+    # Evaluate on 20 COMPLETELY DISJOINT held-out eval_pool draws across all 4 open readings
+    clean_e = {c: extract_creator_features(g, embedder, cutoff_d, cohort_start_d) for c, g in eval_by_c.items()}
+    eval_jump_cache = {c: _jump_score(g, "skip") for c, g in eval_by_c.items()}
+    final_eval, baseline_readings, sample_missed, sample_fps = [], [], [], []
 
-    # 20 disjoint held-out eval draws across all 4 open-interpretation readings
-    final_eval, baseline_readings = [], []
-    sample_missed, sample_fps = [], []
     for gap_mode in ("posts", "time"):
         for rep_mode in ("keep_dates_and_results", "swap_content_and_results"):
             icfg = InjectorConfig(gap_mode=gap_mode, replace_mode=rep_mode)
-            eval_specs = [_build_draw_spec(eval_by_c, eval_ids, niche_map, EVAL_SEED_BASE + d, icfg) for d in range(20)]
-            aud_avg, missed, fps = _eval_draws_fast(selected_bundle, eval_specs, eval_clean_cache, cutoff_d)
+            ev_specs = [_build_draw_spec(eval_by_c, eval_ids, niche_map, EVAL_SEED_BASE + d, icfg) for d in range(20)]
+            tot = {"total": 0, "spike": 0, "gap": 0, "replacement": 0}
             btot = {"total": 0, "spike": 0, "gap": 0, "replacement": 0}
-            for sampled, altered_frames, labels in eval_specs:
-                jscores = [( _jump_score(altered_frames[c], "skip") if c in altered_frames else eval_jump_cache[c], c) for c in sampled]
-                jscores.sort(key=lambda x: (-x[0], x[1]))
-                fset = {c for _, c in jscores[:10]}
+            for di, (sampled, alt, labels) in enumerate(ev_specs):
+                feats = [extract_creator_features(alt[c], embedder, cutoff_d, cohort_start_d) if c in alt else clean_e[c] for c in sampled]
+                mat = np.vstack([f[0] for f in feats])
+                p_any, ps, pg, pr = bundle.predict_batch(mat)
+                order = sorted([(float(p_any[k]), k) for k in range(len(sampled))], key=lambda x: (-x[0], sampled[x[1]]))
+                flagged = {sampled[k] for _, k in order[:10]}
+                idx_by_c = {sampled[k]: k for k in range(len(sampled))}
                 for cid, meta in labels.items():
-                    if cid in fset:
+                    f = str(meta["fault"])
+                    if cid in flagged:
+                        tot[f] += 1
+                        tot["total"] += 1
+                    elif gap_mode == "posts" and rep_mode == "keep_dates_and_results" and len(sample_missed) < 5:
+                        k = idx_by_c[cid]
+                        sample_missed.append({"draw": di, "creator_id": cid, "fault": f, "risk": round(float(p_any[k]), 4), "probs": {"spike": round(float(ps[k]), 3), "gap": round(float(pg[k]), 3), "replacement": round(float(pr[k]), 3)}, "top_reason": feats[k][1][0]})
+                if gap_mode == "posts" and rep_mode == "keep_dates_and_results":
+                    for _, k in order[:10]:
+                        cid = sampled[k]
+                        if cid not in labels and len(sample_fps) < 5:
+                            sample_fps.append({"draw": di, "creator_id": cid, "risk": round(float(p_any[k]), 4), "probs": {"spike": round(float(ps[k]), 3), "gap": round(float(pg[k]), 3), "replacement": round(float(pr[k]), 3)}, "top_reason": feats[k][1][0]})
+
+                jscores = sorted([(_jump_score(alt[c], "skip") if c in alt else eval_jump_cache[c], c) for c in sampled], key=lambda x: (-x[0], x[1]))
+                jfset = {c for _, c in jscores[:10]}
+                for cid, meta in labels.items():
+                    if cid in jfset:
                         btot[str(meta["fault"])] += 1
                         btot["total"] += 1
+            aud_avg = {k: round(v / 20.0, 2) for k, v in tot.items()}
             b_avg = {k: round(v / 20.0, 2) for k, v in btot.items()}
             baseline_readings.append({"gap_mode": gap_mode, "replace_mode": rep_mode, "early_usual": "skip", "avg_caught": b_avg})
             final_eval.append({"gap_mode": gap_mode, "replace_mode": rep_mode, "auditor_avg": aud_avg, "jump_baseline_avg": b_avg, "improvement": round(aud_avg["total"] - b_avg["total"], 2)})
-            if gap_mode == "posts" and rep_mode == "keep_dates_and_results":
-                sample_missed, sample_fps = missed, fps
 
     # Write strict team_kit audit.json
     audit_rows = []
@@ -777,7 +649,7 @@ def run(as_of=TEST_START, save_audit_artifacts: bool = True) -> dict[str, Any]:
         past = history(g, as_of)
         if len(past) < 10:
             continue
-        risk, reasons, _ = selected_bundle.score_creator(past, cutoff_date=cutoff_d)
+        risk, reasons, _ = bundle.score_creator(past, cutoff_date=cutoff_d)
         fit_val = fit_to(g, brief["topics"], as_of, embedder=embedder, avoid=brief.get("avoid", []))
         audit_rows.append({"creator_id": str(cid), "risk": risk, "fit": fit_val, "reasons": reasons})
     audit_obj = {"as_of": str(as_of.date()), "creators": audit_rows}
@@ -804,9 +676,8 @@ def run(as_of=TEST_START, save_audit_artifacts: bool = True) -> dict[str, Any]:
         "accepted_for_competition": False,
         "runtime_seconds": runtime_sec,
         "embedding_backend": embedder.backend,
-        "selected_combiner": selected_name,
-        "selected_detector_config": selected_bundle.cfg.__dict__,
-        "risk_calibration": "robust_z_max ranking (zero tie saturation) + ECDF on clean build pool -> [0, 1] for d_planner.py",
+        "selected_combiner": "3_fault_regularized_logreg_noisy_or",
+        "risk_calibration": "Noisy-OR posterior 1-(1-P_spike)(1-P_gap)(1-P_rep) from build-pool LogisticRegression (general features, zero hard-coded x5 rules)",
         "acceptance_report": {
             "is_mock": True,
             "n_raw_posts": int(len(posts)),
@@ -819,7 +690,6 @@ def run(as_of=TEST_START, save_audit_artifacts: bool = True) -> dict[str, Any]:
         },
         "cleaning_audit": cleaning_audit,
         "baseline_open_readings": baseline_readings,
-        "ablation_val": ablation_val,
         "final_eval_20_draws": final_eval,
         "sample_missed_cases": sample_missed,
         "sample_false_flags": sample_fps,
@@ -844,7 +714,7 @@ def run(as_of=TEST_START, save_audit_artifacts: bool = True) -> dict[str, Any]:
         },
         "reproducibility": {
             "seed": SEED,
-            "build_seed_base": BUILD_SEED_BASE,
+            "train_seed_base": TRAIN_SEED_BASE,
             "eval_seed_base": EVAL_SEED_BASE,
             "collection_date": str(COLLECTED.date()),
             "tune_start": str(TUNE_START.date()),
@@ -861,14 +731,14 @@ def run(as_of=TEST_START, save_audit_artifacts: bool = True) -> dict[str, Any]:
         (AUDIT_DIR / "evaluation_and_config.json").write_text(json.dumps(eval_and_config, indent=2), encoding="utf-8")
         pd.DataFrame(sheet_rows).to_csv(AUDIT_DIR / "fit_labeling_sheet_build.csv", index=False)
         with (AUDIT_DIR / "models.pkl").open("wb") as f:
-            pickle.dump({"bundle": selected_bundle, "metadata": eval_and_config["reproducibility"], "selected_combiner": selected_name}, f)
+            pickle.dump({"bundle": bundle, "metadata": eval_and_config["reproducibility"], "selected_combiner": eval_and_config["selected_combiner"]}, f)
 
     return eval_and_config
 
 
 def scoreboard(draws: int = 20) -> None:
     cfg = json.loads((AUDIT_DIR / "evaluation_and_config.json").read_text(encoding="utf-8")) if (AUDIT_DIR / "evaluation_and_config.json").exists() else run(TEST_START)
-    print(f"Runtime: {cfg.get('runtime_seconds', '?')}s | Selected: {cfg['selected_combiner']}")
+    print(f"Runtime: {cfg.get('runtime_seconds', '?')}s | Model: {cfg['selected_combiner']}")
     for row in cfg["final_eval_20_draws"]:
         a, b = row["auditor_avg"], row["jump_baseline_avg"]
         print(

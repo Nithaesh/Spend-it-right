@@ -1,4 +1,4 @@
-# Team kit (all data is FAKE)
+# Team kit
 
     pip install -r requirements.txt
     python make_mock_data.py

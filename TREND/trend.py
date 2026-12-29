@@ -1,7 +1,8 @@
 """Forecast weekly topic growth from the local Part 3 handoff.
 
 Baseline: last month's growth.
-Model: a small LightGBM regressor on the previous 8 weekly topic counts.
+Model: a small LightGBM regressor on the previous 8 weekly topic counts plus
+2-week growth, blended 50/50 with 2-week recent momentum.
 Only train and tuning rows are loaded; no final-test rows are used.
 """
 
@@ -37,6 +38,7 @@ SEED = 42
 
 TUNING_ORIGINS = [TUNING_START + WEEK * i for i in range(5)]
 WEEK_COLUMNS = [f"w{i}" for i in range(1, 9)]
+MODEL_FEATURES = WEEK_COLUMNS + ["growth_2w"]
 
 
 def load_handoff(handoff_dir: Path):
@@ -91,6 +93,10 @@ def feature_frame(daily: pd.DataFrame, topics: list[str], origin: pd.Timestamp) 
     frame["prior4"] = frame[WEEK_COLUMNS[:4]].sum(axis=1)
     frame["last4"] = frame[WEEK_COLUMNS[4:]].sum(axis=1)
     frame["history8"] = frame["prior4"] + frame["last4"]
+    frame["growth_2w"] = (
+        (frame["w7"] + frame["w8"] + SMOOTHING)
+        / (frame["w5"] + frame["w6"] + SMOOTHING)
+    )
     return frame
 
 
@@ -155,12 +161,23 @@ def fit_model(examples: pd.DataFrame) -> lgb.LGBMRegressor:
     if examples.empty:
         raise RuntimeError("No eligible training examples.")
     model = make_model()
-    model.fit(examples[WEEK_COLUMNS], examples["growth"].astype(float))
+    model.fit(examples[MODEL_FEATURES], examples["growth"].astype(float))
     return model
 
 
+def recent_momentum(frame: pd.DataFrame) -> pd.Series:
+    """2-week recent momentum: (last 2 weeks + 5) / (prior 2 weeks + 5)."""
+    return pd.Series(
+        frame["growth_2w"].to_numpy(dtype=float),
+        index=frame["topic"].astype(str).to_numpy(),
+        dtype=float,
+    )
+
+
 def predict_growth(model: lgb.LGBMRegressor, frame: pd.DataFrame) -> pd.Series:
-    predicted = np.clip(model.predict(frame[WEEK_COLUMNS]), 0.0, None)
+    model_growth = np.clip(model.predict(frame[MODEL_FEATURES]), 0.0, None)
+    momentum = recent_momentum(frame).to_numpy(dtype=float)
+    predicted = 0.5 * model_growth + 0.5 * momentum
     return pd.Series(predicted, index=frame["topic"].astype(str).to_numpy(), dtype=float)
 
 
@@ -242,7 +259,7 @@ def write_final_forecast(
     if frame.empty:
         raise RuntimeError("No eligible topics at the final forecast origin.")
 
-    predicted = np.clip(model.predict(frame[WEEK_COLUMNS]), 0.0, None)
+    predicted = predict_growth(model, frame).to_numpy(dtype=float)
     forecast = pd.DataFrame(
         {
             "topic": frame["topic"].astype(str),

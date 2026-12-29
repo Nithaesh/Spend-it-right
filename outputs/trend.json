@@ -1,0 +1,15 @@
+{
+ "as_of": "2026-10-02",
+ "topics": [
+  {"topic": "skin_brightening", "past_posts": 65, "predicted_posts": 124, "growth": 1.843, "rank": 1},
+  {"topic": "glass_skin", "past_posts": 48, "predicted_posts": 76, "growth": 1.537, "rank": 2},
+  {"topic": "body_care", "past_posts": 4, "predicted_posts": 9, "growth": 1.528, "rank": 3},
+  {"topic": "dry_skin", "past_posts": 24, "predicted_posts": 37, "growth": 1.459, "rank": 4},
+  {"topic": "face_mask", "past_posts": 9, "predicted_posts": 15, "growth": 1.446, "rank": 5},
+  {"topic": "long_hair", "past_posts": 15, "predicted_posts": 23, "growth": 1.418, "rank": 6},
+  {"topic": "bridal_makeup", "past_posts": 22, "predicted_posts": 32, "growth": 1.359, "rank": 7},
+  {"topic": "belly_fat", "past_posts": 53, "predicted_posts": 71, "growth": 1.308, "rank": 8},
+  {"topic": "retinol", "past_posts": 3, "predicted_posts": 5, "growth": 1.302, "rank": 9},
+  {"topic": "oily_skin", "past_posts": 23, "predicted_posts": 31, "growth": 1.275, "rank": 10}
+ ]
+}

@@ -1,463 +1,594 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { AlertTriangle, CheckCircle2, Cpu, MessageSquare, ShieldAlert, Sparkles, Zap } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import Link from "next/link";
 import {
-  approvePlan,
-  askCopilot,
+  ArrowUpRight,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  GitBranch,
+  Mic,
+  ShieldAlert,
+  SlidersHorizontal,
+  Sparkles,
+} from "lucide-react";
+import { AppShell } from "@/components/layout/AppShell";
+import { ConfirmDialog, ErrorBanner } from "@/components/common/UiPrimitives";
+import { AgentTeamGrid } from "@/components/agents/AgentTeamGrid";
+import { PlanCharts } from "@/components/charts/PlanCharts";
+import { CreatorAllocationTable } from "@/components/tables/CreatorAllocationTable";
+import { AskCopilotDrawer } from "@/components/results/AskCopilotDrawer";
+import { approvePlan, askCopilot, fetchDefaultBrief, generatePlan, parseBrief } from "@/lib/api";
+import { formatCompact, formatINR, formatNumber, riskMeta } from "@/lib/format";
+import type {
   BriefData,
-  fetchDefaultBrief,
-  fetchHealth,
-  generatePlan,
+  LedgerSummary,
   Limits,
-  parseBrief,
+  LlmTelemetry,
   PlanResponse,
-  runStressTest,
   Toggles,
-} from "@/lib/api";
+  TrendTopic,
+} from "@/types/campaign";
 
-export default function WorkspacePage() {
-  const [health, setHealth] = useState<{ is_mock_data: boolean; n_creators: number; n_posts: number; llm: { configured: boolean; model: string } } | null>(null);
+export default function CampaignWorkspacePage() {
+  const [activeTab, setActiveTab] = useState<"overview" | "allocation" | "risk">("overview");
+  const [watchlistFilter, setWatchlistFilter] = useState<"backed" | "skipped">("backed");
+
   const [briefText, setBriefText] = useState("");
   const [parsedBrief, setParsedBrief] = useState<BriefData | undefined>(undefined);
-  const [budget, setBudget] = useState(1_000_000);
-  const [toggles, setToggles] = useState<Toggles>({ use_trend: true, use_audit: true, use_intel: true, use_live_llm: true });
-  const [limits, setLimits] = useState<Limits>({ min_creators: 4, max_mega: 2, max_posts: 3, max_share: 0.35 });
+  const [budget, setBudget] = useState<number>(1_000_000);
+  const [showBriefEditor, setShowBriefEditor] = useState(false);
+
+  const [toggles, setToggles] = useState<Toggles>({
+    use_trend: true,
+    use_audit: true,
+    use_intel: true,
+    use_live_llm: true,
+  });
+  const [limits, setLimits] = useState<Limits>({
+    min_creators: 4,
+    max_mega: 2,
+    max_posts: 3,
+    max_share: 0.35,
+  });
 
   const [plan, setPlan] = useState<PlanResponse | null>(null);
-  const [ledger, setLedger] = useState<Record<string, unknown> | null>(null);
-  const [llmTel, setLlmTel] = useState<Record<string, unknown> | null>(null);
-  const [trendTopics, setTrendTopics] = useState<Array<{ topic: string; past_posts: number; predicted_posts: number; growth: number; rank: number }>>([]);
+  const [ledger, setLedger] = useState<LedgerSummary | null>(null);
+  const [llmTel, setLlmTel] = useState<LlmTelemetry | null>(null);
+  const [trendTopics, setTrendTopics] = useState<TrendTopic[]>([]);
 
-  const [faultCid, setFaultCid] = useState("");
-  const [faultType, setFaultType] = useState("spike");
-  const [stressDiff, setStressDiff] = useState<Array<{ creator_id: string; before_posts: number; after_posts: number }> | null>(null);
-
-  const [activeTab, setActiveTab] = useState<"flip" | "change" | "ledger" | "trends">("flip");
-  const [question, setQuestion] = useState("");
-  const [askReply, setAskReply] = useState<{ answer: string; suggested_budget?: number } | null>(null);
-
-  const [loading, setLoading] = useState(false);
+  const [inlineAsk, setInlineAsk] = useState("");
+  const [inlineReply, setInlineReply] = useState<string | null>(null);
+  const [generating, setGenerating] = useState(false);
+  const [parsing, setParsing] = useState(false);
+  const [approving, setApproving] = useState(false);
+  const [confirmOpen, setConfirmOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    Promise.all([fetchHealth(), fetchDefaultBrief()])
-      .then(([h, b]) => {
-        setHealth(h);
-        setParsedBrief(b.brief);
-        setBudget(b.brief.budget);
-        setBriefText(`${b.brief.brand}\n${b.brief.goal}\nTopics: ${b.brief.topics.join(", ")}\nAvoid: ${b.brief.avoid.join(", ")}`);
-        setTrendTopics(b.trend_topics || []);
+    fetchDefaultBrief()
+      .then((res) => {
+        setParsedBrief(res.brief);
+        setBudget(res.brief.budget);
+        setBriefText(
+          `${res.brief.brand}\n${res.brief.goal}\nTopics: ${res.brief.topics.join(", ")}\nAvoid: ${res.brief.avoid.join(", ")}`
+        );
+        setTrendTopics(res.trend_topics || []);
       })
-      .catch((e) => setError(e.message));
+      .catch(() => {});
   }, []);
 
   async function handleParseBrief() {
     setError(null);
+    setParsing(true);
     try {
       const res = await parseBrief(briefText, budget);
       setParsedBrief(res.brief);
       setBudget(res.brief.budget);
-    } catch (e: unknown) {
-      setError(e instanceof Error ? e.message : "Failed to parse brief");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to parse brief.");
+    } finally {
+      setParsing(false);
     }
   }
 
   async function handleGenerate(overrideBudget?: number) {
-    setLoading(true);
+    const targetBudget = overrideBudget ?? budget;
+    if (!Number.isFinite(targetBudget) || targetBudget <= 0) {
+      setError("Budget must be a positive number of rupees.");
+      return;
+    }
     setError(null);
-    setStressDiff(null);
+    setGenerating(true);
     try {
-      const b = overrideBudget ?? budget;
-      const res = await generatePlan({ budget: b, brief: parsedBrief, toggles, limits });
+      const res = await generatePlan({ budget: targetBudget, brief: parsedBrief, toggles, limits });
       setPlan(res.plan);
       setLedger(res.ledger);
       setLlmTel(res.llm_telemetry);
-      if (res.plan.creators.length > 0 && !faultCid) {
-        setFaultCid(res.plan.creators[0].creator_id);
+      if (typeof window !== "undefined") {
+        sessionStorage.setItem("sir_last_budget", String(targetBudget));
+        sessionStorage.setItem("sir_last_toggles", JSON.stringify(toggles));
+        sessionStorage.setItem("sir_last_limits", JSON.stringify(limits));
+        if (parsedBrief) sessionStorage.setItem("sir_last_brief", JSON.stringify(parsedBrief));
+        if (res.plan.creators.length > 0) {
+          sessionStorage.setItem("sir_plan_creators", JSON.stringify(res.plan.creators.map((c) => c.creator_id)));
+        }
       }
-    } catch (e: unknown) {
-      setError(e instanceof Error ? e.message : "Optimization failed");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Optimization failed.");
     } finally {
-      setLoading(false);
+      setGenerating(false);
     }
   }
 
-  async function handleStressTest() {
-    if (!faultCid) return;
-    setLoading(true);
-    setError(null);
-    try {
-      const res = await runStressTest({ budget, brief: parsedBrief, toggles, limits, fault_creator_id: faultCid, fault_type: faultType });
-      setPlan(res.after);
-      setStressDiff(res.changes);
-    } catch (e: unknown) {
-      setError(e instanceof Error ? e.message : "Stress test failed");
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  async function handleAsk(e: React.FormEvent) {
+  async function handleInlineAsk(e: React.FormEvent) {
     e.preventDefault();
-    if (!plan || !question.trim()) return;
+    if (!plan || !inlineAsk.trim()) return;
     setError(null);
     try {
-      const res = await askCopilot({ question, plan, toggles, limits });
-      setAskReply(res);
-    } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "Question failed");
+      const res = await askCopilot({ question: inlineAsk, plan, toggles, limits });
+      setInlineReply(res.answer);
+      if (res.suggested_budget) {
+        setBudget(res.suggested_budget);
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Ask failed.");
     }
   }
 
   async function handleApprove() {
     if (!plan) return;
-    const res = await approvePlan(plan);
-    setPlan(res.plan);
+    setApproving(true);
+    try {
+      const res = await approvePlan(plan);
+      setPlan(res.plan);
+      setConfirmOpen(false);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Approval failed.");
+    } finally {
+      setApproving(false);
+    }
   }
 
   return (
-    <div className="space-y-6">
-      {/* Status & Brief Bar */}
-      <section className="rounded-xl border border-slate-800 bg-slate-900/70 p-4 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-xs">
-            {health && (
-              <>
-                <span className={`px-2.5 py-1 rounded-full font-medium ${health.is_mock_data ? "bg-amber-500/15 text-amber-300 border border-amber-500/30" : "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"}`}>
-                  {health.is_mock_data ? `Mock Dataset (${health.n_creators} creators, ${health.n_posts} posts)` : `Real Dataset (${health.n_creators} creators)`}
-                </span>
-                <span className={`px-2.5 py-1 rounded-full font-medium ${health.llm.configured ? "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30" : "bg-slate-800 text-slate-300 border border-slate-700"}`}>
-                  LLM: {health.llm.configured ? `Live (${health.llm.model})` : "Rule Fallback (set LLM_API_KEY in .env)"}
-                </span>
-              </>
-            )}
-          </div>
-          <div className="flex items-center gap-2">
-            <button onClick={handleParseBrief} className="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center gap-1.5 transition">
-              <Sparkles className="w-3.5 h-3.5 text-emerald-400" /> Parse Brief
-            </button>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
-          <div className="lg:col-span-8">
-            <label className="block text-xs font-medium text-slate-400 mb-1">Campaign Brief (Plain Language)</label>
-            <textarea
-              value={briefText}
-              onChange={(e) => setBriefText(e.target.value)}
-              rows={2}
-              className="w-full rounded-lg bg-slate-950 border border-slate-800 px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500"
-            />
-          </div>
-          <div className="lg:col-span-2">
-            <label className="block text-xs font-medium text-slate-400 mb-1">Budget (₹)</label>
-            <input
-              type="number"
-              min={20000}
-              step={50000}
-              value={budget}
-              onChange={(e) => setBudget(Number(e.target.value))}
-              className="w-full rounded-lg bg-slate-950 border border-slate-800 px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500"
-            />
-          </div>
-          <div className="lg:col-span-2">
-            <button
-              onClick={() => handleGenerate()}
-              disabled={loading}
-              className="w-full rounded-lg bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-slate-950 font-semibold py-2 px-4 text-sm transition"
-            >
-              {loading ? "Optimizing..." : "Generate Plan"}
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {error && (
-        <div className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-200 flex items-center gap-2">
-          <AlertTriangle className="w-4 h-4 shrink-0" /> {error}
-        </div>
-      )}
-
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Left Control Rail */}
-        <aside className="lg:col-span-3 space-y-4">
-          <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4 space-y-3">
-            <h2 className="text-sm font-semibold text-slate-200 flex items-center gap-2"><Cpu className="w-4 h-4 text-emerald-400" /> AI Agents</h2>
-            {([
-              ["use_trend", "Trend Scout (LightGBM+Ridge)"],
-              ["use_intel", "Influencer Intel (CQR)"],
-              ["use_audit", "Campaign Auditor (Noisy-OR)"],
-              ["use_live_llm", "Live LLM Decisions"],
-            ] as const).map(([key, label]) => (
-              <label key={key} className="flex items-center justify-between text-xs text-slate-300 cursor-pointer">
-                <span>{label}</span>
-                <input
-                  type="checkbox"
-                  checked={toggles[key]}
-                  onChange={(e) => setToggles({ ...toggles, [key]: e.target.checked })}
-                  className="accent-emerald-500 w-4 h-4"
-                />
-              </label>
+    <AppShell
+      title="Welcome, Campaign Lead"
+      subtitle="Here's your AI-optimized influencer investment overview."
+    >
+      <div className="space-y-6 pb-20">
+        {/* Top Helios Pill Bar + Inline Ask */}
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="inline-flex items-center gap-1.5 p-1 rounded-full bg-[#14101A] border border-white/[0.08]">
+            {(
+              [
+                ["overview", "Overview"],
+                ["allocation", "Allocation"],
+                ["risk", "Risk & Agents"],
+              ] as const
+            ).map(([key, label]) => (
+              <button
+                key={key}
+                type="button"
+                onClick={() => setActiveTab(key)}
+                className={`px-4 py-1.5 rounded-full text-xs font-medium transition ${
+                  activeTab === key
+                    ? "bg-gradient-to-r from-[#5D497A]/80 to-[#382C4C]/80 text-[#F5F2FA] border border-[#D6BAFF]/25"
+                    : "text-[#9E97AC] hover:text-white"
+                }`}
+              >
+                {label}
+              </button>
             ))}
           </div>
 
-          <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4 space-y-3">
-            <h2 className="text-sm font-semibold text-slate-200">Editable Hard Limits</h2>
-            <div className="grid grid-cols-2 gap-2 text-xs">
-              <div>
-                <label className="text-slate-400">Min creators</label>
-                <input type="number" min={1} max={20} value={limits.min_creators} onChange={(e) => setLimits({ ...limits, min_creators: Number(e.target.value) })} className="mt-1 w-full rounded bg-slate-950 border border-slate-800 px-2 py-1" />
+          <form onSubmit={handleInlineAsk} className="w-full sm:w-80 relative">
+            <Mic className="w-3.5 h-3.5 text-[#D6BAFF] absolute left-4 top-3" />
+            <input
+              value={inlineAsk}
+              onChange={(e) => setInlineAsk(e.target.value)}
+              placeholder={plan ? "Ask spendit.ai anything…" : "Generate a plan first to ask…"}
+              disabled={!plan}
+              className="w-full rounded-full bg-[#14101A] border border-white/[0.08] pl-10 pr-4 py-2 text-xs text-[#F5F2FA] placeholder:text-[#7A7389] focus:outline-none focus:border-[#D6BAFF]/50 disabled:opacity-50"
+            />
+          </form>
+        </div>
+
+        {inlineReply && (
+          <div className="rounded-2xl bg-[#1D1726] border border-[#D6BAFF]/25 px-4 py-3 text-xs text-[#F5F2FA] flex items-center justify-between gap-3">
+            <span>{inlineReply}</span>
+            <button onClick={() => setInlineReply(null)} className="text-[#9E97AC] hover:text-white text-[11px]">
+              Dismiss
+            </button>
+          </div>
+        )}
+
+        {error && <ErrorBanner message={error} />}
+
+        {/* Collapsible Brief & Budget Editor */}
+        <div className="rounded-3xl bg-[#14101A] border border-white/[0.08] p-4 sm:p-5 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="text-xs font-medium text-[#D6BAFF]">
+                {parsedBrief?.brand || "Campaign Brief"}
+              </span>
+              <span className="text-xs text-[#7A7389]">·</span>
+              <span className="text-xs text-[#9E97AC] font-mono tabular-nums">
+                Budget: {formatINR(budget)}
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowBriefEditor(!showBriefEditor)}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1E1828] border border-white/[0.08] text-xs text-[#F5F2FA] hover:border-[#D6BAFF]/40 transition"
+            >
+              <SlidersHorizontal className="w-3.5 h-3.5 text-[#D6BAFF]" />
+              Edit Brief &amp; Limits
+              {showBriefEditor ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+            </button>
+          </div>
+
+          {showBriefEditor && (
+            <div className="pt-3 border-t border-white/[0.06] grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
+              <div className="lg:col-span-6">
+                <label className="block text-[11px] text-[#9E97AC] mb-1">Plain-English Campaign Brief</label>
+                <textarea
+                  rows={2}
+                  value={briefText}
+                  onChange={(e) => setBriefText(e.target.value)}
+                  className="w-full rounded-2xl bg-[#0B090E] border border-white/[0.08] px-3 py-2 text-xs text-[#F5F2FA] focus:outline-none focus:border-[#D6BAFF]"
+                />
               </div>
-              <div>
-                <label className="text-slate-400">Max 1M+</label>
-                <input type="number" min={0} max={10} value={limits.max_mega} onChange={(e) => setLimits({ ...limits, max_mega: Number(e.target.value) })} className="mt-1 w-full rounded bg-slate-950 border border-slate-800 px-2 py-1" />
+              <div className="lg:col-span-2">
+                <label className="block text-[11px] text-[#9E97AC] mb-1">Budget (INR)</label>
+                <input
+                  type="number"
+                  min={20000}
+                  step={50000}
+                  value={budget}
+                  onChange={(e) => setBudget(Number(e.target.value))}
+                  className="w-full rounded-2xl bg-[#0B090E] border border-white/[0.08] px-3 py-2 text-xs font-mono tabular-nums text-[#F5F2FA]"
+                />
               </div>
-              <div>
-                <label className="text-slate-400">Max posts</label>
-                <input type="number" min={1} max={5} value={limits.max_posts} onChange={(e) => setLimits({ ...limits, max_posts: Number(e.target.value) })} className="mt-1 w-full rounded bg-slate-950 border border-slate-800 px-2 py-1" />
+              <div className="lg:col-span-2">
+                <label className="block text-[11px] text-[#9E97AC] mb-1">Max 1M+ / Min Creators</label>
+                <div className="flex gap-2">
+                  <input
+                    type="number"
+                    min={0}
+                    max={10}
+                    value={limits.max_mega}
+                    onChange={(e) => setLimits({ ...limits, max_mega: Number(e.target.value) })}
+                    className="w-1/2 rounded-2xl bg-[#0B090E] border border-white/[0.08] px-2.5 py-2 text-xs font-mono"
+                  />
+                  <input
+                    type="number"
+                    min={1}
+                    max={20}
+                    value={limits.min_creators}
+                    onChange={(e) => setLimits({ ...limits, min_creators: Number(e.target.value) })}
+                    className="w-1/2 rounded-2xl bg-[#0B090E] border border-white/[0.08] px-2.5 py-2 text-xs font-mono"
+                  />
+                </div>
               </div>
-              <div>
-                <label className="text-slate-400">Max share</label>
-                <input type="number" min={0.1} max={1} step={0.05} value={limits.max_share} onChange={(e) => setLimits({ ...limits, max_share: Number(e.target.value) })} className="mt-1 w-full rounded bg-slate-950 border border-slate-800 px-2 py-1" />
+              <div className="lg:col-span-2 flex gap-2">
+                <button
+                  type="button"
+                  onClick={handleParseBrief}
+                  disabled={parsing}
+                  className="w-1/2 rounded-full bg-[#1E1828] border border-white/[0.08] py-2 text-xs text-[#F5F2FA]"
+                >
+                  {parsing ? "…" : "Parse"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleGenerate()}
+                  disabled={generating}
+                  className="w-1/2 rounded-full bg-[#D6BAFF] text-[#0B090E] font-semibold py-2 text-xs"
+                >
+                  {generating ? "…" : "Run"}
+                </button>
               </div>
+            </div>
+          )}
+        </div>
+
+        {/* HELIOS 3-COLUMN BENTO GRID */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          {/* Left Column: Total Allocated + Plum Glow "Decisions Powered by Data" */}
+          <div className="lg:col-span-4 space-y-5">
+            <div className="rounded-3xl bg-[#14101A] border border-white/[0.08] p-6 space-y-4">
+              <div className="flex items-center justify-between">
+                <span className="text-sm text-[#9E97AC]">Total Allocated</span>
+                <span className="px-3 py-1 rounded-full bg-[#1E1828] border border-white/[0.08] text-xs font-mono text-[#F5F2FA] tabular-nums">
+                  {plan ? `${plan.creators.length} creators` : "Ready"}
+                </span>
+              </div>
+              <div className="text-3xl sm:text-4xl font-semibold tracking-tight tabular-nums text-[#F5F2FA]">
+                {plan ? formatINR(plan.spent) : formatINR(budget)}
+              </div>
+              <div className="text-xs text-[#9E97AC] tabular-nums">
+                {plan
+                  ? `${formatINR(plan.remaining)} remaining · Expected ${formatNumber(plan.total.mid)} (80%: ${formatNumber(plan.total.low)}–${formatNumber(plan.total.high)})`
+                  : "Click Optimize Campaign below to run all 4 AI/ML agents."}
+              </div>
+            </div>
+
+            <div className="relative rounded-3xl bg-[#14101A] border border-[#D6BAFF]/20 p-6 overflow-hidden text-center space-y-4">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-16 left-1/2 -translate-x-1/2 w-64 h-40 rounded-full bg-[#B99AFB]/30 blur-3xl"
+              />
+              <div className="relative space-y-2">
+                <h2 className="text-lg font-semibold text-[#F5F2FA]">Decisions Powered by Data</h2>
+                <p className="text-xs text-[#9E97AC] leading-relaxed">
+                  Move beyond guesswork with LightGBM predictions, CQR uncertainty bounds, and PuLP MILP allocation.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => handleGenerate()}
+                disabled={generating}
+                className="relative inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-[#C8A8FF] to-[#9E82E8] text-[#0B090E] text-xs font-semibold shadow-[0_6px_24px_rgba(185,154,251,0.35)] hover:opacity-95 disabled:opacity-50 transition"
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                {generating ? "Optimizing Plan…" : plan ? "Re-run AI Insights" : "Explore AI Insights"}
+              </button>
+              {llmTel && (
+                <div className="relative text-[11px] font-mono text-[#9E97AC]">
+                  Mode: {llmTel.mode} · Runtime {(plan?.runtime_seconds ?? 0).toFixed(2)}s
+                </div>
+              )}
             </div>
           </div>
 
-          <div className="rounded-xl border border-rose-500/30 bg-rose-950/20 p-4 space-y-3">
-            <h2 className="text-sm font-semibold text-rose-200 flex items-center gap-2"><Zap className="w-4 h-4 text-rose-400" /> Break It Live</h2>
-            <p className="text-xs text-slate-400">Plant a fault in a chosen creator to watch the Auditor react and the MILP plan adapt.</p>
-            <input
-              type="text"
-              placeholder="Creator ID (e.g. c003)"
-              value={faultCid}
-              onChange={(e) => setFaultCid(e.target.value)}
-              className="w-full rounded bg-slate-950 border border-slate-800 px-2.5 py-1.5 text-xs"
-            />
-            <select value={faultType} onChange={(e) => setFaultType(e.target.value)} className="w-full rounded bg-slate-950 border border-slate-800 px-2.5 py-1.5 text-xs">
-              <option value="spike">5x Result Spike (14d)</option>
-              <option value="gap">1/3 History Deleted (Gap)</option>
-              <option value="replacement">Last 5 Captions Replaced</option>
-            </select>
-            <button onClick={handleStressTest} disabled={loading || !faultCid} className="w-full rounded-lg bg-rose-500 hover:bg-rose-400 disabled:opacity-50 text-white font-medium py-1.5 text-xs transition">
-              Plant Fault &amp; Re-plan
-            </button>
-            {stressDiff && (
-              <div className="text-xs bg-slate-950/80 rounded p-2 space-y-1 border border-slate-800">
-                <div className="font-medium text-rose-300">Plan Diff:</div>
-                {stressDiff.map((c) => (
-                  <div key={c.creator_id} className="text-slate-300">
-                    {c.creator_id}: {c.before_posts} → {c.after_posts} posts
+          {/* Middle Column: Creator Watchlist (Backed vs Skipped) */}
+          <div className="lg:col-span-4 rounded-3xl bg-[#14101A] border border-white/[0.08] p-6 flex flex-col">
+            <div className="flex items-center justify-between gap-2 mb-4">
+              <h2 className="text-base font-semibold text-[#F5F2FA]">Creator Watchlist</h2>
+              <div className="inline-flex rounded-full bg-[#0B090E] p-0.5 border border-white/[0.08] text-[11px]">
+                <button
+                  type="button"
+                  onClick={() => setWatchlistFilter("backed")}
+                  className={`px-3 py-1 rounded-full transition ${
+                    watchlistFilter === "backed" ? "bg-[#F5F2FA] text-[#0B090E] font-medium" : "text-[#9E97AC]"
+                  }`}
+                >
+                  Backed
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setWatchlistFilter("skipped")}
+                  className={`px-3 py-1 rounded-full transition ${
+                    watchlistFilter === "skipped" ? "bg-[#F5F2FA] text-[#0B090E] font-medium" : "text-[#9E97AC]"
+                  }`}
+                >
+                  Skipped
+                </button>
+              </div>
+            </div>
+
+            <div className="space-y-3 flex-1">
+              {!plan ? (
+                <div className="h-full flex items-center justify-center text-xs text-[#7A7389] py-12">
+                  Run AI Insights to populate creator rankings.
+                </div>
+              ) : watchlistFilter === "backed" ? (
+                plan.creators.slice(0, 5).map((c) => {
+                  const rm = riskMeta(c.audit_risk);
+                  return (
+                    <div
+                      key={c.creator_id}
+                      className="flex items-center justify-between gap-3 py-2 border-b border-white/[0.05] last:border-none"
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className="w-8 h-8 rounded-full bg-[#211B2B] border border-white/[0.08] flex items-center justify-center text-[11px] font-mono text-[#D6BAFF] shrink-0">
+                          {(c.niche || "CR").slice(0, 2).toUpperCase()}
+                        </div>
+                        <div className="min-w-0">
+                          <div className="text-xs font-medium text-[#F5F2FA] truncate">
+                            {c.display_name}
+                          </div>
+                          <div className="text-[11px] text-[#7A7389]">
+                            {formatCompact(c.followers)} followers · {c.posts} post{c.posts > 1 ? "s" : ""}
+                          </div>
+                        </div>
+                      </div>
+                      <div className="text-right shrink-0">
+                        <div className="text-xs font-semibold tabular-nums text-[#F5F2FA]">
+                          {formatINR(c.amount)}
+                        </div>
+                        <div
+                          className={`text-[11px] tabular-nums ${
+                            rm.tone === "danger"
+                              ? "text-[#F16F7E]"
+                              : rm.tone === "warning"
+                              ? "text-[#F1B866]"
+                              : "text-[#4BCBA5]"
+                          }`}
+                        >
+                          +{formatNumber(c.expected)} est.
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })
+              ) : (
+                plan.rejected.slice(0, 5).map((r) => (
+                  <div
+                    key={r.creator_id}
+                    className="flex items-center justify-between gap-3 py-2 border-b border-white/[0.05] last:border-none"
+                  >
+                    <div className="min-w-0">
+                      <div className="text-xs font-medium text-[#F1B866] truncate">{r.display_name}</div>
+                      <div className="text-[11px] text-[#7A7389] truncate">{r.why}</div>
+                    </div>
+                    <div className="text-xs font-mono text-[#9E97AC] shrink-0">
+                      {formatINR(r.price_per_post)}
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+          </div>
+
+          {/* Right Column: 2x2 Top Backed Portfolio Grid */}
+          <div id="portfolio" className="lg:col-span-4 rounded-3xl bg-[#14101A] border border-white/[0.08] p-6 flex flex-col">
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-base font-semibold text-[#F5F2FA]">Top Portfolio Picks</h2>
+              <button
+                type="button"
+                onClick={() => setActiveTab("allocation")}
+                className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#1E1828] border border-white/[0.08] text-[11px] text-[#F5F2FA] hover:border-[#D6BAFF]/40"
+              >
+                See all <ArrowUpRight className="w-3 h-3" />
+              </button>
+            </div>
+
+            {!plan ? (
+              <div className="flex-1 flex items-center justify-center text-xs text-[#7A7389] py-12">
+                Top 4 backed creators will appear here.
+              </div>
+            ) : (
+              <div className="grid grid-cols-2 gap-3 flex-1">
+                {plan.creators.slice(0, 4).map((c) => (
+                  <div
+                    key={c.creator_id}
+                    className="rounded-2xl bg-[#1B1624] border border-white/[0.07] p-3.5 flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="text-sm font-semibold tabular-nums text-[#F5F2FA]">
+                        {formatINR(c.amount)}
+                      </div>
+                      <div className="text-[11px] text-[#4BCBA5] tabular-nums mt-0.5">
+                        +{formatNumber(c.expected)} ({Math.round((c.publish_chance[0] ?? 0.9) * 100)}%)
+                      </div>
+                    </div>
+                    <div className="mt-4 pt-2 border-t border-white/[0.06] flex items-center justify-between text-[11px]">
+                      <span className="text-[#D6BAFF] truncate max-w-[95px]">{c.niche || "Creator"}</span>
+                      <span className="text-[#7A7389] font-mono">Posts {c.posts}</span>
+                    </div>
                   </div>
                 ))}
               </div>
             )}
           </div>
-        </aside>
+        </div>
 
-        {/* Main Workspace */}
-        <section className="lg:col-span-9 space-y-6">
-          {!plan ? (
-            <div className="rounded-xl border border-dashed border-slate-800 bg-slate-900/30 p-12 text-center text-slate-400 text-sm">
-              Click <span className="text-emerald-400 font-medium">Generate Plan</span> to run the 4-agent MILP optimizer.
-            </div>
-          ) : (
-            <>
-              {/* KPI Strip */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
-                  <div className="text-xs text-slate-400">Total Spend</div>
-                  <div className="text-2xl font-bold text-white mt-1">₹{plan.spent.toLocaleString("en-IN")}</div>
-                  <div className="text-xs text-slate-400 mt-0.5">₹{plan.remaining.toLocaleString("en-IN")} remaining</div>
-                </div>
-                <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
-                  <div className="text-xs text-slate-400">Creators Backed</div>
-                  <div className="text-2xl font-bold text-white mt-1">{plan.creators.length}</div>
-                  <div className="text-xs text-slate-400 mt-0.5">{plan.creators.reduce((s, c) => s + c.posts, 0)} total posts</div>
-                </div>
-                <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
-                  <div className="text-xs text-slate-400">Expected Range (80%)</div>
-                  <div className="text-xl font-bold text-emerald-400 mt-1">{plan.total.low.toLocaleString()} – {plan.total.high.toLocaleString()}</div>
-                  <div className="text-xs text-slate-400 mt-0.5">Mid {plan.total.mid.toLocaleString()}</div>
-                </div>
-                <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
-                  <div className="text-xs text-slate-400">Speed &amp; LLM Cost</div>
-                  <div className="text-xl font-bold text-white mt-1">{(plan.runtime_seconds ?? 0).toFixed(2)}s</div>
-                  <div className="text-xs text-slate-400 mt-0.5">
-                    {String(llmTel?.mode || "rule_fallback")} (${Number(llmTel?.cost_usd || 0).toFixed(4)})
+        {/* Full-Width Performance Chart */}
+        {plan && <PlanCharts plan={plan} />}
+
+        {/* Tabbed Deep-Dive Sections */}
+        {plan && activeTab === "allocation" && <CreatorAllocationTable creators={plan.creators} />}
+
+        {activeTab === "risk" && (
+          <div className="space-y-6">
+            <AgentTeamGrid
+              toggles={toggles}
+              onToggle={(key) => setToggles((prev) => ({ ...prev, [key]: !prev[key] }))}
+              running={generating}
+              hasPlan={!!plan}
+            />
+            {plan && (
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="rounded-3xl bg-[#14101A] border border-white/[0.08] p-6 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-sm font-semibold text-[#F5F2FA]">Flip Points (Sensitivity)</h3>
+                    <GitBranch className="w-4 h-4 text-[#D6BAFF]" />
                   </div>
-                </div>
-              </div>
-
-              {/* Spending Plan Table */}
-              <div className="rounded-xl border border-slate-800 bg-slate-900/70 overflow-hidden">
-                <div className="px-4 py-3 border-b border-slate-800 flex items-center justify-between">
-                  <h2 className="text-sm font-semibold text-white">Recommended Spending Plan</h2>
-                  <span className="text-xs text-slate-400">as of {plan.as_of}</span>
-                </div>
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs">
-                    <thead className="bg-slate-950/60 text-slate-400">
-                      <tr>
-                        <th className="px-4 py-2.5">Creator</th>
-                        <th className="px-4 py-2.5">Followers</th>
-                        <th className="px-4 py-2.5">Posts</th>
-                        <th className="px-4 py-2.5">Cost (₹)</th>
-                        <th className="px-4 py-2.5">80% Range / Post</th>
-                        <th className="px-4 py-2.5">28d Publish Chance</th>
-                        <th className="px-4 py-2.5">Audit Risk</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-800/80">
-                      {plan.creators.map((c) => (
-                        <tr key={c.creator_id} className="hover:bg-slate-800/40">
-                          <td className="px-4 py-2.5 font-mono font-semibold text-emerald-300">{c.creator_id}</td>
-                          <td className="px-4 py-2.5 text-slate-300">{c.followers.toLocaleString()}</td>
-                          <td className="px-4 py-2.5 font-medium">{c.posts}</td>
-                          <td className="px-4 py-2.5">₹{c.amount.toLocaleString("en-IN")}</td>
-                          <td className="px-4 py-2.5 text-slate-300">{c.low.toLocaleString()} – {c.high.toLocaleString()}</td>
-                          <td className="px-4 py-2.5">
-                            <div className="flex gap-1">
-                              {c.publish_chance.map((p, idx) => (
-                                <span key={idx} className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-200">{Math.round(p * 100)}%</span>
-                              ))}
-                            </div>
-                          </td>
-                          <td className="px-4 py-2.5">
-                            <span className={`px-2 py-0.5 rounded-full font-medium ${(c.audit_risk ?? 0) >= 0.4 ? "bg-amber-500/20 text-amber-300" : "bg-emerald-500/15 text-emerald-300"}`}>
-                              {c.audit_risk !== null ? c.audit_risk.toFixed(2) : "off"}
-                            </span>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-
-              {/* Rejected & Disagreements */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4 space-y-2">
-                  <h3 className="text-sm font-semibold text-slate-200">Strongest Rejected Candidates</h3>
-                  <div className="space-y-2 text-xs">
-                    {plan.rejected.map((r) => (
-                      <div key={r.creator_id} className="rounded bg-slate-950/70 p-2.5 border border-slate-800/80">
-                        <span className="font-mono font-semibold text-amber-300">{r.creator_id}</span> (₹{r.price_per_post.toLocaleString("en-IN")}/post): <span className="text-slate-300">{r.why}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4 space-y-2">
-                  <h3 className="text-sm font-semibold text-slate-200 flex items-center gap-2"><ShieldAlert className="w-4 h-4 text-amber-400" /> Disagreements &amp; Risk Notes</h3>
-                  <div className="space-y-2 text-xs">
-                    {plan.disagreements.length === 0 ? (
-                      <div className="text-slate-400">No agent disagreements triggered for these settings.</div>
-                    ) : (
-                      plan.disagreements.map((d, i) => (
-                        <div key={i} className="rounded bg-slate-950/70 p-2.5 border border-slate-800/80">
-                          <span className="font-mono font-semibold text-slate-100">{d.creators.join(", ")}</span>: {d.detail}. <em className="text-emerald-300">{d.settled}</em>
-                        </div>
-                      ))
-                    )}
-                  </div>
-                </div>
-              </div>
-
-              {/* Sensitivity & Ledger Tabs */}
-              <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4 space-y-3">
-                <div className="flex flex-wrap gap-2 border-b border-slate-800 pb-2 text-xs">
-                  {([
-                    ["flip", "Flip Points"],
-                    ["change", "What Would Change It"],
-                    ["ledger", "Disagreement Ledger"],
-                    ["trends", "Trending Topics"],
-                  ] as const).map(([t, label]) => (
-                    <button key={t} onClick={() => setActiveTab(t)} className={`px-3 py-1.5 rounded-lg font-medium transition ${activeTab === t ? "bg-emerald-500 text-slate-950" : "bg-slate-800 text-slate-300 hover:bg-slate-700"}`}>
-                      {label}
-                    </button>
-                  ))}
-                </div>
-                {activeTab === "flip" && (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                  <div className="space-y-2 max-h-64 overflow-y-auto">
                     {plan.flip_points.map((f) => (
-                      <div key={f.creator_id} className="rounded bg-slate-950/70 p-2.5 border border-slate-800 flex justify-between">
-                        <span className="font-mono font-semibold text-slate-200">{f.creator_id} ({f.posts}p)</span>
-                        <span className="text-slate-300">{f.note}</span>
+                      <div
+                        key={f.creator_id}
+                        className="rounded-xl bg-[#0B090E] border border-white/[0.06] px-3 py-2 text-xs flex justify-between gap-3"
+                      >
+                        <span className="text-[#F5F2FA] font-medium">{f.display_name}</span>
+                        <span className="text-[#9E97AC]">{f.note}</span>
                       </div>
                     ))}
                   </div>
-                )}
-                {activeTab === "change" && (
-                  <div className="space-y-2 text-xs">
-                    {plan.what_would_change_it.map((w, i) => (
-                      <div key={i} className="rounded bg-slate-950/70 p-2.5 border border-slate-800 flex justify-between gap-4">
-                        <span className="font-medium text-slate-200">{w.trigger}</span>
-                        <span className="text-slate-400">{w.effect}</span>
-                      </div>
-                    ))}
-                  </div>
-                )}
-                {activeTab === "ledger" && (
-                  <div className="text-xs text-slate-300 bg-slate-950/70 p-3 rounded border border-slate-800 font-mono">
-                    {JSON.stringify(ledger)}
-                  </div>
-                )}
-                {activeTab === "trends" && (
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-                    {trendTopics.slice(0, 12).map((t) => (
-                      <div key={t.topic} className="rounded bg-slate-950/70 p-2.5 border border-slate-800">
-                        <div className="font-semibold text-slate-200">#{t.rank} {t.topic}</div>
-                        <div className="text-emerald-400">growth {t.growth}x ({t.past_posts} → {t.predicted_posts})</div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
+                </div>
 
-              {/* Ask Copilot + Approve */}
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-                <form onSubmit={handleAsk} className="md:col-span-9 flex gap-2">
-                  <div className="relative flex-1">
-                    <MessageSquare className="w-4 h-4 text-slate-500 absolute left-3 top-2.5" />
-                    <input
-                      type="text"
-                      value={question}
-                      onChange={(e) => setQuestion(e.target.value)}
-                      placeholder="Ask: 'Why not c033?' or 'Cut budget to 600000'"
-                      className="w-full rounded-lg bg-slate-900 border border-slate-800 pl-9 pr-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500"
-                    />
-                  </div>
-                  <button type="submit" className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm font-medium">Ask</button>
-                </form>
-
-                <div className="md:col-span-3 flex justify-end">
-                  {plan.approved ? (
-                    <div className="flex items-center gap-2 text-emerald-400 font-semibold text-sm">
-                      <CheckCircle2 className="w-5 h-5" /> Plan Approved
+                <div className="rounded-3xl bg-[#14101A] border border-white/[0.08] p-6 space-y-3">
+                  <h3 className="text-sm font-semibold text-[#F5F2FA]">Disagreements &amp; Counterfactuals</h3>
+                  {ledger && (
+                    <div className="rounded-xl bg-[#1E1828] px-3 py-2 text-xs text-[#D6BAFF] flex justify-between">
+                      <span>Ledger ({ledger.decisions_applied} decisions)</span>
+                      <span className="font-mono">
+                        Net {ledger.net_gain >= 0 ? "+" : ""}
+                        {formatNumber(ledger.net_gain)}
+                      </span>
                     </div>
-                  ) : (
-                    <button onClick={handleApprove} className="w-full rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold py-2 px-4 text-sm transition">
-                      Approve Plan
-                    </button>
                   )}
+                  <div className="space-y-2">
+                    {plan.what_would_change_it.map((w, i) => (
+                      <div key={i} className="rounded-xl bg-[#0B090E] border border-white/[0.06] p-3 text-xs">
+                        <div className="text-[#D6BAFF] font-medium">{w.trigger}</div>
+                        <div className="text-[#9E97AC] mt-0.5">{w.effect}</div>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
+            )}
+          </div>
+        )}
 
-              {askReply && (
-                <div className="rounded-xl border border-emerald-500/30 bg-emerald-950/20 p-3 text-sm text-emerald-100 flex items-center justify-between gap-4">
-                  <span>{askReply.answer}</span>
-                  {askReply.suggested_budget && (
-                    <button onClick={() => { setBudget(askReply.suggested_budget!); handleGenerate(askReply.suggested_budget); }} className="shrink-0 px-3 py-1 rounded bg-emerald-500 text-slate-950 text-xs font-semibold">
-                      Apply ₹{askReply.suggested_budget.toLocaleString("en-IN")}
-                    </button>
-                  )}
-                </div>
+        {/* Trending Topics & Final Approval */}
+        {plan && (
+          <div className="rounded-3xl bg-[#14101A] border border-[#D6BAFF]/25 p-5 flex flex-wrap items-center justify-between gap-4">
+            <div className="space-y-1">
+              <div className="text-sm font-semibold text-[#F5F2FA]">
+                Ready to lock this {formatINR(plan.spent)} allocation?
+              </div>
+              <div className="text-xs text-[#9E97AC]">
+                Top rising topic: {trendTopics[0]?.topic.replace(/_/g, " ") || "Skincare"} ({trendTopics[0]?.growth || 1.8}x) · LLM cost ${Number(llmTel?.cost_usd || 0).toFixed(4)}
+              </div>
+            </div>
+            <div className="flex items-center gap-3">
+              <Link
+                href="/stress-test"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#1E1828] border border-white/[0.08] text-xs font-medium text-[#F5F2FA]"
+              >
+                <ShieldAlert className="w-3.5 h-3.5 text-[#F1B866]" /> Break It Live
+              </Link>
+              {plan.approved ? (
+                <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#4BCBA5]/15 text-[#4BCBA5] text-xs font-semibold">
+                  <CheckCircle2 className="w-4 h-4" /> Approved
+                </span>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setConfirmOpen(true)}
+                  className="px-5 py-2 rounded-full bg-gradient-to-r from-[#C8A8FF] to-[#9E82E8] text-[#0B090E] text-xs font-semibold"
+                >
+                  Approve Plan
+                </button>
               )}
-            </>
-          )}
-        </section>
+            </div>
+          </div>
+        )}
       </div>
-    </div>
+
+      <ConfirmDialog
+        open={confirmOpen}
+        title="Approve Campaign Plan?"
+        description={`This locks ${formatINR(plan?.spent)} across ${plan?.creators.length ?? 0} creators into outputs/plan.json.`}
+        confirmLabel="Confirm Approval"
+        onConfirm={handleApprove}
+        onCancel={() => setConfirmOpen(false)}
+        loading={approving}
+      />
+
+      <AskCopilotDrawer
+        plan={plan}
+        toggles={toggles}
+        limits={limits}
+        onApplyBudget={(newBudget) => {
+          setBudget(newBudget);
+          handleGenerate(newBudget);
+        }}
+      />
+    </AppShell>
   );
 }

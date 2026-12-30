@@ -1,104 +1,122 @@
-export const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+import type {
+  BriefData,
+  GeneratePlanResponse,
+  HealthResponse,
+  Limits,
+  LlmTelemetry,
+  PlanResponse,
+  ScoreboardsResponse,
+  StressTestResponse,
+  Toggles,
+  TrendTopic,
+} from "@/types/campaign";
 
-export interface Toggles {
-  use_trend: boolean;
-  use_audit: boolean;
-  use_intel: boolean;
-  use_live_llm: boolean;
-}
+export const API_BASE =
+  process.env.NEXT_PUBLIC_API_BASE_URL ||
+  process.env.NEXT_PUBLIC_API_URL ||
+  "http://localhost:8000";
 
-export interface Limits {
-  min_creators: number;
-  max_mega: number;
-  max_posts: number;
-  max_share: number;
-}
+const DEFAULT_TIMEOUT_MS = 30_000;
 
-export interface BriefData {
-  brand: string;
-  goal: string;
-  topics: string[];
-  avoid: string[];
-  budget: number;
-}
-
-export interface PlanCreator {
-  creator_id: string;
-  followers: number;
-  price_per_post: number;
-  posts: number;
-  amount: number;
-  low: number;
-  mid: number;
-  high: number;
-  expected: number;
-  publish_chance: number[];
-  audit_risk: number | null;
-  trend_factor: number;
-  reason: string;
-  reasons: string[];
-}
-
-export interface PlanResponse {
-  as_of: string;
-  budget: number;
-  spent: number;
-  remaining: number;
-  toggles: Record<string, boolean>;
-  creators: PlanCreator[];
-  total: { low: number; mid: number; high: number };
-  total_on_intel: { low: number; mid: number; high: number };
-  rejected: Array<{ creator_id: string; followers: number; why: string; code: string; fit: number; low: number; high: number; price_per_post: number }>;
-  disagreements: Array<{ type: string; creators: string[]; detail: string; settled: string }>;
-  risk_notes: string[];
-  what_would_change_it: Array<{ trigger: string; effect: string }>;
-  flip_points: Array<{ creator_id: string; posts: number; flip_drop_pct: number | null; note: string }>;
-  runtime_seconds?: number;
-  approved: boolean;
-}
-
-async function postJson<T>(path: string, body: unknown): Promise<T> {
-  const res = await fetch(`${API_BASE}${path}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-  });
-  if (!res.ok) {
-    const err = await res.json().catch(() => ({ detail: res.statusText }));
-    throw new Error(err.detail || "Request failed");
+async function requestJson<T>(
+  path: string,
+  init: RequestInit = {},
+  timeoutMs = DEFAULT_TIMEOUT_MS
+): Promise<T> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(`${API_BASE}${path}`, {
+      ...init,
+      signal: controller.signal,
+      headers: {
+        "Content-Type": "application/json",
+        ...(init.headers || {}),
+      },
+    });
+    if (!res.ok) {
+      const errBody = await res.json().catch(() => ({ detail: res.statusText }));
+      throw new Error(errBody.detail || `Request failed (${res.status})`);
+    }
+    return (await res.json()) as T;
+  } catch (err) {
+    if (err instanceof DOMException && err.name === "AbortError") {
+      throw new Error("Request timed out while waiting for backend.");
+    }
+    throw err;
+  } finally {
+    clearTimeout(timer);
   }
-  return res.json();
 }
 
-export async function fetchHealth() {
-  const res = await fetch(`${API_BASE}/api/health`);
-  if (!res.ok) throw new Error("Backend unreachable");
-  return res.json();
-}
+export const fetchHealth = () => requestJson<HealthResponse>("/api/health", {}, 8_000);
 
-export async function fetchDefaultBrief() {
-  const res = await fetch(`${API_BASE}/api/brief/default`);
-  if (!res.ok) throw new Error("Failed to load brief");
-  return res.json();
-}
+export const fetchDefaultBrief = () =>
+  requestJson<{ brief: BriefData; topics: string[]; trend_topics: TrendTopic[] }>(
+    "/api/brief/default",
+    {},
+    10_000
+  );
 
 export const parseBrief = (text: string, default_budget: number) =>
-  postJson<{ brief: BriefData; telemetry: Record<string, unknown> }>("/api/brief/parse", { text, default_budget });
+  requestJson<{ brief: BriefData; telemetry: LlmTelemetry }>("/api/brief/parse", {
+    method: "POST",
+    body: JSON.stringify({ text, default_budget }),
+  });
 
-export const generatePlan = (payload: { budget: number; brief?: BriefData; toggles: Toggles; limits: Limits }) =>
-  postJson<{ plan: PlanResponse; decisions: Array<{ creator_id: string; action: string; reason: string; by: string }>; ledger: Record<string, unknown>; llm_telemetry: Record<string, unknown> }>("/api/plan/generate", payload);
+export const generatePlan = (payload: {
+  budget: number;
+  brief?: BriefData;
+  toggles: Toggles;
+  limits: Limits;
+}) =>
+  requestJson<GeneratePlanResponse>(
+    "/api/plan/generate",
+    {
+      method: "POST",
+      body: JSON.stringify(payload),
+    },
+    60_000
+  );
 
-export const runStressTest = (payload: { budget: number; brief?: BriefData; toggles: Toggles; limits: Limits; fault_creator_id: string; fault_type: string }) =>
-  postJson<{ before: PlanResponse; after: PlanResponse; changes: Array<{ creator_id: string; before_posts: number; after_posts: number }> }>("/api/plan/stress-test", payload);
+export const runStressTest = (payload: {
+  budget: number;
+  brief?: BriefData;
+  toggles: Toggles;
+  limits: Limits;
+  fault_creator_id: string;
+  fault_type: string;
+}) =>
+  requestJson<StressTestResponse>(
+    "/api/plan/stress-test",
+    {
+      method: "POST",
+      body: JSON.stringify(payload),
+    },
+    60_000
+  );
 
-export const askCopilot = (payload: { question: string; plan: PlanResponse; toggles: Toggles; limits: Limits }) =>
-  postJson<{ answer: string; suggested_budget?: number; telemetry: Record<string, unknown> }>("/api/plan/ask", payload);
+export const askCopilot = (payload: {
+  question: string;
+  plan: PlanResponse;
+  toggles: Toggles;
+  limits: Limits;
+}) =>
+  requestJson<{
+    answer: string;
+    suggested_budget?: number;
+    preview_plan?: PlanResponse;
+    telemetry: LlmTelemetry;
+  }>("/api/plan/ask", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
 
 export const approvePlan = (plan: PlanResponse) =>
-  postJson<{ approved: boolean; plan: PlanResponse }>("/api/plan/approve", { plan });
+  requestJson<{ approved: boolean; plan: PlanResponse }>("/api/plan/approve", {
+    method: "POST",
+    body: JSON.stringify({ plan }),
+  });
 
-export async function fetchScoreboards() {
-  const res = await fetch(`${API_BASE}/api/analytics/scoreboards`);
-  if (!res.ok) throw new Error("Failed to load scoreboards");
-  return res.json();
-}
+export const fetchScoreboards = () =>
+  requestJson<ScoreboardsResponse>("/api/analytics/scoreboards", {}, 120_000);

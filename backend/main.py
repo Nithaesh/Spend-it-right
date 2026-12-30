@@ -109,6 +109,47 @@ def parse_brief(req: BriefParseRequest) -> dict[str, Any]:
     return {"brief": parsed, "telemetry": telemetry}
 
 
+def _creator_niche_labels() -> dict[str, str]:
+    """Map each creator_id to their primary pre-test topic for human-readable UI labels."""
+    _, posts = load()
+    pre = posts[posts["published_at"] < TEST_START]
+    if "topic" not in pre.columns or pre.empty:
+        return {}
+    top = pre.groupby("creator_id")["topic"].agg(lambda s: s.value_counts().index[0])
+    return {str(cid): str(t).replace("_", " ").title() for cid, t in top.items()}
+
+
+def _human_label(cid: str, niche_map: dict[str, str], rank_idx: int | None = None) -> str:
+    niche = niche_map.get(cid, "Creator")
+    tag = cid[:4].upper() if len(cid) > 8 else cid.upper()
+    return f"{niche} · {tag}" if rank_idx is None else f"{niche} #{rank_idx}"
+
+
+def _enrich_plan(plan: dict[str, Any]) -> dict[str, Any]:
+    niche_map = _creator_niche_labels()
+    label_by_id: dict[str, str] = {}
+    for idx, c in enumerate(plan.get("creators", []), start=1):
+        cid = str(c["creator_id"])
+        niche = niche_map.get(cid, "General")
+        lbl = f"{niche} Creator #{idx}"
+        label_by_id[cid] = lbl
+        c["display_name"] = lbl
+        c["niche"] = niche
+    for r in plan.get("rejected", []):
+        cid = str(r["creator_id"])
+        niche = niche_map.get(cid, "General")
+        lbl = f"{niche} · {cid[:4].upper()}"
+        label_by_id[cid] = lbl
+        r["display_name"] = lbl
+        r["niche"] = niche
+    for f in plan.get("flip_points", []):
+        cid = str(f["creator_id"])
+        f["display_name"] = label_by_id.get(cid, _human_label(cid, niche_map))
+    for d in plan.get("disagreements", []):
+        d["creator_labels"] = [label_by_id.get(str(cid), _human_label(str(cid), niche_map)) for cid in d.get("creators", [])]
+    return plan
+
+
 @app.post("/api/plan/generate")
 def generate_plan(req: PlanGenerateRequest) -> dict[str, Any]:
     try:
@@ -125,6 +166,7 @@ def generate_plan(req: PlanGenerateRequest) -> dict[str, Any]:
     except SystemExit as err:
         raise HTTPException(status_code=400, detail=str(err))
 
+    plan = _enrich_plan(plan)
     decisions = read_json("decisions.json").get("decisions", [])
     refined_decisions, llm_tel = llm_service.resolve_disagreements_with_llm(decisions, use_live_llm=req.toggles.use_live_llm)
     ledger = d_planner.disagreement_ledger(TEST_START, req.budget)
@@ -166,8 +208,16 @@ def stress_test(req: StressTestRequest) -> dict[str, Any]:
 
     b_ids = {c["creator_id"]: c["posts"] for c in before["creators"]}
     a_ids = {c["creator_id"]: c["posts"] for c in after["creators"]}
+    before = _enrich_plan(before)
+    after = _enrich_plan(after)
+    niche_map = _creator_niche_labels()
     changes = [
-        {"creator_id": cid, "before_posts": b_ids.get(cid, 0), "after_posts": a_ids.get(cid, 0)}
+        {
+            "creator_id": cid,
+            "display_name": _human_label(cid, niche_map),
+            "before_posts": b_ids.get(cid, 0),
+            "after_posts": a_ids.get(cid, 0),
+        }
         for cid in sorted(set(b_ids) | set(a_ids))
         if b_ids.get(cid, 0) != a_ids.get(cid, 0)
     ]

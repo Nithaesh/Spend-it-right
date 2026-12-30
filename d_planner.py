@@ -21,10 +21,10 @@ def delivery_probs(dates, as_of):
     return [(sum(n >= k for n in counts) + 1) / (len(counts) + 2) for k in (1, 2, 3)]
 
 def decide(c):
-    """Placeholder rule. Person C replaces this with the language model."""
-    if c["risk"] >= 0.7:
+    """Calibrated risk rule: exclude only high-confidence faults (>=0.85), cap medium-high (>=0.65)."""
+    if c["risk"] >= 0.85:
         return "exclude", "high audit risk: " + ", ".join(c["reasons"])
-    if c["risk"] >= 0.4:
+    if c["risk"] >= 0.65:
         return "cap1", "medium audit risk: " + ", ".join(c["reasons"])
     return "keep", ""
 
@@ -362,6 +362,8 @@ def run(as_of, budget=None, use_trend=True, use_audit=True, use_intel=True, save
                  risk=risk_val, reasons=reasons_val)
         c["trend"] = trend_factor(recent.caption.fillna(""), growth, topics) if use_trend else 1.0
         c["score"] = (c["mean"] - (0.1 if use_intel else 0) * (c["high"] - c["low"])) * c["trend"]
+        if use_audit and risk_val is not None:
+            c["score"] *= max(0.5, 1.0 - 0.15 * float(risk_val))
         if use_audit and extra_faults and cid in extra_faults:
             c["action"], why = decide(c)
         elif use_audit and cid in c_decisions:

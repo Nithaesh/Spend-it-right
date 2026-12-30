@@ -1,3 +1,172 @@
 {
- "decisions": []
+ "decisions": [
+  {
+   "creator_id": "03bd0c2cc8feedf1440fea055e885f3b0b70200f0cd26b23881a7e323dd87372",
+   "action": "cap1",
+   "reason": "Predicted result 54438 conflicts with risk score 0.81; capped at 1 post by fallback rule.",
+   "by": "rule_fallback"
+  },
+  {
+   "creator_id": "056ca9eaa17c203f5128625cdec34ea5f99f88c6ed0dcea489e7e61c89e1520f",
+   "action": "discount",
+   "reason": "Topic growth 1.33 conflicts with weak predicted result 379; discount factor 0.75.",
+   "by": "rule_fallback"
+  },
+  {
+   "creator_id": "1005ed9987ddf5a0cab6c595fb86d52b99f8ffae7a56f0a521fbb1c544cf768d",
+   "action": "keep",
+   "reason": "Conflict noted with risk score 0.05 and predicted result 2379; kept unchanged.",
+   "by": "rule_fallback"
+  },
+  {
+   "creator_id": "1288a66a2734d1e4e59427d83309a9b224f91bd544d8fbb741089b4f094ae845",
+   "action": "keep",
+   "reason": "Conflict noted with risk score 0.04 and predicted result 5920; kept unchanged.",
+   "by": "rule_fallback"
+  },
+  {
+   "creator_id": "1ca3352ac8c94f3d5ffb856ffb31cb9348389ba26e29cee07b66c98bf7e621a8",
+   "action": "keep",
+   "reason": "Conflict noted with risk score 0.03 and predicted result 41822; kept unchanged.",
+   "by": "rule_fallback"
+  },
+  {
+   "creator_id": "2e5847a8d64fb49134a2f97a840d6fc3ea4effb72e1b3787d7120579d81caf69",
+   "action": "discount",
+   "reason": "Topic growth 1.33 conflicts with weak predicted result 493; discount factor 0.75.",
+   "by": "rule_fallback"
+  },
+  {
+   "creator_id": "2f640f8bf994d4642103979886978ef9de4141457265c8caf2d4fbd5ad5d8c68",
+   "action": "discount",
+   "reason": "Similar value carries higher risk score 0.46 vs peer 0.04; discount factor 0.75.",
+   "by": "rule_fallback"
+  },
+  {
+   "creator_id": "357a907956eb99cd0fe1a5743f3d6c422599afa2e342970a9eeb4f738ed22027",
+   "action": "discount",
+   "reason": "Topic growth 1.33 conflicts with weak predicted result 237; discount factor 0.75.",
+   "by": "rule_fallback"
+  },
+  {
+   "creator_id": "3cc779d34416f76f1f5bb0eb687b18e0e6cce845d41c119d9c8f0b779d26e75a",
+   "action": "discount",
+   "reason": "Similar value carries higher risk score 0.59 vs peer 0.02; discount factor 0.75.",
+   "by": "rule_fallback"
+  },
+  {
+   "creator_id": "41e175efa814c505449f6d507e008aa2cbbea5cfb41f3b076841c82c0ee7382c",
+   "action": "discount",
+   "reason": "Topic growth 1.33 conflicts with weak predicted result 68; discount factor 0.75.",
+   "by": "rule_fallback"
+  },
+  {
+   "creator_id": "479d9686f0c5e0d4a80ff894eb180a0aef5963b40eac4e6f52997e8ec591293a",
+   "action": "discount",
+   "reason": "Topic growth 1.33 conflicts with weak predicted result 97; discount factor 0.75.",
+   "by": "rule_fallback"
+  },
+  {
+   "creator_id": "4c472a03850d4b8ce8dc1801e654ff10fe29ebe1518665672968400ff4ed6f1a",
+   "action": "keep",
+   "reason": "Conflict noted with risk score 0.02 and predicted result 27679; kept unchanged.",
+   "by": "rule_fallback"
+  },
+  {
+   "creator_id": "573bd01df24930e614d0216557b4b8e7c926d5010903f49aa45cdd52d04e66e6",
+   "action": "discount",
+   "reason": "Topic growth 1.33 conflicts with weak predicted result 249; discount factor 0.75.",
+   "by": "rule_fallback"
+  },
+  {
+   "creator_id": "66f0719cc8007dcdb90b0127fb6566c0013e97d084bfb07b9ee94e807d62ad8c",
+   "action": "discount",
+   "reason": "Topic growth 1.33 conflicts with weak predicted result 453; discount factor 0.75.",
+   "by": "rule_fallback"
+  },
+  {
+   "creator_id": "6ebebe371156fd47eb8350d8cabbd6b89d1146ae6cf6ef4b426077d1dd72b279",
+   "action": "discount",
+   "reason": "Topic growth 1.15 conflicts with weak predicted result 224; discount factor 0.75.",
+   "by": "rule_fallback"
+  },
+  {
+   "creator_id": "8172614d792e0c7987367888fa279dc3df70828e1d9b92f46362170d70bc8769",
+   "action": "keep",
+   "reason": "Conflict noted with risk score 0.05 and predicted result 1057; kept unchanged.",
+   "by": "rule_fallback"
+  },
+  {
+   "creator_id": "8527d91947652946d4b7338cf4c4ef090649c4539de3cfe0b9be2d1f164f78ff",
+   "action": "keep",
+   "reason": "Conflict noted with risk score 0.05 and predicted result 1283; kept unchanged.",
+   "by": "rule_fallback"
+  },
+  {
+   "creator_id": "97a3ce9ca89e7acca71e67a9f21dda938a910ac42c2a10ebc4f46267b3a09535",
+   "action": "discount",
+   "reason": "Topic growth 1.33 conflicts with weak predicted result 288; discount factor 0.75.",
+   "by": "rule_fallback"
+  },
+  {
+   "creator_id": "a137d5bf089f5f229f5178ed9a32ba319c6aef6f71aaf287f370eba142bb0163",
+   "action": "keep",
+   "reason": "Conflict noted with risk score 0.04 and predicted result 8637; kept unchanged.",
+   "by": "rule_fallback"
+  },
+  {
+   "creator_id": "a408eeb41f4b3f4f64ae047b1ae1946fbbb8054c82583846fe1f65ce988f34f2",
+   "action": "discount",
+   "reason": "Similar value carries higher risk score 0.70 vs peer 0.07; discount factor 0.75.",
+   "by": "rule_fallback"
+  },
+  {
+   "creator_id": "b9535dd2d74bad409df60c158537274598e428eccef1883f46676fbf0a2577b5",
+   "action": "keep",
+   "reason": "Conflict noted with risk score 0.02 and predicted result 1047; kept unchanged.",
+   "by": "rule_fallback"
+  },
+  {
+   "creator_id": "ba1fc58a0f5d9eae6de2e8799f892465fa2d48fe230959de833794777488ce43",
+   "action": "discount",
+   "reason": "Topic growth 1.33 conflicts with weak predicted result 6; discount factor 0.75.",
+   "by": "rule_fallback"
+  },
+  {
+   "creator_id": "bfb8fba8fa9afadfc1b5392925a95a6d5b66a9f3d3e69c68f75df7cb63ade75f",
+   "action": "discount",
+   "reason": "Similar value carries higher risk score 0.52 vs peer 0.02; discount factor 0.75.",
+   "by": "rule_fallback"
+  },
+  {
+   "creator_id": "cfda4394c75b6d086d377f548033f70df76b841e29ae092946222bf12f213de2",
+   "action": "discount",
+   "reason": "Topic growth 1.21 conflicts with weak predicted result 46; discount factor 0.75.",
+   "by": "rule_fallback"
+  },
+  {
+   "creator_id": "da713ce5c80f3a30b3cf8c612761301b081a827566ce77154d4f195eaba85325",
+   "action": "discount",
+   "reason": "Similar value carries higher risk score 0.98 vs peer 0.70; discount factor 0.75.",
+   "by": "rule_fallback"
+  },
+  {
+   "creator_id": "e8f76024dee55c3f28c40bf363ab5f4f4444ab0c459b443b5191226952b343cc",
+   "action": "discount",
+   "reason": "Similar value carries higher risk score 0.41 vs peer 0.04; discount factor 0.75.",
+   "by": "rule_fallback"
+  },
+  {
+   "creator_id": "fa20b00bb48f4272a3e40e3f5e8f9d446daf2bd66e2d6bb928bcb2862f34caba",
+   "action": "discount",
+   "reason": "Topic growth 1.33 conflicts with weak predicted result 192; discount factor 0.75.",
+   "by": "rule_fallback"
+  },
+  {
+   "creator_id": "fe0fb079e226c35c1bab6201494aa3076cc04a417296866db7123cba2299dc1c",
+   "action": "keep",
+   "reason": "Conflict noted with risk score 0.14 and predicted result 996; kept unchanged.",
+   "by": "rule_fallback"
+  }
+ ]
 }

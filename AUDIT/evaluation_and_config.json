@@ -3,7 +3,7 @@
   "accepted_for_competition": true,
   "version": "v11_real_full14_lwo_clean_rep",
   "dataset_source": "Person A handoff.zip (branch A real data)",
-  "runtime_seconds": 224.2,
+  "runtime_seconds": 143.03,
   "embedding_backend": "tfidf_word_ngram_sparse_csr",
   "selected_model": "calibrated_blend_noisy_or (S: 0.4*LR_a10+0.3*HGB_d2+0.3*RF_d6; G: 0.4*LR_a10+0.6*HGB_d2; R: 0.5*LR_a10+0.5*HGB_mono_d2)",
   "feature_counts": {
@@ -308,11 +308,15 @@
     "manual_label_status": "PENDING_MANUAL_LABELS"
   },
   "disagreement_summary": {
-    "intel_source": "sample_outputs/intel.json (awaiting real-ID Person B intel.json)",
+    "intel_source": "ML/intel.json",
     "trend_source": "outputs/trend.json (real top-10 from Person A)",
     "discount_factor": 0.75,
-    "n_decisions": 0,
-    "action_counts": {}
+    "n_decisions": 28,
+    "action_counts": {
+      "discount": 18,
+      "keep": 9,
+      "cap1": 1
+    }
   },
   "llm_baseline_status": {
     "mode": "tuning_dry_run_only",

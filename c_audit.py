@@ -739,12 +739,12 @@ def run(as_of=TEST_START, save_audit_artifacts: bool = True) -> dict[str, Any]:
     print(f"Built {len(X_mat)} training rows in {time.perf_counter() - t1:.1f}s", flush=True)
 
     # Calibrated per-fault ensemble (trained STRICTLY on build_pool!)
-    spike_lr = make_pipeline(RobustScaler(), LogisticRegression(alpha=10.0, max_iter=600, random_state=SEED)).fit(X_mat[:, SPIKE_COLS], y_sp_a)
+    spike_lr = make_pipeline(RobustScaler(), LogisticRegression(C=0.1, max_iter=600, random_state=SEED)).fit(X_mat[:, SPIKE_COLS], y_sp_a)
     spike_hgb = HistGradientBoostingClassifier(max_iter=150, max_depth=2, learning_rate=0.05, min_samples_leaf=40, random_state=SEED).fit(X_mat[:, SPIKE_COLS], y_sp_a)
     spike_rf = RandomForestClassifier(n_estimators=250, max_depth=6, min_samples_leaf=10, random_state=SEED, n_jobs=1).fit(X_mat[:, SPIKE_COLS], y_sp_a)
-    gap_lr = make_pipeline(RobustScaler(), LogisticRegression(alpha=10.0, max_iter=600, random_state=SEED)).fit(X_mat[:, GAP_COLS], y_gp_a)
+    gap_lr = make_pipeline(RobustScaler(), LogisticRegression(C=0.1, max_iter=600, random_state=SEED)).fit(X_mat[:, GAP_COLS], y_gp_a)
     gap_hgb = HistGradientBoostingClassifier(max_iter=150, max_depth=2, learning_rate=0.05, min_samples_leaf=40, random_state=SEED).fit(X_mat[:, GAP_COLS], y_gp_a)
-    rep_lr = make_pipeline(RobustScaler(), LogisticRegression(alpha=10.0, max_iter=600, random_state=SEED)).fit(X_mat[:, REP_COLS], y_rp_a)
+    rep_lr = make_pipeline(RobustScaler(), LogisticRegression(C=0.1, max_iter=600, random_state=SEED)).fit(X_mat[:, REP_COLS], y_rp_a)
     rep_hgb = HistGradientBoostingClassifier(max_iter=150, max_depth=2, learning_rate=0.05, min_samples_leaf=40, monotonic_cst=[1] * len(REP_COLS), random_state=SEED).fit(X_mat[:, REP_COLS], y_rp_a)
     bundle = AuditorBundle(
         vectorizer=vectorizer, spike_lr=spike_lr, spike_hgb=spike_hgb, spike_rf=spike_rf,

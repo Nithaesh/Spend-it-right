@@ -1,38 +1,14 @@
 {
  "as_of": "2026-10-02",
  "budget": 1000000,
- "spent": 996000,
- "remaining": 4000,
+ "spent": 997000,
+ "remaining": 3000,
  "toggles": {
   "use_trend": true,
   "use_audit": true,
   "use_intel": true
  },
  "creators": [
-  {
-   "creator_id": "056ca9eaa17c203f5128625cdec34ea5f99f88c6ed0dcea489e7e61c89e1520f",
-   "followers": 722,
-   "price_per_post": 5000,
-   "posts": 3,
-   "amount": 15000,
-   "low": 32,
-   "mid": 126,
-   "high": 2125,
-   "expected": 1056,
-   "publish_chance": [
-    0.93,
-    0.93,
-    0.93
-   ],
-   "audit_risk": 0.0683,
-   "trend_factor": 1.0,
-   "reason": "Intel estimate 32\u20132,125 per post (mean 379); ranks 13 of 18 eligible on score per rupee; brief fit 0.62; trend factor 1.00; audit risk 0.07 (11 posts between 2026-06-28 and 2026-07-12 had raised results (median 1,801 vs 269 nearby; shift score 1.96)., Longest posting gap was 31.0 days (between 2026-05-05 and 2026-06-05), 31.0x typical gap of 1.0 days., Last 5 posts differed from earlier topics (embedding distance 0.68, drift score -0.24, hashtag distance 0.00, cohesion shift 0.05).)",
-   "reasons": [
-    "11 posts between 2026-06-28 and 2026-07-12 had raised results (median 1,801 vs 269 nearby; shift score 1.96).",
-    "Longest posting gap was 31.0 days (between 2026-05-05 and 2026-06-05), 31.0x typical gap of 1.0 days.",
-    "Last 5 posts differed from earlier topics (embedding distance 0.68, drift score -0.24, hashtag distance 0.00, cohesion shift 0.05)."
-   ]
-  },
   {
    "creator_id": "1ca3352ac8c94f3d5ffb856ffb31cb9348389ba26e29cee07b66c98bf7e621a8",
    "followers": 214000,
@@ -50,7 +26,7 @@
    ],
    "audit_risk": 0.0302,
    "trend_factor": 0.937,
-   "reason": "Intel estimate 5,657\u2013102,809 per post (mean 41,822); ranks 4 of 18 eligible on score per rupee; brief fit 0.58; trend factor 0.94; audit risk 0.03 (31 posts between 2026-01-08 and 2026-01-22 had raised results (median 42,060 vs 18,974 nearby; shift score 1.62)., Longest posting gap was 8.9 days (between 2025-10-05 and 2025-10-14), 8.9x typical gap of 1.0 days., Last 5 posts differed from earlier topics (embedding distance 0.40, drift score 0.49, hashtag distance 0.00, cohesion shift -0.07).)",
+   "reason": "Intel estimate 5,657\u2013102,809 per post (mean 41,822); ranks 8 of 31 eligible on score per rupee; brief fit 0.78; trend factor 0.94; audit risk 0.03 (31 posts between 2026-01-08 and 2026-01-22 had raised results (median 42,060 vs 18,974 nearby; shift score 1.62)., Longest posting gap was 8.9 days (between 2025-10-05 and 2025-10-14), 8.9x typical gap of 1.0 days., Last 5 posts differed from earlier topics (embedding distance 0.40, drift score 0.49, hashtag distance 0.00, cohesion shift -0.07).)",
    "reasons": [
     "31 posts between 2026-01-08 and 2026-01-22 had raised results (median 42,060 vs 18,974 nearby; shift score 1.62).",
     "Longest posting gap was 8.9 days (between 2025-10-05 and 2025-10-14), 8.9x typical gap of 1.0 days.",
@@ -58,51 +34,27 @@
    ]
   },
   {
-   "creator_id": "2e3a5454035cd9aa0601c5c93ab5d05ac2a08063ce83b3d7935df8612086e73c",
-   "followers": 63,
-   "price_per_post": 5000,
+   "creator_id": "43046a0eb07e974b0d9b02a5c3b2b8a0ea0d94df59a497e4955e3c6b3588933c",
+   "followers": 176000,
+   "price_per_post": 40000,
    "posts": 3,
-   "amount": 15000,
-   "low": 104,
-   "mid": 250,
-   "high": 1089,
-   "expected": 1878,
+   "amount": 120000,
+   "low": 10967,
+   "mid": 42737,
+   "high": 177950,
+   "expected": 178581,
    "publish_chance": [
-    0.9,
-    0.8,
-    0.8
+    0.71,
+    0.39,
+    0.29
    ],
-   "audit_risk": 0.1019,
-   "trend_factor": 0.994,
-   "reason": "Intel estimate 104\u20131,089 per post (mean 751); ranks 11 of 18 eligible on score per rupee; brief fit 0.68; trend factor 0.99; audit risk 0.10 (Longest posting gap was 282.0 days (between cohort start (2025-10-03) and first post (2026-07-12)), 282.0x typical gap of 1.0 days., 10 posts between 2026-08-25 and 2026-09-08 had raised results (median 1,036 vs 413 nearby; shift score 0.41)., Last 5 posts differed from earlier topics (embedding distance 0.42, drift score -1.55, hashtag distance 0.89, cohesion shift -0.21).)",
+   "audit_risk": 0.207,
+   "trend_factor": 0.993,
+   "reason": "Intel estimate 10,967\u2013177,950 per post (mean 128,212); ranks 4 of 31 eligible on score per rupee; brief fit 0.65; trend factor 0.99; audit risk 0.21 (Longest posting gap was 62.8 days (between 2025-12-30 and 2026-03-03), 12.4x typical gap of 5.1 days., No 14-day window showed a sustained shift above normal local variation., Last 5 posts differed from earlier topics (embedding distance 0.61, drift score 1.46, hashtag distance 0.58, cohesion shift -0.11).)",
    "reasons": [
-    "Longest posting gap was 282.0 days (between cohort start (2025-10-03) and first post (2026-07-12)), 282.0x typical gap of 1.0 days.",
-    "10 posts between 2026-08-25 and 2026-09-08 had raised results (median 1,036 vs 413 nearby; shift score 0.41).",
-    "Last 5 posts differed from earlier topics (embedding distance 0.42, drift score -1.55, hashtag distance 0.89, cohesion shift -0.21)."
-   ]
-  },
-  {
-   "creator_id": "357a907956eb99cd0fe1a5743f3d6c422599afa2e342970a9eeb4f738ed22027",
-   "followers": 2090,
-   "price_per_post": 5000,
-   "posts": 3,
-   "amount": 15000,
-   "low": 4,
-   "mid": 78,
-   "high": 739,
-   "expected": 635,
-   "publish_chance": [
-    0.93,
-    0.93,
-    0.82
-   ],
-   "audit_risk": 0.063,
-   "trend_factor": 1.02,
-   "reason": "Intel estimate 4\u2013739 per post (mean 237); ranks 14 of 18 eligible on score per rupee; brief fit 0.73; trend factor 1.02; audit risk 0.06 (4 posts between 2026-08-19 and 2026-08-27 had raised results (median 200 vs 31 nearby; shift score 1.12)., Longest posting gap was 29.0 days (between last post (2026-08-27) and cutoff (2026-09-25)), 7.6x typical gap of 3.8 days., Last 5 posts differed from earlier topics (embedding distance 0.50, drift score 1.29, hashtag distance 0.00, cohesion shift 0.08).)",
-   "reasons": [
-    "4 posts between 2026-08-19 and 2026-08-27 had raised results (median 200 vs 31 nearby; shift score 1.12).",
-    "Longest posting gap was 29.0 days (between last post (2026-08-27) and cutoff (2026-09-25)), 7.6x typical gap of 3.8 days.",
-    "Last 5 posts differed from earlier topics (embedding distance 0.50, drift score 1.29, hashtag distance 0.00, cohesion shift 0.08)."
+    "Longest posting gap was 62.8 days (between 2025-12-30 and 2026-03-03), 12.4x typical gap of 5.1 days.",
+    "No 14-day window showed a sustained shift above normal local variation.",
+    "Last 5 posts differed from earlier topics (embedding distance 0.61, drift score 1.46, hashtag distance 0.58, cohesion shift -0.11)."
    ]
   },
   {
@@ -122,34 +74,11 @@
    ],
    "audit_risk": 0.0316,
    "trend_factor": 1.034,
-   "reason": "Intel estimate 15,275\u2013184,563 per post (mean 167,382); ranks 1 of 18 eligible on score per rupee; brief fit 0.63; trend factor 1.03; audit risk 0.03 (5 posts between 2025-10-03 and 2025-10-16 had raised results (median 448,023 vs 77,975 nearby; shift score 0.79)., Longest posting gap was 8.0 days (between 2026-09-05 and 2026-09-13), 2.6x typical gap of 3.1 days., Last 5 posts differed from earlier topics (embedding distance 0.31, drift score 0.16, hashtag distance 0.31, cohesion shift -0.20).)",
+   "reason": "Intel estimate 15,275\u2013184,563 per post (mean 167,382); ranks 2 of 31 eligible on score per rupee; brief fit 0.57; trend factor 1.03; audit risk 0.03 (5 posts between 2025-10-03 and 2025-10-16 had raised results (median 448,023 vs 77,975 nearby; shift score 0.79)., Longest posting gap was 8.0 days (between 2026-09-05 and 2026-09-13), 2.6x typical gap of 3.1 days., Last 5 posts differed from earlier topics (embedding distance 0.31, drift score 0.16, hashtag distance 0.31, cohesion shift -0.20).)",
    "reasons": [
     "5 posts between 2025-10-03 and 2025-10-16 had raised results (median 448,023 vs 77,975 nearby; shift score 0.79).",
     "Longest posting gap was 8.0 days (between 2026-09-05 and 2026-09-13), 2.6x typical gap of 3.1 days.",
     "Last 5 posts differed from earlier topics (embedding distance 0.31, drift score 0.16, hashtag distance 0.31, cohesion shift -0.20)."
-   ]
-  },
-  {
-   "creator_id": "4c472a03850d4b8ce8dc1801e654ff10fe29ebe1518665672968400ff4ed6f1a",
-   "followers": 470000,
-   "price_per_post": 120000,
-   "posts": 2,
-   "amount": 240000,
-   "low": 1777,
-   "mid": 9226,
-   "high": 27346,
-   "expected": 53381,
-   "publish_chance": [
-    0.96,
-    0.96
-   ],
-   "audit_risk": 0.0195,
-   "trend_factor": 0.979,
-   "reason": "Intel estimate 1,777\u201327,346 per post (mean 27,679); ranks 7 of 18 eligible on score per rupee; brief fit 0.64; trend factor 0.98; audit risk 0.02 (29 posts between 2026-05-02 and 2026-05-15 had raised results (median 29,836 vs 13,315 nearby; shift score 1.55)., Longest posting gap was 25.1 days (between 2026-05-15 and 2026-06-09), 25.1x typical gap of 1.0 days., Last 5 posts differed from earlier topics (embedding distance 0.54, drift score 3.54, hashtag distance 0.00, cohesion shift 0.16).); another post would break the 35% cap",
-   "reasons": [
-    "29 posts between 2026-05-02 and 2026-05-15 had raised results (median 29,836 vs 13,315 nearby; shift score 1.55).",
-    "Longest posting gap was 25.1 days (between 2026-05-15 and 2026-06-09), 25.1x typical gap of 1.0 days.",
-    "Last 5 posts differed from earlier topics (embedding distance 0.54, drift score 3.54, hashtag distance 0.00, cohesion shift 0.16)."
    ]
   },
   {
@@ -169,7 +98,7 @@
    ],
    "audit_risk": 0.0615,
    "trend_factor": 0.951,
-   "reason": "Intel estimate 1,142\u201325,051 per post (mean 21,331); ranks 3 of 18 eligible on score per rupee; brief fit 0.51; trend factor 0.95; audit risk 0.06 (3 posts between 2026-03-10 and 2026-03-21 had raised results (median 16,759 vs 4,696 nearby; shift score 1.01)., Longest posting gap was 35.0 days (between cohort start (2025-10-03) and first post (2025-11-07)), 14.3x typical gap of 2.4 days., Last 5 posts differed from earlier topics (embedding distance 0.43, drift score -0.88, hashtag distance 0.20, cohesion shift -0.21).)",
+   "reason": "Intel estimate 1,142\u201325,051 per post (mean 21,331); ranks 5 of 31 eligible on score per rupee; brief fit 0.61; trend factor 0.95; audit risk 0.06 (3 posts between 2026-03-10 and 2026-03-21 had raised results (median 16,759 vs 4,696 nearby; shift score 1.01)., Longest posting gap was 35.0 days (between cohort start (2025-10-03) and first post (2025-11-07)), 14.3x typical gap of 2.4 days., Last 5 posts differed from earlier topics (embedding distance 0.43, drift score -0.88, hashtag distance 0.20, cohesion shift -0.21).)",
    "reasons": [
     "3 posts between 2026-03-10 and 2026-03-21 had raised results (median 16,759 vs 4,696 nearby; shift score 1.01).",
     "Longest posting gap was 35.0 days (between cohort start (2025-10-03) and first post (2025-11-07)), 14.3x typical gap of 2.4 days.",
@@ -193,7 +122,7 @@
    ],
    "audit_risk": 0.0414,
    "trend_factor": 1.022,
-   "reason": "Intel estimate 285\u20133,127 per post (mean 4,010); ranks 5 of 18 eligible on score per rupee; brief fit 0.59; trend factor 1.02; audit risk 0.04 (2 posts between 2026-05-13 and 2026-05-13 had raised results (median 3,132 vs 1,066 nearby; shift score 0.63)., Longest posting gap was 47.8 days (between 2026-02-28 and 2026-04-17), 10.3x typical gap of 4.6 days., Last 5 posts differed from earlier topics (embedding distance 0.59, drift score 0.29, hashtag distance 0.33, cohesion shift -0.10).)",
+   "reason": "Intel estimate 285\u20133,127 per post (mean 4,010); ranks 10 of 31 eligible on score per rupee; brief fit 0.80; trend factor 1.02; audit risk 0.04 (2 posts between 2026-05-13 and 2026-05-13 had raised results (median 3,132 vs 1,066 nearby; shift score 0.63)., Longest posting gap was 47.8 days (between 2026-02-28 and 2026-04-17), 10.3x typical gap of 4.6 days., Last 5 posts differed from earlier topics (embedding distance 0.59, drift score 0.29, hashtag distance 0.33, cohesion shift -0.10).)",
    "reasons": [
     "2 posts between 2026-05-13 and 2026-05-13 had raised results (median 3,132 vs 1,066 nearby; shift score 0.63).",
     "Longest posting gap was 47.8 days (between 2026-02-28 and 2026-04-17), 10.3x typical gap of 4.6 days.",
@@ -201,27 +130,51 @@
    ]
   },
   {
-   "creator_id": "6ebebe371156fd47eb8350d8cabbd6b89d1146ae6cf6ef4b426077d1dd72b279",
-   "followers": 1970,
-   "price_per_post": 5000,
+   "creator_id": "6fc7c4f91edfdf30ab31e11d2a45d6af205b190f3a3f7762f89fffb94ef6d6bc",
+   "followers": 15100,
+   "price_per_post": 12000,
    "posts": 3,
-   "amount": 15000,
-   "low": 6,
-   "mid": 74,
-   "high": 1020,
-   "expected": 648,
+   "amount": 36000,
+   "low": 2039,
+   "mid": 29650,
+   "high": 123146,
+   "expected": 257328,
    "publish_chance": [
     0.96,
     0.96,
     0.96
    ],
-   "audit_risk": 0.066,
-   "trend_factor": 1.0,
-   "reason": "Intel estimate 6\u20131,020 per post (mean 224); ranks 15 of 18 eligible on score per rupee; brief fit 0.52; trend factor 1.00; audit risk 0.07 (5 posts between 2026-05-28 and 2026-06-06 had raised results (median 520 vs 83 nearby; shift score 1.48)., Longest posting gap was 12.6 days (between 2026-03-13 and 2026-03-25), 5.7x typical gap of 2.2 days., Last 5 posts differed from earlier topics (embedding distance 0.30, drift score 0.11, hashtag distance 0.36, cohesion shift -0.24).)",
+   "audit_risk": 0.0284,
+   "trend_factor": 1.004,
+   "reason": "Intel estimate 2,039\u2013123,146 per post (mean 88,953); ranks 1 of 31 eligible on score per rupee; brief fit 0.69; trend factor 1.00; audit risk 0.03 (14 posts between 2026-05-11 and 2026-05-25 had raised results (median 77,822 vs 28,839 nearby; shift score 0.62)., Longest posting gap was 22.3 days (between 2025-11-13 and 2025-12-05), 21.3x typical gap of 1.0 days., Last 5 posts differed from earlier topics (embedding distance 0.47, drift score 1.62, hashtag distance 0.50, cohesion shift -0.00).)",
    "reasons": [
-    "5 posts between 2026-05-28 and 2026-06-06 had raised results (median 520 vs 83 nearby; shift score 1.48).",
-    "Longest posting gap was 12.6 days (between 2026-03-13 and 2026-03-25), 5.7x typical gap of 2.2 days.",
-    "Last 5 posts differed from earlier topics (embedding distance 0.30, drift score 0.11, hashtag distance 0.36, cohesion shift -0.24)."
+    "14 posts between 2026-05-11 and 2026-05-25 had raised results (median 77,822 vs 28,839 nearby; shift score 0.62).",
+    "Longest posting gap was 22.3 days (between 2025-11-13 and 2025-12-05), 21.3x typical gap of 1.0 days.",
+    "Last 5 posts differed from earlier topics (embedding distance 0.47, drift score 1.62, hashtag distance 0.50, cohesion shift -0.00)."
+   ]
+  },
+  {
+   "creator_id": "777894b39d6d0c5da2e537be346d1fd00e795274d943fa8f837a3204edf5d34c",
+   "followers": 8200,
+   "price_per_post": 5000,
+   "posts": 3,
+   "amount": 15000,
+   "low": 185,
+   "mid": 1674,
+   "high": 5760,
+   "expected": 14354,
+   "publish_chance": [
+    0.96,
+    0.96,
+    0.93
+   ],
+   "audit_risk": 0.0677,
+   "trend_factor": 1.0,
+   "reason": "Intel estimate 185\u20135,760 per post (mean 5,024); ranks 7 of 31 eligible on score per rupee; brief fit 0.52; trend factor 1.00; audit risk 0.07 (2 posts between 2026-02-15 and 2026-02-23 had raised results (median 10,863 vs 948 nearby; shift score 1.02)., Longest posting gap was 16.0 days (between 2026-08-24 and 2026-09-09), 16.0x typical gap of 1.0 days., Last 5 posts differed from earlier topics (embedding distance 0.58, drift score -0.22, hashtag distance 0.00, cohesion shift -0.14).)",
+   "reasons": [
+    "2 posts between 2026-02-15 and 2026-02-23 had raised results (median 10,863 vs 948 nearby; shift score 1.02).",
+    "Longest posting gap was 16.0 days (between 2026-08-24 and 2026-09-09), 16.0x typical gap of 1.0 days.",
+    "Last 5 posts differed from earlier topics (embedding distance 0.58, drift score -0.22, hashtag distance 0.00, cohesion shift -0.14)."
    ]
   },
   {
@@ -241,35 +194,11 @@
    ],
    "audit_risk": 0.0537,
    "trend_factor": 1.019,
-   "reason": "Intel estimate 69\u20131,522 per post (mean 1,057); ranks 8 of 18 eligible on score per rupee; brief fit 0.53; trend factor 1.02; audit risk 0.05 (13 posts between 2025-10-17 and 2025-10-30 had raised results (median 2,987 vs 196 nearby; shift score 1.07)., Longest posting gap was 6.0 days (between last post (2026-09-19) and cutoff (2026-09-25)), 5.9x typical gap of 1.0 days., Last 5 posts differed from earlier topics (embedding distance 0.45, drift score 0.64, hashtag distance 0.33, cohesion shift 0.04).)",
+   "reason": "Intel estimate 69\u20131,522 per post (mean 1,057); ranks 14 of 31 eligible on score per rupee; brief fit 0.77; trend factor 1.02; audit risk 0.05 (13 posts between 2025-10-17 and 2025-10-30 had raised results (median 2,987 vs 196 nearby; shift score 1.07)., Longest posting gap was 6.0 days (between last post (2026-09-19) and cutoff (2026-09-25)), 5.9x typical gap of 1.0 days., Last 5 posts differed from earlier topics (embedding distance 0.45, drift score 0.64, hashtag distance 0.33, cohesion shift 0.04).)",
    "reasons": [
     "13 posts between 2025-10-17 and 2025-10-30 had raised results (median 2,987 vs 196 nearby; shift score 1.07).",
     "Longest posting gap was 6.0 days (between last post (2026-09-19) and cutoff (2026-09-25)), 5.9x typical gap of 1.0 days.",
     "Last 5 posts differed from earlier topics (embedding distance 0.45, drift score 0.64, hashtag distance 0.33, cohesion shift 0.04)."
-   ]
-  },
-  {
-   "creator_id": "835b0a56313ddea72a589e02a066776e5487d77e7abf74f8fbf4c2913b16136f",
-   "followers": 189,
-   "price_per_post": 5000,
-   "posts": 3,
-   "amount": 15000,
-   "low": 82,
-   "mid": 262,
-   "high": 1174,
-   "expected": 2182,
-   "publish_chance": [
-    0.92,
-    0.92,
-    0.92
-   ],
-   "audit_risk": 0.0586,
-   "trend_factor": 1.061,
-   "reason": "Intel estimate 82\u20131,174 per post (mean 788); ranks 10 of 18 eligible on score per rupee; brief fit 0.54; trend factor 1.06; audit risk 0.06 (31 posts between 2026-08-04 and 2026-08-18 had raised results (median 1,397 vs 559 nearby; shift score 1.37)., Longest posting gap was 261.0 days (between cohort start (2025-10-03) and first post (2026-06-21)), 261.0x typical gap of 1.0 days., Last 5 posts differed from earlier topics (embedding distance 0.34, drift score -1.32, hashtag distance 0.00, cohesion shift -0.22).)",
-   "reasons": [
-    "31 posts between 2026-08-04 and 2026-08-18 had raised results (median 1,397 vs 559 nearby; shift score 1.37).",
-    "Longest posting gap was 261.0 days (between cohort start (2025-10-03) and first post (2026-06-21)), 261.0x typical gap of 1.0 days.",
-    "Last 5 posts differed from earlier topics (embedding distance 0.34, drift score -1.32, hashtag distance 0.00, cohesion shift -0.22)."
    ]
   },
   {
@@ -289,7 +218,7 @@
    ],
    "audit_risk": 0.028,
    "trend_factor": 0.957,
-   "reason": "Intel estimate 1,192\u201331,190 per post (mean 18,337); ranks 2 of 18 eligible on score per rupee; brief fit 0.53; trend factor 0.96; audit risk 0.03 (3 posts between 2025-11-07 and 2025-11-16 had raised results (median 17,340 vs 4,918 nearby; shift score 0.65)., Longest posting gap was 18.0 days (between 2026-08-24 and 2026-09-11), 4.5x typical gap of 4.0 days., Last 5 posts differed from earlier topics (embedding distance 0.38, drift score 0.75, hashtag distance 1.00, cohesion shift -0.22).)",
+   "reason": "Intel estimate 1,192\u201331,190 per post (mean 18,337); ranks 3 of 31 eligible on score per rupee; brief fit 0.75; trend factor 0.96; audit risk 0.03 (3 posts between 2025-11-07 and 2025-11-16 had raised results (median 17,340 vs 4,918 nearby; shift score 0.65)., Longest posting gap was 18.0 days (between 2026-08-24 and 2026-09-11), 4.5x typical gap of 4.0 days., Last 5 posts differed from earlier topics (embedding distance 0.38, drift score 0.75, hashtag distance 1.00, cohesion shift -0.22).)",
    "reasons": [
     "3 posts between 2025-11-07 and 2025-11-16 had raised results (median 17,340 vs 4,918 nearby; shift score 0.65).",
     "Longest posting gap was 18.0 days (between 2026-08-24 and 2026-09-11), 4.5x typical gap of 4.0 days.",
@@ -297,49 +226,27 @@
    ]
   },
   {
-   "creator_id": "97a3ce9ca89e7acca71e67a9f21dda938a910ac42c2a10ebc4f46267b3a09535",
-   "followers": 16,
-   "price_per_post": 5000,
+   "creator_id": "9d8d034fb788457eca2a63964db1263896ca26f90d64ac02324a7f47cb2c61b4",
+   "followers": 87600,
+   "price_per_post": 40000,
    "posts": 3,
-   "amount": 15000,
-   "low": 3,
-   "mid": 95,
-   "high": 666,
-   "expected": 704,
+   "amount": 120000,
+   "low": 2840,
+   "mid": 8483,
+   "high": 49003,
+   "expected": 73626,
    "publish_chance": [
-    0.93,
-    0.78,
-    0.74
+    0.96,
+    0.96,
+    0.96
    ],
-   "audit_risk": 0.1698,
-   "trend_factor": 1.126,
-   "reason": "Intel estimate 3\u2013666 per post (mean 288); ranks 12 of 18 eligible on score per rupee; brief fit 0.79; trend factor 1.13; audit risk 0.17 (Longest posting gap was 163.0 days (between cohort start (2025-10-03) and first post (2026-03-15)), 32.4x typical gap of 5.0 days., 2 posts between 2026-09-18 and 2026-09-21 had raised results (median 325 vs 65 nearby; shift score 0.71)., Last 5 posts differed from earlier topics (embedding distance 0.26, drift score 0.18, hashtag distance 0.77, cohesion shift -0.25).)",
+   "audit_risk": 0.0131,
+   "trend_factor": 0.995,
+   "reason": "Intel estimate 2,840\u201349,003 per post (mean 25,451); ranks 12 of 31 eligible on score per rupee; brief fit 0.70; trend factor 0.99; audit risk 0.01 (7 posts between 2026-09-09 and 2026-09-20 had raised results (median 29,278 vs 15,882 nearby; shift score 0.42)., Longest posting gap was 12.0 days (between 2025-12-06 and 2025-12-18), 11.4x typical gap of 1.1 days., Last 5 posts differed from earlier topics (embedding distance 0.30, drift score 0.21, hashtag distance 0.45, cohesion shift -0.21).)",
    "reasons": [
-    "Longest posting gap was 163.0 days (between cohort start (2025-10-03) and first post (2026-03-15)), 32.4x typical gap of 5.0 days.",
-    "2 posts between 2026-09-18 and 2026-09-21 had raised results (median 325 vs 65 nearby; shift score 0.71).",
-    "Last 5 posts differed from earlier topics (embedding distance 0.26, drift score 0.18, hashtag distance 0.77, cohesion shift -0.25)."
-   ]
-  },
-  {
-   "creator_id": "a137d5bf089f5f229f5178ed9a32ba319c6aef6f71aaf287f370eba142bb0163",
-   "followers": 2120000,
-   "price_per_post": 300000,
-   "posts": 1,
-   "amount": 300000,
-   "low": 1109,
-   "mid": 2878,
-   "high": 10591,
-   "expected": 6910,
-   "publish_chance": [
-    0.8
-   ],
-   "audit_risk": 0.0409,
-   "trend_factor": 0.927,
-   "reason": "Intel estimate 1,109\u201310,591 per post (mean 8,637); ranks 16 of 18 eligible on score per rupee; brief fit 0.61; trend factor 0.93; audit risk 0.04 (114 posts between 2026-08-19 and 2026-09-02 had raised results (median 9,791 vs 3,977 nearby; shift score 0.74)., Longest posting gap was 319.0 days (between cohort start (2025-10-03) and first post (2026-08-18)), 319.0x typical gap of 1.0 days., Last 5 posts differed from earlier topics (embedding distance 0.11, drift score -0.20, hashtag distance 0.00, cohesion shift -0.25).); another post would break the 35% cap",
-   "reasons": [
-    "114 posts between 2026-08-19 and 2026-09-02 had raised results (median 9,791 vs 3,977 nearby; shift score 0.74).",
-    "Longest posting gap was 319.0 days (between cohort start (2025-10-03) and first post (2026-08-18)), 319.0x typical gap of 1.0 days.",
-    "Last 5 posts differed from earlier topics (embedding distance 0.11, drift score -0.20, hashtag distance 0.00, cohesion shift -0.25)."
+    "7 posts between 2026-09-09 and 2026-09-20 had raised results (median 29,278 vs 15,882 nearby; shift score 0.42).",
+    "Longest posting gap was 12.0 days (between 2025-12-06 and 2025-12-18), 11.4x typical gap of 1.1 days.",
+    "Last 5 posts differed from earlier topics (embedding distance 0.30, drift score 0.21, hashtag distance 0.45, cohesion shift -0.21)."
    ]
   },
   {
@@ -359,7 +266,7 @@
    ],
    "audit_risk": 0.0093,
    "trend_factor": 1.0,
-   "reason": "Intel estimate 188\u20133,150 per post (mean 3,555); ranks 6 of 18 eligible on score per rupee; brief fit 0.80; trend factor 1.00; audit risk 0.01 (3 posts between 2026-03-14 and 2026-03-27 had raised results (median 2,395 vs 1,451 nearby; shift score 0.37)., Longest posting gap was 21.3 days (between 2026-05-15 and 2026-06-05), 9.5x typical gap of 2.2 days., Last 5 posts differed from earlier topics (embedding distance 0.28, drift score -0.96, hashtag distance 0.00, cohesion shift -0.21).)",
+   "reason": "Intel estimate 188\u20133,150 per post (mean 3,555); ranks 11 of 31 eligible on score per rupee; brief fit 0.80; trend factor 1.00; audit risk 0.01 (3 posts between 2026-03-14 and 2026-03-27 had raised results (median 2,395 vs 1,451 nearby; shift score 0.37)., Longest posting gap was 21.3 days (between 2026-05-15 and 2026-06-05), 9.5x typical gap of 2.2 days., Last 5 posts differed from earlier topics (embedding distance 0.28, drift score -0.96, hashtag distance 0.00, cohesion shift -0.21).)",
    "reasons": [
     "3 posts between 2026-03-14 and 2026-03-27 had raised results (median 2,395 vs 1,451 nearby; shift score 0.37).",
     "Longest posting gap was 21.3 days (between 2026-05-15 and 2026-06-05), 9.5x typical gap of 2.2 days.",
@@ -367,23 +274,46 @@
    ]
   },
   {
+   "creator_id": "b390fcb70681b24b4d0eddf8330aab6feac3400a57620e4e2328c940dff8e581",
+   "followers": 219000,
+   "price_per_post": 40000,
+   "posts": 3,
+   "amount": 120000,
+   "low": 3097,
+   "mid": 11198,
+   "high": 44037,
+   "expected": 97188,
+   "publish_chance": [
+    0.96,
+    0.96,
+    0.96
+   ],
+   "audit_risk": 0.0153,
+   "trend_factor": 0.955,
+   "reason": "Intel estimate 3,097\u201344,037 per post (mean 33,596); ranks 9 of 31 eligible on score per rupee; brief fit 0.62; trend factor 0.95; audit risk 0.02 (No 14-day window showed a sustained shift above normal local variation., Longest posting gap was 25.3 days (between 2025-12-06 and 2025-12-31), 25.3x typical gap of 1.0 days., Last 5 posts differed from earlier topics (embedding distance 0.29, drift score -0.39, hashtag distance 0.20, cohesion shift -0.22).)",
+   "reasons": [
+    "No 14-day window showed a sustained shift above normal local variation.",
+    "Longest posting gap was 25.3 days (between 2025-12-06 and 2025-12-31), 25.3x typical gap of 1.0 days.",
+    "Last 5 posts differed from earlier topics (embedding distance 0.29, drift score -0.39, hashtag distance 0.20, cohesion shift -0.22)."
+   ]
+  },
+  {
    "creator_id": "b9535dd2d74bad409df60c158537274598e428eccef1883f46676fbf0a2577b5",
    "followers": 6860,
    "price_per_post": 5000,
-   "posts": 3,
-   "amount": 15000,
+   "posts": 2,
+   "amount": 10000,
    "low": 53,
    "mid": 348,
    "high": 1018,
-   "expected": 2879,
+   "expected": 1944,
    "publish_chance": [
     0.93,
-    0.93,
-    0.89
+    0.93
    ],
    "audit_risk": 0.0234,
    "trend_factor": 0.987,
-   "reason": "Intel estimate 53\u20131,018 per post (mean 1,047); ranks 9 of 18 eligible on score per rupee; brief fit 0.55; trend factor 0.99; audit risk 0.02 (2 posts between 2026-09-11 and 2026-09-20 had raised results (median 905 vs 295 nearby; shift score 0.30)., Longest posting gap was 44.0 days (between 2026-02-28 and 2026-04-13), 21.6x typical gap of 2.0 days., Last 5 posts differed from earlier topics (embedding distance 0.19, drift score -0.39, hashtag distance 0.00, cohesion shift -0.19).)",
+   "reason": "Intel estimate 53\u20131,018 per post (mean 1,047); ranks 15 of 31 eligible on score per rupee; brief fit 0.55; trend factor 0.99; audit risk 0.02 (2 posts between 2026-09-11 and 2026-09-20 had raised results (median 905 vs 295 nearby; shift score 0.30)., Longest posting gap was 44.0 days (between 2026-02-28 and 2026-04-13), 21.6x typical gap of 2.0 days., Last 5 posts differed from earlier topics (embedding distance 0.19, drift score -0.39, hashtag distance 0.00, cohesion shift -0.19).)",
    "reasons": [
     "2 posts between 2026-09-11 and 2026-09-20 had raised results (median 905 vs 295 nearby; shift score 0.30).",
     "Longest posting gap was 44.0 days (between 2026-02-28 and 2026-04-13), 21.6x typical gap of 2.0 days.",
@@ -391,81 +321,99 @@
    ]
   },
   {
-   "creator_id": "cfda4394c75b6d086d377f548033f70df76b841e29ae092946222bf12f213de2",
-   "followers": 352,
-   "price_per_post": 5000,
-   "posts": 3,
-   "amount": 15000,
-   "low": 3,
-   "mid": 15,
-   "high": 132,
-   "expected": 133,
+   "creator_id": "cd571199953506ef9518b8fc51ff5b4bfbcea83ead2a48d90d5a40596663765f",
+   "followers": 481000,
+   "price_per_post": 120000,
+   "posts": 2,
+   "amount": 240000,
+   "low": 22073,
+   "mid": 87458,
+   "high": 944995,
+   "expected": 506011,
    "publish_chance": [
-    0.96,
     0.96,
     0.96
    ],
-   "audit_risk": 0.0317,
-   "trend_factor": 0.955,
-   "reason": "Intel estimate 3\u2013132 per post (mean 46); ranks 17 of 18 eligible on score per rupee; brief fit 0.81; trend factor 0.95; audit risk 0.03 (14 posts between 2026-09-07 and 2026-09-21 had raised results (median 38 vs 14 nearby; shift score 1.01)., Longest posting gap was 7.1 days (between 2025-12-21 and 2025-12-28), 7.0x typical gap of 1.0 days., Last 5 posts differed from earlier topics (embedding distance 0.02, drift score 0.03, hashtag distance 0.00, cohesion shift -0.06).)",
+   "audit_risk": 0.1813,
+   "trend_factor": 0.984,
+   "reason": "Intel estimate 22,073\u2013944,995 per post (mean 262,376); ranks 6 of 31 eligible on score per rupee; brief fit 0.50; trend factor 0.98; audit risk 0.18 (22 posts between 2026-01-28 and 2026-02-11 had raised results (median 576,089 vs 77,309 nearby; shift score 2.18)., Longest posting gap was 3.0 days (between 2025-12-03 and 2025-12-06), 3.0x typical gap of 1.0 days., Last 5 posts differed from earlier topics (embedding distance 0.15, drift score -0.52, hashtag distance 0.00, cohesion shift -0.21).); another post would break the 35% cap",
    "reasons": [
-    "14 posts between 2026-09-07 and 2026-09-21 had raised results (median 38 vs 14 nearby; shift score 1.01).",
-    "Longest posting gap was 7.1 days (between 2025-12-21 and 2025-12-28), 7.0x typical gap of 1.0 days.",
-    "Last 5 posts differed from earlier topics (embedding distance 0.02, drift score 0.03, hashtag distance 0.00, cohesion shift -0.06)."
+    "22 posts between 2026-01-28 and 2026-02-11 had raised results (median 576,089 vs 77,309 nearby; shift score 2.18).",
+    "Longest posting gap was 3.0 days (between 2025-12-03 and 2025-12-06), 3.0x typical gap of 1.0 days.",
+    "Last 5 posts differed from earlier topics (embedding distance 0.15, drift score -0.52, hashtag distance 0.00, cohesion shift -0.21)."
    ]
   }
  ],
  "total": {
-  "low": 225157,
-  "mid": 421133,
-  "high": 830311
+  "low": 644191,
+  "mid": 1219159,
+  "high": 2888601
  },
  "total_on_intel": {
-  "low": 225157,
-  "mid": 421133,
-  "high": 830311
+  "low": 644191,
+  "mid": 1219159,
+  "high": 2888601
  },
  "rejected": [
   {
+   "creator_id": "4c472a03850d4b8ce8dc1801e654ff10fe29ebe1518665672968400ff4ed6f1a",
+   "followers": 470000,
+   "why": "lower risk-adjusted return: forcing it in lowers the plan score by 29,136 (1.96%) and drops 8172614d792e0c7987367888fa279dc3df70828e1d9b92f46362170d70bc8769, b9535dd2d74bad409df60c158537274598e428eccef1883f46676fbf0a2577b5",
+   "code": "lower_return",
+   "fit": 0.85,
+   "low": 1777,
+   "high": 27346,
+   "price_per_post": 120000
+  },
+  {
+   "creator_id": "835b0a56313ddea72a589e02a066776e5487d77e7abf74f8fbf4c2913b16136f",
+   "followers": 189,
+   "why": "lower risk-adjusted return: forcing it in lowers the plan score by 209 (0.01%)",
+   "code": "lower_return",
+   "fit": 0.63,
+   "low": 82,
+   "high": 1174,
+   "price_per_post": 5000
+  },
+  {
+   "creator_id": "2e3a5454035cd9aa0601c5c93ab5d05ac2a08063ce83b3d7935df8612086e73c",
+   "followers": 63,
+   "why": "lower risk-adjusted return: forcing it in lowers the plan score by 293 (0.02%)",
+   "code": "lower_return",
+   "fit": 0.86,
+   "low": 104,
+   "high": 1089,
+   "price_per_post": 5000
+  },
+  {
    "creator_id": "03bd0c2cc8feedf1440fea055e885f3b0b70200f0cd26b23881a7e323dd87372",
    "followers": 1450000,
-   "why": "flagged by Campaign Auditor: high audit risk: Longest posting gap was 93.8 days (between 2026-02-08 and 2026-05-13), 93.8x typical gap of 1.0 days., 12 posts between 2026-02-02 and 2026-02-08 had raised results (median 457,557 vs 85,467 nearby; shift score 0.68)., Last 5 posts differed from earlier topics (embedding distance 0.11, drift score -1.04, hashtag distance 0.00, cohesion shift -0.26). (risk 0.81)",
-   "code": "audit_flag",
-   "fit": 0.6,
+   "why": "lower risk-adjusted return: forcing it in lowers the plan score by 137,554 (9.26%) and drops 6962552f6d540bd39638c9bef47530b683200690404812ba2c5b7823e9f4842b, 8172614d792e0c7987367888fa279dc3df70828e1d9b92f46362170d70bc8769, 9d8d034fb788457eca2a63964db1263896ca26f90d64ac02324a7f47cb2c61b4, acdc73d88971d188d48e3cf952ff5356ae3eae812854b5c775b31715a1551810, b390fcb70681b24b4d0eddf8330aab6feac3400a57620e4e2328c940dff8e581, b9535dd2d74bad409df60c158537274598e428eccef1883f46676fbf0a2577b5",
+   "code": "lower_return",
+   "fit": 0.85,
    "low": 1972,
    "high": 110056,
    "price_per_post": 300000
   },
   {
-   "creator_id": "da713ce5c80f3a30b3cf8c612761301b081a827566ce77154d4f195eaba85325",
-   "followers": 1360,
-   "why": "flagged by Campaign Auditor: high audit risk: Last 5 posts differed from earlier topics (embedding distance 0.95, drift score 6.36, hashtag distance 0.00, cohesion shift 0.09)., Longest posting gap was 230.0 days (between 2026-01-30 and 2026-09-17), 33.3x typical gap of 6.9 days., No 14-day window showed a sustained shift above normal local variation. (risk 0.98)",
-   "code": "audit_flag",
-   "fit": 0.65,
-   "low": 2,
-   "high": 353,
-   "price_per_post": 5000
-  },
-  {
-   "creator_id": "1288a66a2734d1e4e59427d83309a9b224f91bd544d8fbb741089b4f094ae845",
-   "followers": 6460,
-   "why": "lower risk-adjusted return: forcing it in lowers the plan score by 386 (0.05%)",
+   "creator_id": "552cc2db23f2d06b668a24ef68009ab3f6b6a97f9ebc6d0a18b7d84ab5be3264",
+   "followers": 1000,
+   "why": "lower risk-adjusted return: forcing it in lowers the plan score by 400 (0.03%)",
    "code": "lower_return",
-   "fit": 0.71,
-   "low": 692,
-   "high": 65242,
+   "fit": 0.52,
+   "low": 50,
+   "high": 1989,
    "price_per_post": 5000
   }
  ],
  "disagreements": [
   {
-   "type": "similar_mean_different_range",
+   "type": "audit_vs_trend",
    "creators": [
-    "357a907956eb99cd0fe1a5743f3d6c422599afa2e342970a9eeb4f738ed22027",
-    "6ebebe371156fd47eb8350d8cabbd6b89d1146ae6cf6ef4b426077d1dd72b279"
+    "97a3ce9ca89e7acca71e67a9f21dda938a910ac42c2a10ebc4f46267b3a09535"
    ],
-   "detail": "means 237 and 224, ranges 4\u2013739 and 6\u20131,020",
-   "settled": "score penalizes wider ranges (with intel on); chosen: 357a907956eb99cd0fe1a5743f3d6c422599afa2e342970a9eeb4f738ed22027, 6ebebe371156fd47eb8350d8cabbd6b89d1146ae6cf6ef4b426077d1dd72b279"
+   "detail": "favoured by Trend Scout, but audit risk is 0.17",
+   "settled": "audit rule wins: limited to 1 post, not chosen"
   },
   {
    "type": "similar_mean_different_range",
@@ -478,66 +426,47 @@
   }
  ],
  "risk_notes": [
-  "056ca9eaa17c203f5128625cdec34ea5f99f88c6ed0dcea489e7e61c89e1520f: 11 posts between 2026-06-28 and 2026-07-12 had raised results (median 1,801 vs 269 nearby; shift score 1.96)., Longest posting gap was 31.0 days (between 2026-05-05 and 2026-06-05), 31.0x typical gap of 1.0 days., Last 5 posts differed from earlier topics (embedding distance 0.68, drift score -0.24, hashtag distance 0.00, cohesion shift 0.05). (risk 0.07)",
   "1ca3352ac8c94f3d5ffb856ffb31cb9348389ba26e29cee07b66c98bf7e621a8: 31 posts between 2026-01-08 and 2026-01-22 had raised results (median 42,060 vs 18,974 nearby; shift score 1.62)., Longest posting gap was 8.9 days (between 2025-10-05 and 2025-10-14), 8.9x typical gap of 1.0 days., Last 5 posts differed from earlier topics (embedding distance 0.40, drift score 0.49, hashtag distance 0.00, cohesion shift -0.07). (risk 0.03)",
-  "2e3a5454035cd9aa0601c5c93ab5d05ac2a08063ce83b3d7935df8612086e73c: Longest posting gap was 282.0 days (between cohort start (2025-10-03) and first post (2026-07-12)), 282.0x typical gap of 1.0 days., 10 posts between 2026-08-25 and 2026-09-08 had raised results (median 1,036 vs 413 nearby; shift score 0.41)., Last 5 posts differed from earlier topics (embedding distance 0.42, drift score -1.55, hashtag distance 0.89, cohesion shift -0.21). (risk 0.10)",
-  "357a907956eb99cd0fe1a5743f3d6c422599afa2e342970a9eeb4f738ed22027: 4 posts between 2026-08-19 and 2026-08-27 had raised results (median 200 vs 31 nearby; shift score 1.12)., Longest posting gap was 29.0 days (between last post (2026-08-27) and cutoff (2026-09-25)), 7.6x typical gap of 3.8 days., Last 5 posts differed from earlier topics (embedding distance 0.50, drift score 1.29, hashtag distance 0.00, cohesion shift 0.08). (risk 0.06)",
+  "43046a0eb07e974b0d9b02a5c3b2b8a0ea0d94df59a497e4955e3c6b3588933c: Longest posting gap was 62.8 days (between 2025-12-30 and 2026-03-03), 12.4x typical gap of 5.1 days., No 14-day window showed a sustained shift above normal local variation., Last 5 posts differed from earlier topics (embedding distance 0.61, drift score 1.46, hashtag distance 0.58, cohesion shift -0.11). (risk 0.21)",
   "44fffd30845e3f5cb8de82c727c3bb388e839f9c0ca62865cbeed0742acc31e2: 5 posts between 2025-10-03 and 2025-10-16 had raised results (median 448,023 vs 77,975 nearby; shift score 0.79)., Longest posting gap was 8.0 days (between 2026-09-05 and 2026-09-13), 2.6x typical gap of 3.1 days., Last 5 posts differed from earlier topics (embedding distance 0.31, drift score 0.16, hashtag distance 0.31, cohesion shift -0.20). (risk 0.03)",
-  "4c472a03850d4b8ce8dc1801e654ff10fe29ebe1518665672968400ff4ed6f1a: 29 posts between 2026-05-02 and 2026-05-15 had raised results (median 29,836 vs 13,315 nearby; shift score 1.55)., Longest posting gap was 25.1 days (between 2026-05-15 and 2026-06-09), 25.1x typical gap of 1.0 days., Last 5 posts differed from earlier topics (embedding distance 0.54, drift score 3.54, hashtag distance 0.00, cohesion shift 0.16). (risk 0.02)",
   "5303f1d699155f0b892b7d06d381691e3a5a2d5391ada5755161d626408af6e7: 3 posts between 2026-03-10 and 2026-03-21 had raised results (median 16,759 vs 4,696 nearby; shift score 1.01)., Longest posting gap was 35.0 days (between cohort start (2025-10-03) and first post (2025-11-07)), 14.3x typical gap of 2.4 days., Last 5 posts differed from earlier topics (embedding distance 0.43, drift score -0.88, hashtag distance 0.20, cohesion shift -0.21). (risk 0.06)",
   "6962552f6d540bd39638c9bef47530b683200690404812ba2c5b7823e9f4842b: 2 posts between 2026-05-13 and 2026-05-13 had raised results (median 3,132 vs 1,066 nearby; shift score 0.63)., Longest posting gap was 47.8 days (between 2026-02-28 and 2026-04-17), 10.3x typical gap of 4.6 days., Last 5 posts differed from earlier topics (embedding distance 0.59, drift score 0.29, hashtag distance 0.33, cohesion shift -0.10). (risk 0.04)",
-  "6ebebe371156fd47eb8350d8cabbd6b89d1146ae6cf6ef4b426077d1dd72b279: 5 posts between 2026-05-28 and 2026-06-06 had raised results (median 520 vs 83 nearby; shift score 1.48)., Longest posting gap was 12.6 days (between 2026-03-13 and 2026-03-25), 5.7x typical gap of 2.2 days., Last 5 posts differed from earlier topics (embedding distance 0.30, drift score 0.11, hashtag distance 0.36, cohesion shift -0.24). (risk 0.07)",
+  "6fc7c4f91edfdf30ab31e11d2a45d6af205b190f3a3f7762f89fffb94ef6d6bc: 14 posts between 2026-05-11 and 2026-05-25 had raised results (median 77,822 vs 28,839 nearby; shift score 0.62)., Longest posting gap was 22.3 days (between 2025-11-13 and 2025-12-05), 21.3x typical gap of 1.0 days., Last 5 posts differed from earlier topics (embedding distance 0.47, drift score 1.62, hashtag distance 0.50, cohesion shift -0.00). (risk 0.03)",
+  "777894b39d6d0c5da2e537be346d1fd00e795274d943fa8f837a3204edf5d34c: 2 posts between 2026-02-15 and 2026-02-23 had raised results (median 10,863 vs 948 nearby; shift score 1.02)., Longest posting gap was 16.0 days (between 2026-08-24 and 2026-09-09), 16.0x typical gap of 1.0 days., Last 5 posts differed from earlier topics (embedding distance 0.58, drift score -0.22, hashtag distance 0.00, cohesion shift -0.14). (risk 0.07)",
   "8172614d792e0c7987367888fa279dc3df70828e1d9b92f46362170d70bc8769: 13 posts between 2025-10-17 and 2025-10-30 had raised results (median 2,987 vs 196 nearby; shift score 1.07)., Longest posting gap was 6.0 days (between last post (2026-09-19) and cutoff (2026-09-25)), 5.9x typical gap of 1.0 days., Last 5 posts differed from earlier topics (embedding distance 0.45, drift score 0.64, hashtag distance 0.33, cohesion shift 0.04). (risk 0.05)",
-  "835b0a56313ddea72a589e02a066776e5487d77e7abf74f8fbf4c2913b16136f: 31 posts between 2026-08-04 and 2026-08-18 had raised results (median 1,397 vs 559 nearby; shift score 1.37)., Longest posting gap was 261.0 days (between cohort start (2025-10-03) and first post (2026-06-21)), 261.0x typical gap of 1.0 days., Last 5 posts differed from earlier topics (embedding distance 0.34, drift score -1.32, hashtag distance 0.00, cohesion shift -0.22). (risk 0.06)",
   "92b304f76fb7b5179838d673380989611ae8d498370df53ef1de33244d89bc8c: 3 posts between 2025-11-07 and 2025-11-16 had raised results (median 17,340 vs 4,918 nearby; shift score 0.65)., Longest posting gap was 18.0 days (between 2026-08-24 and 2026-09-11), 4.5x typical gap of 4.0 days., Last 5 posts differed from earlier topics (embedding distance 0.38, drift score 0.75, hashtag distance 1.00, cohesion shift -0.22). (risk 0.03)",
-  "97a3ce9ca89e7acca71e67a9f21dda938a910ac42c2a10ebc4f46267b3a09535: Longest posting gap was 163.0 days (between cohort start (2025-10-03) and first post (2026-03-15)), 32.4x typical gap of 5.0 days., 2 posts between 2026-09-18 and 2026-09-21 had raised results (median 325 vs 65 nearby; shift score 0.71)., Last 5 posts differed from earlier topics (embedding distance 0.26, drift score 0.18, hashtag distance 0.77, cohesion shift -0.25). (risk 0.17)",
-  "a137d5bf089f5f229f5178ed9a32ba319c6aef6f71aaf287f370eba142bb0163: 114 posts between 2026-08-19 and 2026-09-02 had raised results (median 9,791 vs 3,977 nearby; shift score 0.74)., Longest posting gap was 319.0 days (between cohort start (2025-10-03) and first post (2026-08-18)), 319.0x typical gap of 1.0 days., Last 5 posts differed from earlier topics (embedding distance 0.11, drift score -0.20, hashtag distance 0.00, cohesion shift -0.25). (risk 0.04)",
+  "9d8d034fb788457eca2a63964db1263896ca26f90d64ac02324a7f47cb2c61b4: 7 posts between 2026-09-09 and 2026-09-20 had raised results (median 29,278 vs 15,882 nearby; shift score 0.42)., Longest posting gap was 12.0 days (between 2025-12-06 and 2025-12-18), 11.4x typical gap of 1.1 days., Last 5 posts differed from earlier topics (embedding distance 0.30, drift score 0.21, hashtag distance 0.45, cohesion shift -0.21). (risk 0.01)",
   "acdc73d88971d188d48e3cf952ff5356ae3eae812854b5c775b31715a1551810: 3 posts between 2026-03-14 and 2026-03-27 had raised results (median 2,395 vs 1,451 nearby; shift score 0.37)., Longest posting gap was 21.3 days (between 2026-05-15 and 2026-06-05), 9.5x typical gap of 2.2 days., Last 5 posts differed from earlier topics (embedding distance 0.28, drift score -0.96, hashtag distance 0.00, cohesion shift -0.21). (risk 0.01)",
+  "b390fcb70681b24b4d0eddf8330aab6feac3400a57620e4e2328c940dff8e581: No 14-day window showed a sustained shift above normal local variation., Longest posting gap was 25.3 days (between 2025-12-06 and 2025-12-31), 25.3x typical gap of 1.0 days., Last 5 posts differed from earlier topics (embedding distance 0.29, drift score -0.39, hashtag distance 0.20, cohesion shift -0.22). (risk 0.02)",
   "b9535dd2d74bad409df60c158537274598e428eccef1883f46676fbf0a2577b5: 2 posts between 2026-09-11 and 2026-09-20 had raised results (median 905 vs 295 nearby; shift score 0.30)., Longest posting gap was 44.0 days (between 2026-02-28 and 2026-04-13), 21.6x typical gap of 2.0 days., Last 5 posts differed from earlier topics (embedding distance 0.19, drift score -0.39, hashtag distance 0.00, cohesion shift -0.19). (risk 0.02)",
-  "cfda4394c75b6d086d377f548033f70df76b841e29ae092946222bf12f213de2: 14 posts between 2026-09-07 and 2026-09-21 had raised results (median 38 vs 14 nearby; shift score 1.01)., Longest posting gap was 7.1 days (between 2025-12-21 and 2025-12-28), 7.0x typical gap of 1.0 days., Last 5 posts differed from earlier topics (embedding distance 0.02, drift score 0.03, hashtag distance 0.00, cohesion shift -0.06). (risk 0.03)"
+  "cd571199953506ef9518b8fc51ff5b4bfbcea83ead2a48d90d5a40596663765f: 22 posts between 2026-01-28 and 2026-02-11 had raised results (median 576,089 vs 77,309 nearby; shift score 2.18)., Longest posting gap was 3.0 days (between 2025-12-03 and 2025-12-06), 3.0x typical gap of 1.0 days., Last 5 posts differed from earlier topics (embedding distance 0.15, drift score -0.52, hashtag distance 0.00, cohesion shift -0.21). (risk 0.18)"
  ],
  "what_would_change_it": [
   {
    "trigger": "03bd0c2cc8feedf1440fea055e885f3b0b70200f0cd26b23881a7e323dd87372 passes audit",
-   "effect": "03bd0c2cc8feedf1440fea055e885f3b0b70200f0cd26b23881a7e323dd87372: 0\u21921 posts, a137d5bf089f5f229f5178ed9a32ba319c6aef6f71aaf287f370eba142bb0163: 1\u21920 posts"
-  },
-  {
-   "trigger": "da713ce5c80f3a30b3cf8c612761301b081a827566ce77154d4f195eaba85325 passes audit",
    "effect": "no change"
   },
   {
    "trigger": "budget becomes \u20b91,200,000",
-   "effect": "4c472a03850d4b8ce8dc1801e654ff10fe29ebe1518665672968400ff4ed6f1a: 2\u21923 posts"
+   "effect": "4c472a03850d4b8ce8dc1801e654ff10fe29ebe1518665672968400ff4ed6f1a: 0\u21921 posts, 6962552f6d540bd39638c9bef47530b683200690404812ba2c5b7823e9f4842b: 3\u21921 posts, 8172614d792e0c7987367888fa279dc3df70828e1d9b92f46362170d70bc8769: 3\u21920 posts, acdc73d88971d188d48e3cf952ff5356ae3eae812854b5c775b31715a1551810: 3\u21922 posts, b9535dd2d74bad409df60c158537274598e428eccef1883f46676fbf0a2577b5: 2\u21920 posts, cd571199953506ef9518b8fc51ff5b4bfbcea83ead2a48d90d5a40596663765f: 2\u21923 posts"
   },
   {
    "trigger": "budget becomes \u20b9800,000",
-   "effect": "a137d5bf089f5f229f5178ed9a32ba319c6aef6f71aaf287f370eba142bb0163: 1\u21920 posts"
+   "effect": "6962552f6d540bd39638c9bef47530b683200690404812ba2c5b7823e9f4842b: 3\u21921 posts, 8172614d792e0c7987367888fa279dc3df70828e1d9b92f46362170d70bc8769: 3\u21920 posts, 9d8d034fb788457eca2a63964db1263896ca26f90d64ac02324a7f47cb2c61b4: 3\u21920 posts, acdc73d88971d188d48e3cf952ff5356ae3eae812854b5c775b31715a1551810: 3\u21922 posts, b390fcb70681b24b4d0eddf8330aab6feac3400a57620e4e2328c940dff8e581: 3\u21922 posts, b9535dd2d74bad409df60c158537274598e428eccef1883f46676fbf0a2577b5: 2\u21920 posts"
   }
  ],
  "flip_points": [
   {
-   "creator_id": "056ca9eaa17c203f5128625cdec34ea5f99f88c6ed0dcea489e7e61c89e1520f",
-   "posts": 3,
-   "flip_drop_pct": null,
-   "note": "stays unchanged even at -90% expected score"
-  },
-  {
    "creator_id": "1ca3352ac8c94f3d5ffb856ffb31cb9348389ba26e29cee07b66c98bf7e621a8",
    "posts": 3,
-   "flip_drop_pct": null,
-   "note": "stays unchanged even at -90% expected score"
+   "flip_drop_pct": 75,
+   "note": "drops out at -75% expected score"
   },
   {
-   "creator_id": "2e3a5454035cd9aa0601c5c93ab5d05ac2a08063ce83b3d7935df8612086e73c",
+   "creator_id": "43046a0eb07e974b0d9b02a5c3b2b8a0ea0d94df59a497e4955e3c6b3588933c",
    "posts": 3,
-   "flip_drop_pct": null,
-   "note": "stays unchanged even at -90% expected score"
-  },
-  {
-   "creator_id": "357a907956eb99cd0fe1a5743f3d6c422599afa2e342970a9eeb4f738ed22027",
-   "posts": 3,
-   "flip_drop_pct": null,
-   "note": "stays unchanged even at -90% expected score"
+   "flip_drop_pct": 90,
+   "note": "drops out at -90% expected score"
   },
   {
    "creator_id": "44fffd30845e3f5cb8de82c727c3bb388e839f9c0ca62865cbeed0742acc31e2",
@@ -546,40 +475,34 @@
    "note": "stays unchanged even at -90% expected score"
   },
   {
-   "creator_id": "4c472a03850d4b8ce8dc1801e654ff10fe29ebe1518665672968400ff4ed6f1a",
-   "posts": 2,
-   "flip_drop_pct": null,
-   "note": "stays unchanged even at -90% expected score"
-  },
-  {
    "creator_id": "5303f1d699155f0b892b7d06d381691e3a5a2d5391ada5755161d626408af6e7",
    "posts": 3,
-   "flip_drop_pct": null,
-   "note": "stays unchanged even at -90% expected score"
+   "flip_drop_pct": 90,
+   "note": "drops 3->2 posts at -90% score"
   },
   {
    "creator_id": "6962552f6d540bd39638c9bef47530b683200690404812ba2c5b7823e9f4842b",
    "posts": 3,
+   "flip_drop_pct": 75,
+   "note": "drops 3->2 posts at -75% score"
+  },
+  {
+   "creator_id": "6fc7c4f91edfdf30ab31e11d2a45d6af205b190f3a3f7762f89fffb94ef6d6bc",
+   "posts": 3,
    "flip_drop_pct": null,
    "note": "stays unchanged even at -90% expected score"
   },
   {
-   "creator_id": "6ebebe371156fd47eb8350d8cabbd6b89d1146ae6cf6ef4b426077d1dd72b279",
+   "creator_id": "777894b39d6d0c5da2e537be346d1fd00e795274d943fa8f837a3204edf5d34c",
    "posts": 3,
-   "flip_drop_pct": null,
-   "note": "stays unchanged even at -90% expected score"
+   "flip_drop_pct": 90,
+   "note": "drops out at -90% expected score"
   },
   {
    "creator_id": "8172614d792e0c7987367888fa279dc3df70828e1d9b92f46362170d70bc8769",
    "posts": 3,
-   "flip_drop_pct": null,
-   "note": "stays unchanged even at -90% expected score"
-  },
-  {
-   "creator_id": "835b0a56313ddea72a589e02a066776e5487d77e7abf74f8fbf4c2913b16136f",
-   "posts": 3,
-   "flip_drop_pct": null,
-   "note": "stays unchanged even at -90% expected score"
+   "flip_drop_pct": 10,
+   "note": "drops 3->2 posts at -10% score"
   },
   {
    "creator_id": "92b304f76fb7b5179838d673380989611ae8d498370df53ef1de33244d89bc8c",
@@ -588,36 +511,36 @@
    "note": "stays unchanged even at -90% expected score"
   },
   {
-   "creator_id": "97a3ce9ca89e7acca71e67a9f21dda938a910ac42c2a10ebc4f46267b3a09535",
+   "creator_id": "9d8d034fb788457eca2a63964db1263896ca26f90d64ac02324a7f47cb2c61b4",
    "posts": 3,
-   "flip_drop_pct": null,
-   "note": "stays unchanged even at -90% expected score"
-  },
-  {
-   "creator_id": "a137d5bf089f5f229f5178ed9a32ba319c6aef6f71aaf287f370eba142bb0163",
-   "posts": 1,
-   "flip_drop_pct": null,
-   "note": "stays unchanged even at -90% expected score"
+   "flip_drop_pct": 75,
+   "note": "drops out at -75% expected score"
   },
   {
    "creator_id": "acdc73d88971d188d48e3cf952ff5356ae3eae812854b5c775b31715a1551810",
    "posts": 3,
-   "flip_drop_pct": null,
-   "note": "stays unchanged even at -90% expected score"
+   "flip_drop_pct": 75,
+   "note": "drops 3->2 posts at -75% score"
+  },
+  {
+   "creator_id": "b390fcb70681b24b4d0eddf8330aab6feac3400a57620e4e2328c940dff8e581",
+   "posts": 3,
+   "flip_drop_pct": 75,
+   "note": "drops out at -75% expected score"
   },
   {
    "creator_id": "b9535dd2d74bad409df60c158537274598e428eccef1883f46676fbf0a2577b5",
-   "posts": 3,
-   "flip_drop_pct": null,
-   "note": "stays unchanged even at -90% expected score"
+   "posts": 2,
+   "flip_drop_pct": 30,
+   "note": "drops out at -30% expected score"
   },
   {
-   "creator_id": "cfda4394c75b6d086d377f548033f70df76b841e29ae092946222bf12f213de2",
-   "posts": 3,
-   "flip_drop_pct": null,
-   "note": "stays unchanged even at -90% expected score"
+   "creator_id": "cd571199953506ef9518b8fc51ff5b4bfbcea83ead2a48d90d5a40596663765f",
+   "posts": 2,
+   "flip_drop_pct": 90,
+   "note": "drops out at -90% expected score"
   }
  ],
- "runtime_seconds": 10.263,
+ "runtime_seconds": 15.756,
  "approved": false
 }

@@ -31,19 +31,28 @@ def _load_env_file() -> None:
 
 def llm_status() -> dict[str, Any]:
     _load_env_file()
-    key = (os.getenv("LLM_API_KEY") or os.getenv("OPENAI_API_KEY") or "").strip()
+    gemini_key = (os.getenv("GEMINI_API_KEY") or "").strip()
+    key = (os.getenv("LLM_API_KEY") or os.getenv("OPENAI_API_KEY") or gemini_key).strip()
+    default_url = (
+        "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+        if gemini_key or "gemini" in os.getenv("LLM_MODEL", "").lower()
+        else "https://api.openai.com/v1/chat/completions"
+    )
+    default_model = "gemini-2.5-flash" if gemini_key else "gpt-4o-mini"
     return {
         "configured": bool(key),
-        "model": os.getenv("LLM_MODEL", "gpt-4o-mini"),
-        "base_url": os.getenv("LLM_BASE_URL", "https://api.openai.com/v1/chat/completions"),
+        "model": os.getenv("LLM_MODEL") or default_model,
+        "base_url": os.getenv("LLM_BASE_URL") or default_url,
     }
 
 
 def _call_chat_json(system_prompt: str, user_prompt: str) -> tuple[dict[str, Any] | None, dict[str, Any]]:
     _load_env_file()
-    api_key = (os.getenv("LLM_API_KEY") or os.getenv("OPENAI_API_KEY") or "").strip()
-    model = os.getenv("LLM_MODEL", "gpt-4o-mini")
-    base_url = os.getenv("LLM_BASE_URL", "https://api.openai.com/v1/chat/completions")
+    st = llm_status()
+    gemini_key = (os.getenv("GEMINI_API_KEY") or "").strip()
+    api_key = (os.getenv("LLM_API_KEY") or os.getenv("OPENAI_API_KEY") or gemini_key).strip()
+    model = st["model"]
+    base_url = st["base_url"]
     telemetry = {"mode": "rule_fallback", "model": model, "tokens_in": 0, "tokens_out": 0, "cost_usd": 0.0, "latency_ms": 0.0, "cached": False}
     if not api_key:
         return None, telemetry
@@ -69,7 +78,10 @@ def _call_chat_json(system_prompt: str, user_prompt: str) -> tuple[dict[str, Any
     try:
         with urllib.request.urlopen(req, timeout=20) as resp:
             body = json.loads(resp.read().decode("utf-8"))
-        parsed = json.loads(body["choices"][0]["message"]["content"])
+        raw_content = body["choices"][0]["message"]["content"].strip()
+        if raw_content.startswith("```"):
+            raw_content = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw_content, flags=re.I | re.S).strip()
+        parsed = json.loads(raw_content)
         usage = body.get("usage", {})
         tin, tout = int(usage.get("prompt_tokens", 0)), int(usage.get("completion_tokens", 0))
         cost = round((tin * 0.15 + tout * 0.60) / 1_000_000, 6)
@@ -147,15 +159,20 @@ def answer_plan_question(question: str, plan: dict[str, Any], toggles: dict[str,
         )
         return {"answer": answer, "suggested_budget": new_b, "preview_plan": new_p, "telemetry": telemetry}
 
-    if m_cid:
-        cid_q = m_cid.group(1)
+    if m_cid or any(c.get("display_name", "").lower() in q_low for c in plan.get("creators", [])):
+        cid_q = m_cid.group(1) if m_cid else next(
+            (c["creator_id"] for c in plan.get("creators", []) if c.get("display_name", "").lower() in q_low), ""
+        )
         in_plan = [r for r in plan.get("creators", []) if r["creator_id"] == cid_q]
         in_rej = [r for r in plan.get("rejected", []) if r["creator_id"] == cid_q]
         if in_plan:
             r = in_plan[0]
-            answer = f"{cid_q} is backed for {r['posts']} post(s) (₹{r['amount']:,}): {r['reason']}"
+            name = r.get("display_name", cid_q)
+            answer = f"{name} is backed for {r['posts']} post(s) (₹{r['amount']:,}): {r['reason']}"
         elif in_rej:
-            answer = f"{cid_q} was rejected: {in_rej[0]['why']}."
+            r = in_rej[0]
+            name = r.get("display_name", cid_q)
+            answer = f"{name} was rejected: {r['why']}."
         else:
             answer = f"{cid_q} was not eligible under the current brief fit (>=0.50) and recent activity (>=3 posts in 28 days) rules."
         return {"answer": answer, "telemetry": telemetry}

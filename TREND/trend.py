@@ -269,8 +269,12 @@ def write_final_forecast(
         }
         for rank, (_, row) in enumerate(forecast.iterrows(), start=1)
     ]
+    payload = {
+        "as_of": FINAL_ORIGIN.date().isoformat(),
+        "topics": rows,
+    }
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(rows, indent=2) + "\n", encoding="utf-8")
+    out_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     return len(frame)
 
 

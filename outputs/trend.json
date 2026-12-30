@@ -1,75 +1,446 @@
 {
-  "as_of": "2026-10-02",
-  "topics": [
-    {
-      "topic": "skin_brightening",
-      "past_posts": 65,
-      "predicted_posts": 124,
-      "growth": 1.843,
-      "rank": 1
-    },
-    {
-      "topic": "glass_skin",
-      "past_posts": 48,
-      "predicted_posts": 76,
-      "growth": 1.537,
-      "rank": 2
-    },
-    {
-      "topic": "body_care",
-      "past_posts": 4,
-      "predicted_posts": 9,
-      "growth": 1.528,
-      "rank": 3
-    },
-    {
-      "topic": "dry_skin",
-      "past_posts": 24,
-      "predicted_posts": 37,
-      "growth": 1.459,
-      "rank": 4
-    },
-    {
-      "topic": "face_mask",
-      "past_posts": 9,
-      "predicted_posts": 15,
-      "growth": 1.446,
-      "rank": 5
-    },
-    {
-      "topic": "long_hair",
-      "past_posts": 15,
-      "predicted_posts": 23,
-      "growth": 1.418,
-      "rank": 6
-    },
-    {
-      "topic": "bridal_makeup",
-      "past_posts": 22,
-      "predicted_posts": 32,
-      "growth": 1.359,
-      "rank": 7
-    },
-    {
-      "topic": "belly_fat",
-      "past_posts": 53,
-      "predicted_posts": 71,
-      "growth": 1.308,
-      "rank": 8
-    },
-    {
-      "topic": "retinol",
-      "past_posts": 3,
-      "predicted_posts": 5,
-      "growth": 1.302,
-      "rank": 9
-    },
-    {
-      "topic": "oily_skin",
-      "past_posts": 23,
-      "predicted_posts": 31,
-      "growth": 1.275,
-      "rank": 10
-    }
-  ]
+ "as_of": "2026-10-02",
+ "topics": [
+  {
+   "topic": "face_mask",
+   "past_posts": 9,
+   "predicted_posts": 14,
+   "growth": 1.329,
+   "rank": 1
+  },
+  {
+   "topic": "body_care",
+   "past_posts": 5,
+   "predicted_posts": 8,
+   "growth": 1.306,
+   "rank": 2
+  },
+  {
+   "topic": "bridal_makeup",
+   "past_posts": 23,
+   "predicted_posts": 31,
+   "growth": 1.29,
+   "rank": 3
+  },
+  {
+   "topic": "mineral_sunscreen",
+   "past_posts": 3,
+   "predicted_posts": 5,
+   "growth": 1.229,
+   "rank": 4
+  },
+  {
+   "topic": "trekking",
+   "past_posts": 9,
+   "predicted_posts": 12,
+   "growth": 1.207,
+   "rank": 5
+  },
+  {
+   "topic": "glass_skin",
+   "past_posts": 48,
+   "predicted_posts": 59,
+   "growth": 1.205,
+   "rank": 6
+  },
+  {
+   "topic": "face_pack",
+   "past_posts": 15,
+   "predicted_posts": 19,
+   "growth": 1.191,
+   "rank": 7
+  },
+  {
+   "topic": "makeup_artist",
+   "past_posts": 7,
+   "predicted_posts": 9,
+   "growth": 1.181,
+   "rank": 8
+  },
+  {
+   "topic": "fat_loss",
+   "past_posts": 11,
+   "predicted_posts": 13,
+   "growth": 1.152,
+   "rank": 9
+  },
+  {
+   "topic": "long_hair",
+   "past_posts": 18,
+   "predicted_posts": 21,
+   "growth": 1.138,
+   "rank": 10
+  },
+  {
+   "topic": "hair_coloring",
+   "past_posts": 12,
+   "predicted_posts": 14,
+   "growth": 1.136,
+   "rank": 11
+  },
+  {
+   "topic": "eye_makeup",
+   "past_posts": 48,
+   "predicted_posts": 55,
+   "growth": 1.131,
+   "rank": 12
+  },
+  {
+   "topic": "dry_skin",
+   "past_posts": 24,
+   "predicted_posts": 28,
+   "growth": 1.127,
+   "rank": 13
+  },
+  {
+   "topic": "retinol",
+   "past_posts": 4,
+   "predicted_posts": 5,
+   "growth": 1.124,
+   "rank": 14
+  },
+  {
+   "topic": "skin_brightening",
+   "past_posts": 65,
+   "predicted_posts": 71,
+   "growth": 1.079,
+   "rank": 15
+  },
+  {
+   "topic": "vitamin_c_serum",
+   "past_posts": 18,
+   "predicted_posts": 20,
+   "growth": 1.079,
+   "rank": 16
+  },
+  {
+   "topic": "frizzy_hair",
+   "past_posts": 13,
+   "predicted_posts": 14,
+   "growth": 1.076,
+   "rank": 17
+  },
+  {
+   "topic": "exfoliation",
+   "past_posts": 16,
+   "predicted_posts": 17,
+   "growth": 1.071,
+   "rank": 18
+  },
+  {
+   "topic": "meditation",
+   "past_posts": 27,
+   "predicted_posts": 29,
+   "growth": 1.061,
+   "rank": 19
+  },
+  {
+   "topic": "beginner_makeup",
+   "past_posts": 6,
+   "predicted_posts": 7,
+   "growth": 1.06,
+   "rank": 20
+  },
+  {
+   "topic": "lip_care",
+   "past_posts": 12,
+   "predicted_posts": 13,
+   "growth": 1.055,
+   "rank": 21
+  },
+  {
+   "topic": "road_trip",
+   "past_posts": 10,
+   "predicted_posts": 11,
+   "growth": 1.05,
+   "rank": 22
+  },
+  {
+   "topic": "conditioner",
+   "past_posts": 8,
+   "predicted_posts": 9,
+   "growth": 1.048,
+   "rank": 23
+  },
+  {
+   "topic": "hiking",
+   "past_posts": 19,
+   "predicted_posts": 20,
+   "growth": 1.047,
+   "rank": 24
+  },
+  {
+   "topic": "spf_50",
+   "past_posts": 17,
+   "predicted_posts": 18,
+   "growth": 1.046,
+   "rank": 25
+  },
+  {
+   "topic": "kajal",
+   "past_posts": 189,
+   "predicted_posts": 197,
+   "growth": 1.039,
+   "rank": 26
+  },
+  {
+   "topic": "camping",
+   "past_posts": 108,
+   "predicted_posts": 111,
+   "growth": 1.031,
+   "rank": 27
+  },
+  {
+   "topic": "belly_fat",
+   "past_posts": 53,
+   "predicted_posts": 55,
+   "growth": 1.029,
+   "rank": 28
+  },
+  {
+   "topic": "hair_mask",
+   "past_posts": 126,
+   "predicted_posts": 130,
+   "growth": 1.029,
+   "rank": 29
+  },
+  {
+   "topic": "blush",
+   "past_posts": 26,
+   "predicted_posts": 27,
+   "growth": 1.024,
+   "rank": 30
+  },
+  {
+   "topic": "skin_whitening",
+   "past_posts": 165,
+   "predicted_posts": 168,
+   "growth": 1.02,
+   "rank": 31
+  },
+  {
+   "topic": "hair_fall",
+   "past_posts": 78,
+   "predicted_posts": 79,
+   "growth": 1.017,
+   "rank": 32
+  },
+  {
+   "topic": "oily_skin",
+   "past_posts": 23,
+   "predicted_posts": 23,
+   "growth": 1.013,
+   "rank": 33
+  },
+  {
+   "topic": "home_workout",
+   "past_posts": 44,
+   "predicted_posts": 45,
+   "growth": 1.012,
+   "rank": 34
+  },
+  {
+   "topic": "lipstick",
+   "past_posts": 96,
+   "predicted_posts": 97,
+   "growth": 1.009,
+   "rank": 35
+  },
+  {
+   "topic": "glowing_skin",
+   "past_posts": 103,
+   "predicted_posts": 104,
+   "growth": 1.008,
+   "rank": 36
+  },
+  {
+   "topic": "hairstyle",
+   "past_posts": 54,
+   "predicted_posts": 54,
+   "growth": 0.998,
+   "rank": 37
+  },
+  {
+   "topic": "makeup_tutorial",
+   "past_posts": 51,
+   "predicted_posts": 51,
+   "growth": 0.993,
+   "rank": 38
+  },
+  {
+   "topic": "hair_growth",
+   "past_posts": 100,
+   "predicted_posts": 99,
+   "growth": 0.988,
+   "rank": 39
+  },
+  {
+   "topic": "hair_oil",
+   "past_posts": 58,
+   "predicted_posts": 57,
+   "growth": 0.979,
+   "rank": 40
+  },
+  {
+   "topic": "moisturizer",
+   "past_posts": 21,
+   "predicted_posts": 20,
+   "growth": 0.979,
+   "rank": 41
+  },
+  {
+   "topic": "toner",
+   "past_posts": 28,
+   "predicted_posts": 27,
+   "growth": 0.975,
+   "rank": 42
+  },
+  {
+   "topic": "lifestyle_vlog",
+   "past_posts": 30,
+   "predicted_posts": 29,
+   "growth": 0.97,
+   "rank": 43
+  },
+  {
+   "topic": "daily_vlog",
+   "past_posts": 168,
+   "predicted_posts": 162,
+   "growth": 0.967,
+   "rank": 44
+  },
+  {
+   "topic": "foundation",
+   "past_posts": 43,
+   "predicted_posts": 41,
+   "growth": 0.967,
+   "rank": 45
+  },
+  {
+   "topic": "pigmentation",
+   "past_posts": 28,
+   "predicted_posts": 27,
+   "growth": 0.961,
+   "rank": 46
+  },
+  {
+   "topic": "national_park",
+   "past_posts": 29,
+   "predicted_posts": 27,
+   "growth": 0.955,
+   "rank": 47
+  },
+  {
+   "topic": "dance_workout",
+   "past_posts": 29,
+   "predicted_posts": 27,
+   "growth": 0.952,
+   "rank": 48
+  },
+  {
+   "topic": "abs_workout",
+   "past_posts": 19,
+   "predicted_posts": 18,
+   "growth": 0.949,
+   "rank": 49
+  },
+  {
+   "topic": "yoga",
+   "past_posts": 31,
+   "predicted_posts": 29,
+   "growth": 0.949,
+   "rank": 50
+  },
+  {
+   "topic": "under_eye_care",
+   "past_posts": 17,
+   "predicted_posts": 16,
+   "growth": 0.948,
+   "rank": 51
+  },
+  {
+   "topic": "weight_loss",
+   "past_posts": 116,
+   "predicted_posts": 108,
+   "growth": 0.933,
+   "rank": 52
+  },
+  {
+   "topic": "hair_transplant",
+   "past_posts": 23,
+   "predicted_posts": 21,
+   "growth": 0.924,
+   "rank": 53
+  },
+  {
+   "topic": "dandruff_care",
+   "past_posts": 16,
+   "predicted_posts": 14,
+   "growth": 0.92,
+   "rank": 54
+  },
+  {
+   "topic": "solo_travel",
+   "past_posts": 8,
+   "predicted_posts": 7,
+   "growth": 0.919,
+   "rank": 55
+  },
+  {
+   "topic": "grwm",
+   "past_posts": 82,
+   "predicted_posts": 75,
+   "growth": 0.914,
+   "rank": 56
+  },
+  {
+   "topic": "anti_aging",
+   "past_posts": 32,
+   "predicted_posts": 29,
+   "growth": 0.912,
+   "rank": 57
+  },
+  {
+   "topic": "dark_spots",
+   "past_posts": 27,
+   "predicted_posts": 23,
+   "growth": 0.888,
+   "rank": 58
+  },
+  {
+   "topic": "makeup_look",
+   "past_posts": 23,
+   "predicted_posts": 20,
+   "growth": 0.879,
+   "rank": 59
+  },
+  {
+   "topic": "acne_care",
+   "past_posts": 184,
+   "predicted_posts": 157,
+   "growth": 0.857,
+   "rank": 60
+  },
+  {
+   "topic": "face_serum",
+   "past_posts": 198,
+   "predicted_posts": 159,
+   "growth": 0.81,
+   "rank": 61
+  },
+  {
+   "topic": "concealer",
+   "past_posts": 17,
+   "predicted_posts": 12,
+   "growth": 0.768,
+   "rank": 62
+  },
+  {
+   "topic": "face_wash",
+   "past_posts": 110,
+   "predicted_posts": 70,
+   "growth": 0.655,
+   "rank": 63
+  }
+ ]
 }

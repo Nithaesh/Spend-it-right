@@ -58,21 +58,21 @@ def minimum_budget(pool):
         return None
     return int(np.ceil(max(sum(picked), max(picked) / MAX_SHARE)))
 
-def solve(pool, budget, force=None, max_mega=MAX_MEGA):
+def solve(pool, budget, force=None, max_mega=MAX_MEGA, min_creators=MIN_CREATORS, max_posts=MAX_POSTS, max_share=MAX_SHARE):
     prob = pulp.LpProblem("plan", pulp.LpMaximize)
-    ids, ks = range(len(pool)), range(MAX_POSTS)
+    ids, ks = range(len(pool)), range(max_posts)
     x = {(i, k): pulp.LpVariable(f"x_{i}_{k}", cat="Binary") for i in ids for k in ks}
     prob += pulp.lpSum(x[i, k] * c["p"][k] * c["score"] for i, c in enumerate(pool) for k in ks)
     prob += pulp.lpSum(x[i, k] * c["price"] for i, c in enumerate(pool) for k in ks) <= budget
-    prob += pulp.lpSum(x[i, 0] for i in ids) >= MIN_CREATORS
+    prob += pulp.lpSum(x[i, 0] for i in ids) >= min_creators
     prob += pulp.lpSum(x[i, 0] for i, c in enumerate(pool) if c["followers"] >= MEGA) <= max_mega
     for i, c in enumerate(pool):
         if c["creator_id"] == force:
             prob += x[i, 0] >= 1
-        prob += pulp.lpSum(x[i, k] * c["price"] for k in ks) <= MAX_SHARE * budget
-        prob += x[i, 1] <= x[i, 0]
-        prob += x[i, 2] <= x[i, 1]
-        if c["action"] == "cap1":
+        prob += pulp.lpSum(x[i, k] * c["price"] for k in ks) <= max_share * budget
+        for k in range(1, max_posts):
+            prob += x[i, k] <= x[i, k - 1]
+        if c["action"] == "cap1" and max_posts > 1:
             prob += x[i, 1] == 0
     prob.solve(pulp.PULP_CBC_CMD(msg=False, timeLimit=30))
     if pulp.LpStatus[prob.status] != "Optimal":
@@ -170,6 +170,127 @@ def what_would_change(pool, excluded, chosen, budget):
         out.append({"trigger": f"budget becomes ₹{new:,}", "effect": diff(solve(pool, new))})
     return out
 
+def flip_points(pool, chosen, budget, max_mega=MAX_MEGA, min_creators=MIN_CREATORS, max_posts=MAX_POSTS, max_share=MAX_SHARE):
+    """For each chosen creator, find the % drop in expected score that causes it to lose posts or drop out."""
+    out = []
+    for c in chosen:
+        cid, orig_posts = c["creator_id"], c["posts"]
+        drop_pct = None
+        for pct in (10, 20, 30, 40, 50, 60, 75, 90):
+            mod_pool = [dict(p, score=p["score"] * (1.0 - pct / 100.0)) if p["creator_id"] == cid else p for p in pool]
+            alt = solve(mod_pool, budget, max_mega=max_mega, min_creators=min_creators, max_posts=max_posts, max_share=max_share)
+            new_posts = posts_of(alt).get(cid, 0) if alt else 0
+            if new_posts < orig_posts:
+                drop_pct = pct
+                note = f"drops out at -{pct}% expected score" if new_posts == 0 else f"drops {orig_posts}->{new_posts} posts at -{pct}% score"
+                break
+        if drop_pct is None:
+            note = "stays unchanged even at -90% expected score"
+        out.append({"creator_id": cid, "posts": orig_posts, "flip_drop_pct": drop_pct, "note": note})
+    return out
+
+
+def most_followed_baseline(pool, budget):
+    """Greedy baseline: 1 post each from most-followed to least-followed, repeating up to MAX_POSTS within limits."""
+    ordered = sorted(pool, key=lambda c: (-c["followers"], c["creator_id"]))
+    counts = {c["creator_id"]: 0 for c in ordered}
+    spent, mega_picked = 0, 0
+    for _round in range(MAX_POSTS):
+        progressed = False
+        for c in ordered:
+            cid, pr = c["creator_id"], c["price"]
+            is_mega = c["followers"] >= MEGA
+            if counts[cid] >= MAX_POSTS:
+                continue
+            if counts[cid] == 0 and is_mega and mega_picked >= MAX_MEGA:
+                continue
+            if spent + pr > budget or (counts[cid] + 1) * pr > MAX_SHARE * budget:
+                continue
+            if counts[cid] == 0:
+                mega_picked += is_mega
+            counts[cid] += 1
+            spent += pr
+            progressed = True
+        if not progressed:
+            break
+    return [dict(c, posts=counts[c["creator_id"]]) for c in ordered if counts[c["creator_id"]] > 0]
+
+
+def actual_28d_result(chosen, posts_df, as_of, altered_ids=None):
+    altered_ids = altered_ids or set()
+    end = as_of + pd.Timedelta(days=28)
+    window = posts_df[(posts_df["published_at"] >= as_of) & (posts_df["published_at"] < end)]
+    total = 0
+    for c in chosen:
+        if c["creator_id"] in altered_ids:
+            continue
+        c_posts = window[window["creator_id"] == c["creator_id"]].sort_values("published_at")
+        total += int(c_posts["result"].head(c["posts"]).sum())
+    return total
+
+
+def backtest_5_dates(budget=DEFAULT_BUDGET):
+    """Evaluate actual 28-day results across the 5 plan dates (C-86, -79, -72, -65, -58)."""
+    creators_df, posts = load()
+    followers = dict(zip(creators_df.creator_id, creators_df.followers))
+    audit = {r["creator_id"]: r for r in read_json("audit.json")["creators"]}
+    by_c = dict(tuple(posts.groupby("creator_id")))
+    dates = [TEST_START + pd.Timedelta(days=7 * i) for i in range(5)]
+    rows = []
+    for d_as_of in dates:
+        p_full = run(d_as_of, budget, save=False, include_sensitivity=False)
+        p_base = run(d_as_of, budget, use_trend=False, use_audit=False, use_intel=False, save=False, include_sensitivity=False)
+        p_no_tr = run(d_as_of, budget, use_trend=False, save=False, include_sensitivity=False)
+        p_no_au = run(d_as_of, budget, use_audit=False, save=False, include_sensitivity=False)
+        p_no_in = run(d_as_of, budget, use_intel=False, save=False, include_sensitivity=False)
+        mf_pool = [
+            {"creator_id": cid, "followers": int(followers[cid]), "price": price(int(followers[cid]))}
+            for cid in sorted(set(audit) & set(by_c) & set(followers))
+            if audit[cid]["fit"] >= 0.5 and len(by_c[cid][(by_c[cid].published_at < d_as_of) & (by_c[cid].published_at >= d_as_of - pd.Timedelta(days=28))]) >= 3
+        ]
+        mf_chosen = most_followed_baseline(mf_pool, budget)
+        rows.append({
+            "date": str(d_as_of.date()),
+            "full": actual_28d_result(p_full["creators"], posts, d_as_of),
+            "most_followed": actual_28d_result(mf_chosen, posts, d_as_of),
+            "planner_baseline": actual_28d_result(p_base["creators"], posts, d_as_of),
+            "no_trend": actual_28d_result(p_no_tr["creators"], posts, d_as_of),
+            "no_audit": actual_28d_result(p_no_au["creators"], posts, d_as_of),
+            "no_intel": actual_28d_result(p_no_in["creators"], posts, d_as_of),
+        })
+    return rows
+
+
+def auditor_removal_test(budget=DEFAULT_BUDGET, seed=42):
+    import random
+    _, posts = load()
+    audit = {r["creator_id"]: r for r in read_json("audit.json")["creators"]}
+    elig = sorted(cid for cid, r in audit.items() if r["fit"] >= 0.5)
+    rng = random.Random(seed)
+    altered = set(rng.sample(elig, k=max(1, round(0.20 * len(elig)))))
+    faults = {cid: {"risk": 0.95, "reason": "Injected 20% pre-plan fault"} for cid in altered}
+    p_with = run(TEST_START, budget, use_audit=True, extra_faults=faults, save=False, include_sensitivity=False)
+    p_without = run(TEST_START, budget, use_audit=False, extra_faults=faults, save=False, include_sensitivity=False)
+    r_with = actual_28d_result(p_with["creators"], posts, TEST_START, altered_ids=altered)
+    r_without = actual_28d_result(p_without["creators"], posts, TEST_START, altered_ids=altered)
+    return {"n_altered": len(altered), "with_auditor": r_with, "without_auditor": r_without, "saved_results": r_with - r_without}
+
+
+def disagreement_ledger(as_of=TEST_START, budget=DEFAULT_BUDGET):
+    _, posts = load()
+    p_with = run(as_of, budget, use_audit=True, save=False, include_sensitivity=False)
+    p_ign = run(as_of, budget, use_audit=False, save=False, include_sensitivity=False)
+    r_with = actual_28d_result(p_with["creators"], posts, as_of)
+    r_ign = actual_28d_result(p_ign["creators"], posts, as_of)
+    return {
+        "as_of": str(as_of.date()),
+        "decisions_applied": len(read_json("decisions.json").get("decisions", [])),
+        "actual_with_decisions": r_with,
+        "actual_ignoring_decisions": r_ign,
+        "net_gain": r_with - r_ign,
+    }
+
+
 def total_range(chosen, runs=5000):
     rng, total = np.random.default_rng(7), np.zeros(runs)
     for c in chosen:
@@ -195,15 +316,25 @@ def validate(plan):
     if broken:
         raise SystemExit("Plan breaks rules: " + "; ".join(broken))
 
-def run(as_of, budget=None, use_trend=True, use_audit=True, use_intel=True, save=True):
+def run(as_of, budget=None, use_trend=True, use_audit=True, use_intel=True, save=True,
+        brief_override=None, extra_faults=None, limits=None, include_sensitivity=True):
+    import time
+    t0 = time.perf_counter()
     creators, posts = load()
-    brief = json.loads((ROOT / "data/brief.json").read_text())
+    brief = brief_override or json.loads((ROOT / "data/brief.json").read_text())
     budget = int(budget if budget is not None else brief.get("budget", DEFAULT_BUDGET))
     if budget <= 0:
         raise PlanError("Budget must be a positive number of rupees")
+    lim = limits or {}
+    min_creators = int(lim.get("min_creators", MIN_CREATORS))
+    max_mega = int(lim.get("max_mega", MAX_MEGA))
+    max_posts = int(lim.get("max_posts", MAX_POSTS))
+    max_share = float(lim.get("max_share", MAX_SHARE))
+
     followers = dict(zip(creators.creator_id, creators.followers))
     intel = {r["creator_id"]: r for r in read_json("intel.json")["creators"]}
     audit = {r["creator_id"]: r for r in read_json("audit.json")["creators"]}
+    c_decisions = {d["creator_id"]: d for d in read_json("decisions.json").get("decisions", [])} if use_audit else {}
     topics = json.loads((ROOT / "data/topics.json").read_text())
     growth = {r["topic"]: r["growth"] for r in read_json("trend.json")["topics"]} if use_trend else {}
     by_creator = dict(tuple(posts.groupby("creator_id")))
@@ -211,27 +342,44 @@ def run(as_of, budget=None, use_trend=True, use_audit=True, use_intel=True, save
     for cid in sorted(set(intel) & set(audit) & set(by_creator) & set(followers)):
         past = by_creator[cid][by_creator[cid].published_at < as_of]
         recent = past[past.published_at >= as_of - pd.Timedelta(days=28)]
-        # "fit" is brief relevance, so it stays on even when the audit is off
-        if audit[cid]["fit"] < 0.5 or len(recent) < 3:
+        fit_val = audit[cid]["fit"]
+        if brief_override is not None:
+            import c_audit as _ca
+            fit_val = _ca.fit_to(by_creator[cid], brief["topics"], as_of, avoid=brief.get("avoid", []))
+        if fit_val < 0.5 or len(recent) < 3:
             continue
         size = int(followers[cid])
         est = intel[cid] if use_intel else usual_estimate(past, as_of)
         if est is None:
             continue
+        risk_val = audit[cid]["risk"] if use_audit else None
+        reasons_val = list(audit[cid]["reasons"]) if use_audit else []
+        if use_audit and extra_faults and cid in extra_faults:
+            risk_val = max(risk_val or 0.0, float(extra_faults[cid].get("risk", 0.92)))
+            reasons_val = [extra_faults[cid].get("reason", "Live planted fault detected by Auditor")] + reasons_val
         c = dict(est, creator_id=cid, followers=size, price=price(size),
-                 p=delivery_probs(past.published_at, as_of), fit=audit[cid]["fit"],
-                 risk=audit[cid]["risk"] if use_audit else None,
-                 reasons=audit[cid]["reasons"] if use_audit else [])
+                 p=delivery_probs(past.published_at, as_of), fit=fit_val,
+                 risk=risk_val, reasons=reasons_val)
         c["trend"] = trend_factor(recent.caption.fillna(""), growth, topics) if use_trend else 1.0
         c["score"] = (c["mean"] - (0.1 if use_intel else 0) * (c["high"] - c["low"])) * c["trend"]
-        c["action"], why = decide(c) if use_audit else ("keep", "")
-        if c["action"] != "keep":
-            decisions.append({"creator_id": cid, "action": c["action"], "reason": why, "by": "placeholder-rule"})
+        if use_audit and extra_faults and cid in extra_faults:
+            c["action"], why = decide(c)
+        elif use_audit and cid in c_decisions:
+            d_entry = c_decisions[cid]
+            c["action"], why = d_entry["action"], d_entry["reason"]
+            if c["action"] == "discount":
+                c["score"] *= 0.75
+            if c["action"] != "keep":
+                decisions.append(d_entry)
+        else:
+            c["action"], why = decide(c) if use_audit else ("keep", "")
+            if c["action"] != "keep":
+                decisions.append({"creator_id": cid, "action": c["action"], "reason": why, "by": "placeholder-rule"})
         if c["action"] == "exclude":
             excluded.append(dict(c, why=why))
         else:
             pool.append(c)
-    chosen = solve(pool, budget)
+    chosen = solve(pool, budget, max_mega=max_mega, min_creators=min_creators, max_posts=max_posts, max_share=max_share)
     if chosen is None:
         need = minimum_budget(pool)
         hint = (f"Only {len(pool)} creators are eligible; at least 4 are required." if need is None
@@ -268,10 +416,15 @@ def run(as_of, budget=None, use_trend=True, use_audit=True, use_intel=True, save
             "risk_notes": [f"{c['creator_id']}: {', '.join(c['reasons'])} (risk {c['risk']:.2f})"
                            for c in chosen if c["reasons"]]
                           + ([] if use_audit else ["Audit is off: no fraud or risk screening was applied."]),
-            "what_would_change_it": what_would_change(pool, excluded, chosen, budget), "approved": False}
-    validate(plan)
+            "what_would_change_it": what_would_change(pool, excluded, chosen, budget) if include_sensitivity else [],
+            "flip_points": flip_points(pool, chosen, budget, max_mega=max_mega, min_creators=min_creators, max_posts=max_posts, max_share=max_share) if include_sensitivity else [],
+            "runtime_seconds": round(time.perf_counter() - t0, 3),
+            "approved": False}
+    if lim == {}:
+        validate(plan)
     if save:
-        write_json("decisions.json", {"decisions": decisions})
+        if not (ROOT / "outputs" / "decisions.json").exists():
+            write_json("decisions.json", {"decisions": decisions})
         write_json("plan.json", plan)
     return plan
 

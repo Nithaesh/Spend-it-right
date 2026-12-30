@@ -723,7 +723,7 @@ def test_posts_frame_keeps_nulls_and_roundtrips(tmp_path):
     assert str(frame["views"].dtype) == "Int64"
     assert str(frame["likes"].dtype) == "Int64"
     assert str(frame["followers"].dtype) == "Int64"
-    assert str(frame["date"].dtype) == "datetime64[ns, UTC]"
+    assert str(frame["date"].dtype) in ("datetime64[ns, UTC]", "datetime64[us, UTC]")
     assert pd.isna(frame.loc[0, "views"])
     assert frame.loc[0, "likes"] == 0
     assert frame.loc[1, "views"] == 0

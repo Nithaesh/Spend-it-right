@@ -1,157 +1,205 @@
 {
-  "is_mock_data": true,
-  "embedding_backend": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-  "acceptance_report": {
-    "is_mock": true,
-    "accepted_for_competition": false,
-    "n_raw_posts": 9081,
-    "n_raw_creators": 150,
-    "median_posts_per_creator": 48.5,
-    "history_span_days": 418,
-    "price_bands_present": 5,
-    "has_followers": true,
-    "issues": [],
-    "warnings": [
-      "Creator count (150) is below ideal 500-600 range."
-    ]
+ "is_mock_data": false,
+ "embedding_backend": "tfidf_word_ngram_1_2_svd20 (MiniLM unavailable offline)",
+ "data_source": "Bluesky public AppView (api.bsky.app xrpc) handoff; see DATA_NOTE.md",
+ "acceptance_report": {
+  "is_mock": false,
+  "accepted_for_competition": true,
+  "n_raw_posts": 159804,
+  "n_raw_creators": 1073,
+  "median_posts_per_creator": 78.0,
+  "history_span_days": 451,
+  "price_bands_present": 5,
+  "price_band_counts": {
+   "under_10k": 519,
+   "10k_50k": 120,
+   "50k_250k": 162,
+   "250k_1m": 136,
+   "1m_plus": 136
   },
-  "cleaning_audit": {
-    "raw_rows": 9081,
-    "removed_invalid_ids": 0,
-    "removed_invalid_dates": 0,
-    "removed_after_collection_date": 0,
-    "removed_invalid_or_negative_result": 0,
-    "missing_captions_filled": 0,
-    "removed_duplicate_post_id": 0,
-    "removed_suspicious_duplicates": 0,
-    "clean_rows": 9081
+  "has_followers": true,
+  "issues": [],
+  "warnings": []
+ },
+ "cleaning_audit": {
+  "raw_rows": 159804,
+  "removed_invalid_ids": 0,
+  "removed_invalid_dates": 0,
+  "removed_after_collection_date": 342,
+  "removed_invalid_or_negative_result": 0,
+  "missing_captions_filled": 0,
+  "removed_duplicate_post_id": 0,
+  "removed_suspicious_duplicates": 0,
+  "clean_rows": 159804
+ },
+ "ablation_tune": [
+  {
+   "n_posts": 18661,
+   "mae": 0.906053,
+   "median_ae": 0.628406,
+   "coverage": 0.800707,
+   "mean_width": 2.774844,
+   "median_width": 2.774844,
+   "n_creators": 670,
+   "label": "Baseline (Tune)"
   },
-  "ablation_tune": [
-    {
-      "label": "Baseline (Tune)",
-      "n_posts": 1027,
-      "mae": 0.42696009881831865,
-      "median_ae": 0.35954335752252475,
-      "coverage": 0.7887049659201558,
-      "mean_width": 1.3356971556462878,
-      "median_width": 1.335697155646288
-    },
-    {
-      "label": "historical_only",
-      "n_posts": 1027,
-      "mae": 0.37814554961256414,
-      "median_ae": 0.30755214364655586,
-      "coverage": 0.801363193768257,
-      "mean_width": 1.229078647650938,
-      "median_width": 1.2266660231246327
-    },
-    {
-      "label": "historical_plus_topic",
-      "n_posts": 1027,
-      "mae": 0.3784318024245566,
-      "median_ae": 0.31494044049180603,
-      "coverage": 0.801363193768257,
-      "mean_width": 1.2287759180522966,
-      "median_width": 1.2305691553791622
-    },
-    {
-      "label": "historical_plus_topic_plus_caption",
-      "n_posts": 1027,
-      "mae": 0.37766272617590646,
-      "median_ae": 0.3211457706609265,
-      "coverage": 0.801363193768257,
-      "mean_width": 1.2510437573125455,
-      "median_width": 1.2522842372332388
-    }
-  ],
-  "final_test": [
-    {
-      "label": "Baseline (All Test)",
-      "n_posts": 1173,
-      "mae": 0.42686387310976415,
-      "median_ae": 0.3599187744998519,
-      "coverage": 0.782608695652174,
-      "mean_width": 1.3356971556462882,
-      "median_width": 1.335697155646288,
-      "n_creators": 148
-    },
-    {
-      "label": "Main [historical_plus_topic_plus_caption] (All Test)",
-      "n_posts": 1173,
-      "mae": 0.38980347532751725,
-      "median_ae": 0.33013878151871506,
-      "coverage": 0.7928388746803069,
-      "mean_width": 1.2419231151547008,
-      "median_width": 1.2434508369838722,
-      "n_creators": 148
-    },
-    {
-      "label": "Planning [No Captions] (All Test)",
-      "n_posts": 1173,
-      "mae": 0.38926378192534544,
-      "median_ae": 0.3248362752005795,
-      "coverage": 0.7979539641943734,
-      "mean_width": 1.2333713375992565,
-      "median_width": 1.2297790634636718,
-      "n_creators": 148
-    },
-    {
-      "label": "Main (Known Creators)",
-      "n_posts": 1061,
-      "mae": 0.3936561998749622,
-      "median_ae": 0.33509388415412256,
-      "coverage": 0.7907634307257304,
-      "mean_width": 1.243357783742007,
-      "median_width": 1.2447041056780148,
-      "n_creators": 132
-    },
-    {
-      "label": "Main (Unseen Scenario A: All History)",
-      "n_posts": 112,
-      "mae": 0.3533057901057393,
-      "median_ae": 0.2585716910933934,
-      "coverage": 0.8125,
-      "mean_width": 1.2283321921981671,
-      "median_width": 1.2305679909558624,
-      "n_creators": 16
-    },
-    {
-      "label": "Main (Unseen Scenario B: Latest 3 Posts)",
-      "n_posts": 112,
-      "mae": 0.3945629386323589,
-      "median_ae": 0.3202397246575414,
-      "coverage": 0.7410714285714286,
-      "mean_width": 1.193602520167785,
-      "median_width": 1.1928623172412265,
-      "n_creators": 16
-    }
-  ],
-  "bootstrap_main": {
-    "n_creators": 148,
-    "n_posts": 1173,
-    "mean_mae_improvement": 0.03722631630976658,
-    "ci_95_low": 0.022365968635376737,
-    "ci_95_high": 0.05183733349514693,
-    "clear_win": true
+  {
+   "n_posts": 18661,
+   "mae": 0.883284,
+   "median_ae": 0.615419,
+   "coverage": 0.800064,
+   "mean_width": 2.712869,
+   "median_width": 2.575828,
+   "n_creators": 670,
+   "label": "historical_only"
   },
-  "bootstrap_planning": {
-    "n_creators": 148,
-    "n_posts": 1173,
-    "mean_mae_improvement": 0.03779681795106441,
-    "ci_95_low": 0.022791428640063713,
-    "ci_95_high": 0.053225739164129204,
-    "clear_win": true
+  {
+   "n_posts": 18661,
+   "mae": 0.877088,
+   "median_ae": 0.615013,
+   "coverage": 0.802261,
+   "mean_width": 2.71442,
+   "median_width": 2.587876,
+   "n_creators": 670,
+   "label": "historical_plus_topic"
   },
-  "calibration": {
-    "main_cqr_delta": 0.05288392470941179,
-    "planning_cqr_delta": 0.04692112981402403,
-    "smearing_factor": 1.1066100438289763
-  },
-  "reproducibility": {
-    "seed": 42,
-    "collection_date": "2026-12-27",
-    "tune_start": "2026-08-07",
-    "test_start": "2026-10-02",
-    "test_end": "2026-11-27"
+  {
+   "n_posts": 18661,
+   "mae": 0.872734,
+   "median_ae": 0.618213,
+   "coverage": 0.800064,
+   "mean_width": 2.686681,
+   "median_width": 2.553608,
+   "n_creators": 670,
+   "label": "historical_plus_topic_plus_caption"
   }
+ ],
+ "final_test": [
+  {
+   "n_posts": 21532,
+   "mae": 0.922824,
+   "median_ae": 0.64695,
+   "coverage": 0.788129,
+   "mean_width": 2.774844,
+   "median_width": 2.774844,
+   "n_creators": 741,
+   "label": "Baseline (All Test)"
+  },
+  {
+   "n_posts": 21532,
+   "mae": 0.882026,
+   "median_ae": 0.63362,
+   "coverage": 0.800994,
+   "mean_width": 2.736721,
+   "median_width": 2.625092,
+   "n_creators": 741,
+   "label": "Main [historical_plus_topic_plus_caption] (All Test)"
+  },
+  {
+   "n_posts": 21532,
+   "mae": 0.888373,
+   "median_ae": 0.632957,
+   "coverage": 0.798207,
+   "mean_width": 2.761976,
+   "median_width": 2.633967,
+   "n_creators": 741,
+   "label": "Planning [No Captions] (All Test)"
+  },
+  {
+   "n_posts": 19632,
+   "mae": 0.872801,
+   "median_ae": 0.633175,
+   "coverage": 0.798543,
+   "mean_width": 2.706237,
+   "median_width": 2.600247,
+   "n_creators": 670,
+   "label": "Main (Known Creators)"
+  },
+  {
+   "n_posts": 1900,
+   "mae": 0.977345,
+   "median_ae": 0.636781,
+   "coverage": 0.826316,
+   "mean_width": 3.051696,
+   "median_width": 2.965802,
+   "n_creators": 71,
+   "label": "Main (Unseen Scenario A: All History)"
+  },
+  {
+   "n_posts": 1900,
+   "mae": 1.029317,
+   "median_ae": 0.658073,
+   "coverage": 0.778947,
+   "mean_width": 3.007097,
+   "median_width": 2.751702,
+   "n_creators": 71,
+   "label": "Main (Unseen Scenario B: Latest 3 Posts)"
+  }
+ ],
+ "bootstrap_main": {
+  "n_creators": 741,
+  "n_posts": 21532,
+  "mean_mae_improvement": 0.040798,
+  "ci_95_low": 0.030263,
+  "ci_95_high": 0.050891,
+  "clear_win": true
+ },
+ "bootstrap_planning": {
+  "n_creators": 741,
+  "n_posts": 21532,
+  "mean_mae_improvement": 0.034451,
+  "ci_95_low": 0.025323,
+  "ci_95_high": 0.042815,
+  "clear_win": true
+ },
+ "bootstrap_known": {
+  "n_creators": 670,
+  "n_posts": 19632,
+  "mean_mae_improvement": 0.040534,
+  "ci_95_low": 0.03041,
+  "ci_95_high": 0.051839,
+  "clear_win": true
+ },
+ "bootstrap_unseen": {
+  "n_creators": 71,
+  "n_posts": 1900,
+  "mean_mae_improvement": 0.043534,
+  "ci_95_low": 0.00978,
+  "ci_95_high": 0.078963,
+  "clear_win": true
+ },
+ "bootstrap_unseen_planning": {
+  "n_creators": 71,
+  "n_posts": 1900,
+  "mean_mae_improvement": 0.020871,
+  "ci_95_low": -0.030773,
+  "ci_95_high": 0.062522,
+  "clear_win": false
+ },
+ "calibration": {
+  "main_cqr_delta": 0.07023403420840019,
+  "planning_cqr_delta": 0.05098533568359503,
+  "main_cqr_delta_truncated3": 0.43270019242036784,
+  "planning_cqr_delta_truncated3": 0.441900496252493,
+  "cold_start_margin": 0.12386974986234564,
+  "margin_truncated": 0.39091516056889797,
+  "smearing_factor": 3.0,
+  "smearing_main": 3.0,
+  "baseline_interval": [
+   -1.3240354974538986,
+   1.450808418600427
+  ],
+  "calibration_slice": "tuning only (< TEST_START); final test never used for tuning"
+ },
+ "runtime_seconds": 200.97,
+ "reproducibility": {
+  "seed": 42,
+  "collection_date": "2026-12-27",
+  "tune_start": "2026-08-07",
+  "test_start": "2026-10-02",
+  "test_end": "2026-11-27",
+  "n_bootstrap": 1000,
+  "min_history_posts": 10,
+  "leakage_guard_days": 7
+ }
 }

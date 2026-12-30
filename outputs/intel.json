@@ -1,0 +1,6789 @@
+{
+ "as_of": "2026-10-02",
+ "creators": [
+  {
+   "creator_id": "0065ae07052496f9dc212b1ee865e73fb756dc2b37fb7f126615e981064c9800",
+   "usual": 4033.0,
+   "low": 259,
+   "mid": 5299,
+   "high": 34742,
+   "mean": 15898
+  },
+  {
+   "creator_id": "008dc78a8a29b10e9750edd4674f9a9fb8d57b09631f36b2caa2e53e98e50841",
+   "usual": 452.5,
+   "low": 90,
+   "mid": 623,
+   "high": 2563,
+   "mean": 1870
+  },
+  {
+   "creator_id": "0119dd920717611aa7662ac8a29a1600893ffbfb3fbc31895dec2adecd31ee08",
+   "usual": 319.5,
+   "low": 11,
+   "mid": 284,
+   "high": 1308,
+   "mean": 854
+  },
+  {
+   "creator_id": "01a3b8b0b20449e5bbd7387f6696655e3ce6c79971f5b34b530468485322caf5",
+   "usual": 4053.5,
+   "low": 199,
+   "mid": 773,
+   "high": 8577,
+   "mean": 2321
+  },
+  {
+   "creator_id": "01b95db7b1528c991fd6cd061285d5a029e5374ba184ca685a423c74f3f58b85",
+   "usual": 182.5,
+   "low": 13,
+   "mid": 77,
+   "high": 632,
+   "mean": 234
+  },
+  {
+   "creator_id": "01e03ec04afbb4d77a02f64bdeaca491ca1cebbadf4d506af50be84c8e2c2790",
+   "usual": 774.5,
+   "low": 172,
+   "mid": 522,
+   "high": 1299,
+   "mean": 1567
+  },
+  {
+   "creator_id": "0207b4072273c62bf6d6b092fdbc96d28bc81fdba2483811fea5d41d11c7a28d",
+   "usual": 145.5,
+   "low": 32,
+   "mid": 189,
+   "high": 1071,
+   "mean": 569
+  },
+  {
+   "creator_id": "0350c55feb76a73521fbf2c2e1cd6b99bcbf6c6b572ac9eacbc6d1b32b8b1be4",
+   "usual": 1066.5,
+   "low": 9,
+   "mid": 191,
+   "high": 1215,
+   "mean": 575
+  },
+  {
+   "creator_id": "03bd0c2cc8feedf1440fea055e885f3b0b70200f0cd26b23881a7e323dd87372",
+   "usual": 30578.0,
+   "low": 1972,
+   "mid": 18145,
+   "high": 110056,
+   "mean": 54438
+  },
+  {
+   "creator_id": "03e8ec3d61db78aed10e4450670e8dba8304e35a1f3674b7a4bcb8edf707829a",
+   "usual": 10682.0,
+   "low": 897,
+   "mid": 4862,
+   "high": 27400,
+   "mean": 14589
+  },
+  {
+   "creator_id": "03e9f523ef8a64b936363b432d5554aa6aa81262f7291fbb2ee2b0e447d1b62f",
+   "usual": 6402.0,
+   "low": 574,
+   "mid": 2790,
+   "high": 19005,
+   "mean": 8372
+  },
+  {
+   "creator_id": "0409c2263f57065a9bf331184ec3ff092400998c4a1b3a70b66b1b2c1166821d",
+   "usual": 9247.5,
+   "low": 551,
+   "mid": 2545,
+   "high": 20413,
+   "mean": 7637
+  },
+  {
+   "creator_id": "041103d8fc0e10bfc6a17855fc0aa659f314dad34f2b0196d6203a2633522ccb",
+   "usual": 35724.5,
+   "low": 3771,
+   "mid": 23882,
+   "high": 108853,
+   "mean": 71647
+  },
+  {
+   "creator_id": "0418b69f8ba080dcf0f97a1084ba3defe7f88cdad1baa5693f69be2cb94aaa70",
+   "usual": 518457.5,
+   "low": 27711,
+   "mid": 341822,
+   "high": 2010490,
+   "mean": 1025469
+  },
+  {
+   "creator_id": "044e71942fc0711f95385dab789a8f20f3b4c66d54bf30eea564cc6cc3290f0e",
+   "usual": 1510.5,
+   "low": 120,
+   "mid": 856,
+   "high": 4354,
+   "mean": 2569
+  },
+  {
+   "creator_id": "045e59b4beec7df0bb63237a6565070d36603a9c3755098bb940a7e292c89891",
+   "usual": 6355.5,
+   "low": 378,
+   "mid": 1490,
+   "high": 19344,
+   "mean": 4472
+  },
+  {
+   "creator_id": "04916c994fe1e1606f8344647ad95bd584cd58b5c421ca8101dcb9ce0ac3d40f",
+   "usual": 6581.0,
+   "low": 66,
+   "mid": 713,
+   "high": 17884,
+   "mean": 2142
+  },
+  {
+   "creator_id": "04fa733851fe6bad7b6f12b9d9c26f76d519fee0a65588f4252494c116216b3e",
+   "usual": 74430.5,
+   "low": 24794,
+   "mid": 59604,
+   "high": 278967,
+   "mean": 178813
+  },
+  {
+   "creator_id": "0534c21e8a76b3416c644fc544dae7079b7e0a178cc48c5161682c10638128ed",
+   "usual": 65107.5,
+   "low": 8172,
+   "mid": 46743,
+   "high": 133068,
+   "mean": 140231
+  },
+  {
+   "creator_id": "056ca9eaa17c203f5128625cdec34ea5f99f88c6ed0dcea489e7e61c89e1520f",
+   "usual": 297.0,
+   "low": 32,
+   "mid": 126,
+   "high": 2125,
+   "mean": 379
+  },
+  {
+   "creator_id": "057950fc3da1c2dcc81d63b25c47a98286003c78d614e8f30aa90b4c8de68350",
+   "usual": 29763.5,
+   "low": 3028,
+   "mid": 7242,
+   "high": 47604,
+   "mean": 21728
+  },
+  {
+   "creator_id": "05813577fba4da1fcb29f580b527f014e1effbbbca64284f37849a850a992a21",
+   "usual": 336028.0,
+   "low": 2898,
+   "mid": 26043,
+   "high": 1223638,
+   "mean": 78132
+  },
+  {
+   "creator_id": "06570984f342ea3d28ed6022ac3e6be796953f8d56f908c8d2a9451d3d9ec35e",
+   "usual": 193883.0,
+   "low": 5679,
+   "mid": 129328,
+   "high": 700049,
+   "mean": 387985
+  },
+  {
+   "creator_id": "06e0a84817c3e186ba4efb13f6f283f446dfebd547c7e04e92b3b1f08276675e",
+   "usual": 23800.5,
+   "low": 3677,
+   "mid": 10783,
+   "high": 58144,
+   "mean": 32352
+  },
+  {
+   "creator_id": "0733cb13921aa9db63ee2d51561112463c6e56829741ce378cac246e2449eca9",
+   "usual": 636.0,
+   "low": 76,
+   "mid": 261,
+   "high": 1464,
+   "mean": 785
+  },
+  {
+   "creator_id": "076feea1fe42216ed26f4b96bef705844de20d7b9580301c679e84462967ebf8",
+   "usual": 15744.0,
+   "low": 2208,
+   "mid": 6150,
+   "high": 32816,
+   "mean": 18451
+  },
+  {
+   "creator_id": "078c062a71d7d0573eab06be239e6bc21a203c889d3217cab53b332fc8c644cd",
+   "usual": 11745.0,
+   "low": 1287,
+   "mid": 4203,
+   "high": 21444,
+   "mean": 12612
+  },
+  {
+   "creator_id": "07e2b751c0767d98608986baff77b65fc6444fdceb141039366d7b895a19316a",
+   "usual": 556.5,
+   "low": 61,
+   "mid": 678,
+   "high": 2630,
+   "mean": 2035
+  },
+  {
+   "creator_id": "080e8ee2e54eb5169acedb3cfa881cae1c4a8fa8f3089e68e00f6cc5c597ed1c",
+   "usual": 4500.5,
+   "low": 1076,
+   "mid": 5253,
+   "high": 15538,
+   "mean": 15761
+  },
+  {
+   "creator_id": "090fd60a705691ba8df002914e87aa44ec930ca280c7abf901054be7ebab5aa3",
+   "usual": 929.0,
+   "low": 88,
+   "mid": 708,
+   "high": 12904,
+   "mean": 2125
+  },
+  {
+   "creator_id": "0982b15fd7a1c07208e6cf1f9c8c0b5a6f8f3b3a3dbf7d8d6852fd3cedd3088d",
+   "usual": 361679.5,
+   "low": 60458,
+   "mid": 237235,
+   "high": 784711,
+   "mean": 711708
+  },
+  {
+   "creator_id": "0994a0cc0026e4d71d25ac9c3bb5c4f81569718246ed1adbf760793ab03e89b2",
+   "usual": 22295.0,
+   "low": 3171,
+   "mid": 15584,
+   "high": 66149,
+   "mean": 46753
+  },
+  {
+   "creator_id": "0a4a9ee6d22bc0a56f153ea4c4b85dc3afddcb8666a1a9ac919934486b588ed9",
+   "usual": 2164.0,
+   "low": 196,
+   "mid": 1390,
+   "high": 7173,
+   "mean": 4173
+  },
+  {
+   "creator_id": "0a697c8af0311560d95243f8f8b781c3465029fa5403937f846d25f0eaa81866",
+   "usual": 305843.0,
+   "low": 24413,
+   "mid": 125071,
+   "high": 495203,
+   "mean": 375215
+  },
+  {
+   "creator_id": "0ac8174b9797ef50a55dea590b91337321e63b0d1f3efb7dd537167662d5312f",
+   "usual": 507.0,
+   "low": 108,
+   "mid": 394,
+   "high": 901,
+   "mean": 1184
+  },
+  {
+   "creator_id": "0afee73b5b82f93d952c551eda6a3a35de5a31cf1f2080af51cd5a04e49a52fc",
+   "usual": 19605.5,
+   "low": 5487,
+   "mid": 23454,
+   "high": 66733,
+   "mean": 70365
+  },
+  {
+   "creator_id": "0b0e811389b5819c718ac5cd046007d8f5d20053a54e409975904deaa283ea15",
+   "usual": 6026.5,
+   "low": 54,
+   "mid": 898,
+   "high": 38093,
+   "mean": 2697
+  },
+  {
+   "creator_id": "0b2408e0cfb63ce440006182c452e54eec39db35d1553fe57dd5171f9e611942",
+   "usual": 6860.5,
+   "low": 1500,
+   "mid": 4505,
+   "high": 50390,
+   "mean": 13516
+  },
+  {
+   "creator_id": "0b3cb449d1b2a4e16ec946c2d15c01e8c4d3563b07ad89fdc14083e12df9663d",
+   "usual": 37421.5,
+   "low": 5057,
+   "mid": 16926,
+   "high": 82459,
+   "mean": 50781
+  },
+  {
+   "creator_id": "0bad3819693d1238481e6e26f581def24e968cb532537a29a67f59140b62b40e",
+   "usual": 11932.5,
+   "low": 3860,
+   "mid": 14410,
+   "high": 76994,
+   "mean": 43233
+  },
+  {
+   "creator_id": "0c18483514bffcf87c558f3c193fc5573aa6f1aff6fe3f662a2b2ee60c7d4047",
+   "usual": 294.0,
+   "low": 97,
+   "mid": 270,
+   "high": 1847,
+   "mean": 812
+  },
+  {
+   "creator_id": "0c37dcaafbe9d3bb5546602cfd4ebf163ddaa0c68ae8f57d00c6650a1e2940a1",
+   "usual": 404.0,
+   "low": 10,
+   "mid": 15,
+   "high": 641,
+   "mean": 46
+  },
+  {
+   "creator_id": "0c86f8b1def43fd025173fdf7a5cba45e6ebf6f4e0c98b945de9138cd0d08ea4",
+   "usual": 2579.0,
+   "low": 796,
+   "mid": 2632,
+   "high": 34655,
+   "mean": 7899
+  },
+  {
+   "creator_id": "0d373b15b264829ed79d71d52933f0f40996cbfbf68aa08103c5edb5cd294845",
+   "usual": 3227.0,
+   "low": 589,
+   "mid": 2829,
+   "high": 74139,
+   "mean": 8488
+  },
+  {
+   "creator_id": "0d5d7818c61cb6251e0010be437b9434cfdbac7c3b7b90b7fcc6dddb2c08aa17",
+   "usual": 191.5,
+   "low": 31,
+   "mid": 182,
+   "high": 829,
+   "mean": 548
+  },
+  {
+   "creator_id": "0e999afa537c64d0df4408ac5641b5084395880b733e0bb766ffda1dc14e03b1",
+   "usual": 205.5,
+   "low": 32,
+   "mid": 217,
+   "high": 780,
+   "mean": 653
+  },
+  {
+   "creator_id": "0eb298c168195d7be96a919c546275586ecc205c2061843266c76892a6f7b4f1",
+   "usual": 56551.0,
+   "low": 8911,
+   "mid": 50996,
+   "high": 214940,
+   "mean": 152991
+  },
+  {
+   "creator_id": "0eb50e1a5f5d991624577ef890be5a74bb736db3c53e0e1a6405ba5832bfc7de",
+   "usual": 1398.0,
+   "low": 178,
+   "mid": 591,
+   "high": 2818,
+   "mean": 1775
+  },
+  {
+   "creator_id": "0ee0be99be990e593019e159a3743c65ed74b27576ff0e2f05d4e94e0bfd6092",
+   "usual": 35167.5,
+   "low": 1446,
+   "mid": 6580,
+   "high": 57372,
+   "mean": 19742
+  },
+  {
+   "creator_id": "0f0d3a49ea5f15270483bf21a9c3e141ec6260478ef0c933d99d91086acdd5b3",
+   "usual": 402951.5,
+   "low": 33897,
+   "mid": 171668,
+   "high": 1144915,
+   "mean": 515007
+  },
+  {
+   "creator_id": "0f671295be03b9fdbcc85a02ba1fab12d06680ff74ad2e281a02623e4006ae14",
+   "usual": 54.0,
+   "low": 11,
+   "mid": 75,
+   "high": 1414,
+   "mean": 227
+  },
+  {
+   "creator_id": "1005ed9987ddf5a0cab6c595fb86d52b99f8ffae7a56f0a521fbb1c544cf768d",
+   "usual": 187.5,
+   "low": 71,
+   "mid": 792,
+   "high": 11235,
+   "mean": 2379
+  },
+  {
+   "creator_id": "102812e4f2b02fd924c4fddedf315ac17341dfb05f0b01ddc37412a2a35f85bd",
+   "usual": 23577.0,
+   "low": 6551,
+   "mid": 31849,
+   "high": 331238,
+   "mean": 95550
+  },
+  {
+   "creator_id": "105115a1d9976bcf539300e95fc168df0bfd7eb031d195cbe60ba947ae12f297",
+   "usual": 226591.0,
+   "low": 34930,
+   "mid": 162303,
+   "high": 885936,
+   "mean": 486912
+  },
+  {
+   "creator_id": "10578cd91dc20ca6d05e6a04aa19640610ea1c768152e7a83677c01a336bdef1",
+   "usual": 576.0,
+   "low": 25,
+   "mid": 497,
+   "high": 1326,
+   "mean": 1492
+  },
+  {
+   "creator_id": "10cd28aeddd73ebade77da0a7d21e43e54dab6186e4ac208296968630d59b559",
+   "usual": 34.5,
+   "low": 6,
+   "mid": 69,
+   "high": 768,
+   "mean": 210
+  },
+  {
+   "creator_id": "110a745941a627bf36e9e2f3966682e285cf58649a40f1cabbae96de8c2f79e1",
+   "usual": 594.5,
+   "low": 51,
+   "mid": 467,
+   "high": 1957,
+   "mean": 1404
+  },
+  {
+   "creator_id": "1111aa09b35e0154dc6a162f5365dff2dc11d67890c8113f2d55d58c596cc734",
+   "usual": 90461.5,
+   "low": 4945,
+   "mid": 27656,
+   "high": 155502,
+   "mean": 82970
+  },
+  {
+   "creator_id": "11328851815b916c08b78cac201bdc3c6fde6a0ce548a610e73ca3dcd836cab7",
+   "usual": 12284.5,
+   "low": 1636,
+   "mid": 9117,
+   "high": 22265,
+   "mean": 27353
+  },
+  {
+   "creator_id": "116ab4d1724e35616cd2b4987a43956e9ff6dd5d120bb244ecf6aea2ed26eef9",
+   "usual": 41533.5,
+   "low": 8340,
+   "mid": 34934,
+   "high": 55172,
+   "mean": 104805
+  },
+  {
+   "creator_id": "11ca933afd1f5670a6ea0b3ddbc1e650e5fdef1b9ea8023e1cb195b1e03ef1e9",
+   "usual": 240.0,
+   "low": 66,
+   "mid": 222,
+   "high": 594,
+   "mean": 667
+  },
+  {
+   "creator_id": "11d3cc090b639d25e692fd3dcd29f6056fbc03b5bfbc4256848690cd6911976d",
+   "usual": 62.0,
+   "low": 20,
+   "mid": 85,
+   "high": 608,
+   "mean": 257
+  },
+  {
+   "creator_id": "11ffad795d5932483cc57ad81c42ee41e26a2452d73be76d057d42cc6e7ad92c",
+   "usual": 30931.0,
+   "low": 2663,
+   "mid": 16951,
+   "high": 112717,
+   "mean": 50856
+  },
+  {
+   "creator_id": "1288a66a2734d1e4e59427d83309a9b224f91bd544d8fbb741089b4f094ae845",
+   "usual": 33794.5,
+   "low": 692,
+   "mid": 1973,
+   "high": 65242,
+   "mean": 5920
+  },
+  {
+   "creator_id": "12c03bc42f8524d1ced77e6a8426c4fcc458d957fa0d56e24c53b0ff3c220162",
+   "usual": 6377.0,
+   "low": 1461,
+   "mid": 2854,
+   "high": 22077,
+   "mean": 8565
+  },
+  {
+   "creator_id": "131883799112f791bab872261da86244eedf1480441de8ae1f46cdb95555b63f",
+   "usual": 4521.5,
+   "low": 114,
+   "mid": 161,
+   "high": 6704,
+   "mean": 486
+  },
+  {
+   "creator_id": "133476fc567fbda59bc3a24c40e0b00c96526fc7925e663658f2fc74e94a401f",
+   "usual": 227.0,
+   "low": 8,
+   "mid": 221,
+   "high": 1333,
+   "mean": 664
+  },
+  {
+   "creator_id": "1335b8f61c9f910bdbf8713eab5e052b513b0f734a74af3a9e7784ef2cc4bbb4",
+   "usual": 60223.5,
+   "low": 9674,
+   "mid": 62615,
+   "high": 199303,
+   "mean": 187847
+  },
+  {
+   "creator_id": "13a6fb17f4bf156bceb130f082b186564db0eeb34a17ad9ba3d814a76395996b",
+   "usual": 423.0,
+   "low": 25,
+   "mid": 565,
+   "high": 1940,
+   "mean": 1697
+  },
+  {
+   "creator_id": "143b108dbd5c6905f9feb6313f11363f016d1cbc4d74e0fa3096fe00c291be6d",
+   "usual": 2737.0,
+   "low": 298,
+   "mid": 1312,
+   "high": 5663,
+   "mean": 3939
+  },
+  {
+   "creator_id": "14400d10592544d9ff33414c65bea220ebbd52cf94ced72284388ec9c6a89cfb",
+   "usual": 1504.0,
+   "low": 96,
+   "mid": 305,
+   "high": 1937,
+   "mean": 918
+  },
+  {
+   "creator_id": "1465440fbf93ff50b495a38b1bf8458013fb036bb9535f72ac3c36f47bc2bc1d",
+   "usual": 179703.0,
+   "low": 12692,
+   "mid": 52636,
+   "high": 540139,
+   "mean": 157910
+  },
+  {
+   "creator_id": "14a72d646854db352c53adf7dea44daf897dc7acec1d0ae1445c202a4dc8627c",
+   "usual": 885.5,
+   "low": 83,
+   "mid": 521,
+   "high": 3377,
+   "mean": 1566
+  },
+  {
+   "creator_id": "151fc0888720f8ac6802b1d164d8ad9f0001af51b79d895776e39304f931368d",
+   "usual": 4258.0,
+   "low": 410,
+   "mid": 2980,
+   "high": 24114,
+   "mean": 8942
+  },
+  {
+   "creator_id": "154d3f08515c5a30743bd942490c825c0c0327055a4c7caa2dc782966f925537",
+   "usual": 118.5,
+   "low": 18,
+   "mid": 174,
+   "high": 1113,
+   "mean": 523
+  },
+  {
+   "creator_id": "1550dba18ec868c0cf09c88b306205ebe061ffc25bea255adf12df1f98e13a89",
+   "usual": 214843.5,
+   "low": 16487,
+   "mid": 74536,
+   "high": 642808,
+   "mean": 223609
+  },
+  {
+   "creator_id": "156cf5d0feb66c633dccd981038d6fedae518733a062ab3b626d53afa4a49f4c",
+   "usual": 1864.0,
+   "low": 79,
+   "mid": 833,
+   "high": 5293,
+   "mean": 2500
+  },
+  {
+   "creator_id": "15c4dc1d93196774aa0473d9023ae9ad65ee8d811ab2572b96aaaa83542d0510",
+   "usual": 6421.5,
+   "low": 1575,
+   "mid": 7613,
+   "high": 42353,
+   "mean": 22842
+  },
+  {
+   "creator_id": "15e5b476ed249d5669ba0b91bec645a432ef6f77949bd7904c83546418677d4f",
+   "usual": 75.0,
+   "low": 7,
+   "mid": 99,
+   "high": 377,
+   "mean": 299
+  },
+  {
+   "creator_id": "16571abe11dae8edaff097596f296b0e2ff44e5a06e050d9050a01118896d15e",
+   "usual": 4428.0,
+   "low": 634,
+   "mid": 3351,
+   "high": 14003,
+   "mean": 10055
+  },
+  {
+   "creator_id": "169cce0237497feb4c213cc06b1d15bdb6c76fe6c060977d135e7da83e172f60",
+   "usual": 1019.5,
+   "low": 221,
+   "mid": 1021,
+   "high": 1915,
+   "mean": 3065
+  },
+  {
+   "creator_id": "16bbbdce47042f89322e50bf73000e8a4c58f8a2d7b65e1589e506df6531f325",
+   "usual": 705.0,
+   "low": 124,
+   "mid": 577,
+   "high": 1970,
+   "mean": 1732
+  },
+  {
+   "creator_id": "16de595fa3ae4faaa95d64bb955f1919189bf4e8ffeb6a977047db237c7edda3",
+   "usual": 42324.5,
+   "low": 3547,
+   "mid": 27988,
+   "high": 91559,
+   "mean": 83967
+  },
+  {
+   "creator_id": "16f3c1503b9288c63ce5d5032e7163c547d7a12ad49d101cc13bbfade83817d5",
+   "usual": 1174.0,
+   "low": 25,
+   "mid": 186,
+   "high": 1492,
+   "mean": 559
+  },
+  {
+   "creator_id": "16f6bc1eb46ac42989251837c1ff0cee35ae93836b9e2df9671c9e9c27c42e89",
+   "usual": 145.0,
+   "low": 23,
+   "mid": 177,
+   "high": 2126,
+   "mean": 534
+  },
+  {
+   "creator_id": "174114e7b2e0f50b327d10f134f24e3519629ecf0a7e85ee73b1fbcae9a127a7",
+   "usual": 26.5,
+   "low": 1,
+   "mid": 39,
+   "high": 443,
+   "mean": 118
+  },
+  {
+   "creator_id": "1747fbdadc66ea1d5cb7b51cbe3257fac7f4a4579cba7846d23d8d80c4d9490a",
+   "usual": 211.0,
+   "low": 20,
+   "mid": 91,
+   "high": 592,
+   "mean": 274
+  },
+  {
+   "creator_id": "17599529ec1fd3a5ae6f20bfb1a40fc3567bdabfd244740f19cb32785b88b953",
+   "usual": 640.5,
+   "low": 95,
+   "mid": 556,
+   "high": 1744,
+   "mean": 1670
+  },
+  {
+   "creator_id": "178e9ab56c391919156a556ca381072fff327186783f5e8a4ab34984a03c37c4",
+   "usual": 5137.5,
+   "low": 823,
+   "mid": 1585,
+   "high": 8334,
+   "mean": 4758
+  },
+  {
+   "creator_id": "17ab71f6d39a38c78a4ce183c1a5e6c97c51e144bda4a82abf29f0a0c8071278",
+   "usual": 537477.0,
+   "low": 20162,
+   "mid": 251488,
+   "high": 1239476,
+   "mean": 754467
+  },
+  {
+   "creator_id": "17b56cc29517b26515c49e704c8c173706743a2992e3497d673f87e90496b642",
+   "usual": 6062.0,
+   "low": 292,
+   "mid": 1214,
+   "high": 23871,
+   "mean": 3644
+  },
+  {
+   "creator_id": "17bb3124c1829823813f8d0ddc89ebd64b1bc9534751fd5cd89bacce31ec8e64",
+   "usual": 18505.0,
+   "low": 1480,
+   "mid": 9269,
+   "high": 56368,
+   "mean": 27808
+  },
+  {
+   "creator_id": "1863cf3c4b6c0f66f63f0d5b9b970720d304f6149aa3e51f3e1bbfec989ca750",
+   "usual": 157.0,
+   "low": 16,
+   "mid": 175,
+   "high": 1467,
+   "mean": 527
+  },
+  {
+   "creator_id": "18b904a442a0baa33d19f557a79d9692b6718c3e77583ebc8d2d1f863b0ca8b1",
+   "usual": 139925.5,
+   "low": 5410,
+   "mid": 28688,
+   "high": 322886,
+   "mean": 86066
+  },
+  {
+   "creator_id": "18d8436abf84c0fa4b9bfd3c7bc3f802f2c127745b864447040475204009073e",
+   "usual": 490.0,
+   "low": 51,
+   "mid": 159,
+   "high": 1152,
+   "mean": 479
+  },
+  {
+   "creator_id": "19206dbbb687389cfba9d014305fd164f3c74b37efa878cf0ef1ddc7ce4584de",
+   "usual": 243.0,
+   "low": 43,
+   "mid": 135,
+   "high": 1222,
+   "mean": 408
+  },
+  {
+   "creator_id": "1a2ba4608054ba667ea882d5531c4d5896c61541e8cf40d388f5bccc93f7ae17",
+   "usual": 22.0,
+   "low": 6,
+   "mid": 20,
+   "high": 479,
+   "mean": 61
+  },
+  {
+   "creator_id": "1a850754f779a445419637c62a9c43db4257402b390072debbc073ac07b4532b",
+   "usual": 10070.0,
+   "low": 1264,
+   "mid": 6939,
+   "high": 41321,
+   "mean": 20818
+  },
+  {
+   "creator_id": "1a8e26c3b3ce8b65009401c22fb2dfb4f74f9b2a203344c51ff669481a22f0ae",
+   "usual": 1047.5,
+   "low": 84,
+   "mid": 479,
+   "high": 2375,
+   "mean": 1439
+  },
+  {
+   "creator_id": "1aaa4f0ca7b1a746324f5ba649335653809a845b1c1e61a8ff3c415131e04324",
+   "usual": 921.5,
+   "low": 128,
+   "mid": 716,
+   "high": 1748,
+   "mean": 2150
+  },
+  {
+   "creator_id": "1ad90032149bd221d8dfc390030ee0ba14a598b1b66439ad9e0b2a1ebd19ba8a",
+   "usual": 12823.0,
+   "low": 1916,
+   "mid": 5354,
+   "high": 27000,
+   "mean": 16065
+  },
+  {
+   "creator_id": "1b097559108cf1b532e5fe8b943b48161fb92d870590e5a9cbf0c6b5decf27f4",
+   "usual": 142224.0,
+   "low": 25085,
+   "mid": 103264,
+   "high": 434863,
+   "mean": 309795
+  },
+  {
+   "creator_id": "1b59015d8aadc30544c8e8c1eb096d51d79182d9856dbfb56062ee215b6e58a9",
+   "usual": 19295.5,
+   "low": 3441,
+   "mid": 18869,
+   "high": 49755,
+   "mean": 56608
+  },
+  {
+   "creator_id": "1bab2d7ec7da89b3369a36af7f16e3d857c916974816facbb1397503512a2a40",
+   "usual": 1168.5,
+   "low": 36,
+   "mid": 190,
+   "high": 1257,
+   "mean": 572
+  },
+  {
+   "creator_id": "1c30f6ff0b257fc4b320a09a0796c554e20fbcac52a64ee978e4b0951f8765e5",
+   "usual": 15942.5,
+   "low": 860,
+   "mid": 2192,
+   "high": 31105,
+   "mean": 6578
+  },
+  {
+   "creator_id": "1c4c9841ab7166af7afb3dd2a24ef7953b9b3e4b8e335947194e346e547fa46d",
+   "usual": 519219.0,
+   "low": 5254,
+   "mid": 73569,
+   "high": 1466253,
+   "mean": 220710
+  },
+  {
+   "creator_id": "1ca3352ac8c94f3d5ffb856ffb31cb9348389ba26e29cee07b66c98bf7e621a8",
+   "usual": 25386.0,
+   "low": 5657,
+   "mid": 13940,
+   "high": 102809,
+   "mean": 41822
+  },
+  {
+   "creator_id": "1caa42268df31fa2589519829573a682b0a3516044a263c89934dddd613ccfd8",
+   "usual": 4757.5,
+   "low": 1417,
+   "mid": 5150,
+   "high": 15339,
+   "mean": 15453
+  },
+  {
+   "creator_id": "1d009055d1e48a56665a938f7af39c40582a3e12d94449b836124cc428a3871f",
+   "usual": 30246.0,
+   "low": 4136,
+   "mid": 25909,
+   "high": 59858,
+   "mean": 77729
+  },
+  {
+   "creator_id": "1d285050d15a36d1fcc6aa1dbc239f053b7e2cbd4b03ab996de7a5e971f1abb2",
+   "usual": 27144.5,
+   "low": 490,
+   "mid": 1390,
+   "high": 70680,
+   "mean": 4173
+  },
+  {
+   "creator_id": "1d2f3fbd121abb110fa17fa5ff74263e65c87ffc27c5819742577a4c7a8dadb5",
+   "usual": 1904.5,
+   "low": 315,
+   "mid": 1615,
+   "high": 4140,
+   "mean": 4847
+  },
+  {
+   "creator_id": "1e044ee2c3e46e283d173b85b794b1be81c15f15009ee6f66cd086e205146285",
+   "usual": 47017.5,
+   "low": 6824,
+   "mid": 38255,
+   "high": 167666,
+   "mean": 114768
+  },
+  {
+   "creator_id": "1e668bb2153aab3c32a74084ba49e79ca6c2fc675e71b9014745185dffe2bead",
+   "usual": 493.0,
+   "low": 159,
+   "mid": 788,
+   "high": 19291,
+   "mean": 2367
+  },
+  {
+   "creator_id": "1e9f298e826b966fe706d3f3f3e416bb2ce6166531e8f47927c98c81d1c1334a",
+   "usual": 843174.5,
+   "low": 71974,
+   "mid": 828804,
+   "high": 4526358,
+   "mean": 2486413
+  },
+  {
+   "creator_id": "1eb1b1f1f1e279ace34251262a5a0663d913604fa6755dbc6ea198b42421e872",
+   "usual": 1136.0,
+   "low": 180,
+   "mid": 593,
+   "high": 1953,
+   "mean": 1782
+  },
+  {
+   "creator_id": "1f0b568032559129293e8f9e983bdfe66e1b6e97a983cc0ca3f14503f80e1c88",
+   "usual": 6180.5,
+   "low": 937,
+   "mid": 3737,
+   "high": 10446,
+   "mean": 11213
+  },
+  {
+   "creator_id": "1f318c20e375bd57cd15f4f6551fc5826557ee7483246b7ad16487b0ee772c52",
+   "usual": 1037.5,
+   "low": 15,
+   "mid": 109,
+   "high": 1982,
+   "mean": 328
+  },
+  {
+   "creator_id": "1f48b3743324db05da7681bad174a495ef416059b564aded912a8ad42481bc2a",
+   "usual": 2305193.5,
+   "low": 309260,
+   "mid": 995564,
+   "high": 3244557,
+   "mean": 2986695
+  },
+  {
+   "creator_id": "1f8355af16a836536cf1a4eccdb063152237a0ef1f43f89c5ca6206113938fde",
+   "usual": 7208.5,
+   "low": 484,
+   "mid": 3125,
+   "high": 19397,
+   "mean": 9378
+  },
+  {
+   "creator_id": "1fc4bf238f4ff92c82a067067e9d0299d53bfcd8234286752434f237dd7c3cf7",
+   "usual": 37190.5,
+   "low": 8224,
+   "mid": 11576,
+   "high": 51737,
+   "mean": 34730
+  },
+  {
+   "creator_id": "211b0c6dacb8dfb875b2b02d55f8f8461ddd10d4bcff46f2a34db1ffb6219504",
+   "usual": 6460.0,
+   "low": 910,
+   "mid": 3669,
+   "high": 14964,
+   "mean": 11010
+  },
+  {
+   "creator_id": "2148574e8b4bc0427c90b362069fd1bdc52b5ba2c4b1667102f233b106f0dfc5",
+   "usual": 25196.0,
+   "low": 7393,
+   "mid": 21159,
+   "high": 79299,
+   "mean": 63480
+  },
+  {
+   "creator_id": "220bde35d67a4e49b0d832feefe6252f680e974f88418778cff5e73f6c322cce",
+   "usual": 4283.5,
+   "low": 468,
+   "mid": 3326,
+   "high": 26711,
+   "mean": 9981
+  },
+  {
+   "creator_id": "2296414a310b16ce19121205f25a9128835f69a066f1911deebb359dc2940f1e",
+   "usual": 478.0,
+   "low": 189,
+   "mid": 633,
+   "high": 3518,
+   "mean": 1901
+  },
+  {
+   "creator_id": "23305dd926eef5ff3ff176410de83aaa4c35dc5258ab66334cc9e70448d4d574",
+   "usual": 2014.5,
+   "low": 522,
+   "mid": 3862,
+   "high": 66142,
+   "mean": 11588
+  },
+  {
+   "creator_id": "23d863c3206c85c87513b99b3c364dafcffca484b65239c5e6f3a945ff7e5c78",
+   "usual": 74994.5,
+   "low": 21579,
+   "mid": 51936,
+   "high": 544343,
+   "mean": 155809
+  },
+  {
+   "creator_id": "2406f6783344ddc2b2cc8e916886baacf6b4cd909718e17a9b1fff70f7889d34",
+   "usual": 102396.5,
+   "low": 5240,
+   "mid": 41898,
+   "high": 369928,
+   "mean": 125696
+  },
+  {
+   "creator_id": "2448c8a3138a6d622c286663ab2b9cb9f02f4bb0d19243aa6211eb96df535c8f",
+   "usual": 181384.5,
+   "low": 28170,
+   "mid": 130338,
+   "high": 413311,
+   "mean": 391015
+  },
+  {
+   "creator_id": "245194111487a8e5434a4223c0c779db173986bbac08cf90b7867062a2eace77",
+   "usual": 219911.5,
+   "low": 16065,
+   "mid": 118215,
+   "high": 416024,
+   "mean": 354648
+  },
+  {
+   "creator_id": "248076c6ca67ca50cc49a4ab23f23b22fea5146525b2b4990bc531806af7d78a",
+   "usual": 6230.5,
+   "low": 1768,
+   "mid": 4702,
+   "high": 51181,
+   "mean": 14107
+  },
+  {
+   "creator_id": "24cbea0d9a2e6e6c7702b6c760df9db9144de4f66da241ba8c866b3b6d9a65d5",
+   "usual": 186.5,
+   "low": 23,
+   "mid": 201,
+   "high": 1378,
+   "mean": 606
+  },
+  {
+   "creator_id": "2545d31dd62d99776f5df4e976e166cf10483cfe15b66c9f61b8a5ce72b5cbd9",
+   "usual": 114.5,
+   "low": 0,
+   "mid": 21,
+   "high": 900,
+   "mean": 65
+  },
+  {
+   "creator_id": "25a14f9c46bf25fe2e013c15bcbee84a913004a76bb08cd2c8d84996f59dcade",
+   "usual": 55613.0,
+   "low": 2845,
+   "mid": 34113,
+   "high": 226935,
+   "mean": 102342
+  },
+  {
+   "creator_id": "2671abd32913a611d30136f879447b7fa6684f1ea2a8b16996ee618b24e577ce",
+   "usual": 862.5,
+   "low": 48,
+   "mid": 728,
+   "high": 4121,
+   "mean": 2187
+  },
+  {
+   "creator_id": "2678b3da92d0ac422693db89dea298f88aa70708cea26b6a5dbd1167b790c359",
+   "usual": 7395.0,
+   "low": 2697,
+   "mid": 7657,
+   "high": 55292,
+   "mean": 22974
+  },
+  {
+   "creator_id": "26ba1029896fbee534c32d814e1eb030e80a96e99db44a2081af4613fef7493a",
+   "usual": 3032.0,
+   "low": 393,
+   "mid": 2672,
+   "high": 6294,
+   "mean": 8017
+  },
+  {
+   "creator_id": "273cc404d446b26e8fc396b76942926142338dc96dafcffa4c25cc4a59079156",
+   "usual": 10891.5,
+   "low": 972,
+   "mid": 3402,
+   "high": 25021,
+   "mean": 10207
+  },
+  {
+   "creator_id": "274d0a0c79da5d93f4a037d0a4ad6c9f6845baba69aca1a6e05a0595b27ee84e",
+   "usual": 337.5,
+   "low": 10,
+   "mid": 87,
+   "high": 1423,
+   "mean": 262
+  },
+  {
+   "creator_id": "277661bf9ec55233d6d13d83976e18aea425bd4c2e845076deec26e2a74c0ea6",
+   "usual": 4102.0,
+   "low": 305,
+   "mid": 747,
+   "high": 7229,
+   "mean": 2244
+  },
+  {
+   "creator_id": "27b0bca3d93cf4572e51e9275b776f5cd2c06d49c7563f6baa8cad9433fed554",
+   "usual": 68654.0,
+   "low": 14955,
+   "mid": 63330,
+   "high": 467564,
+   "mean": 189991
+  },
+  {
+   "creator_id": "27b1a72fec70564e32ade93ad96171fb58ab52d3df7fb8e7558df3eb5694c955",
+   "usual": 1770.0,
+   "low": 393,
+   "mid": 1551,
+   "high": 16906,
+   "mean": 4656
+  },
+  {
+   "creator_id": "27c286ec2c12b8da22a23b368f2d8a9ac4f9aa64901a44392d9814f0f3e6b354",
+   "usual": 884.0,
+   "low": 171,
+   "mid": 950,
+   "high": 1453,
+   "mean": 2853
+  },
+  {
+   "creator_id": "27e7fc2498403e1fc7034b08730c4755f10d3741966e4cf3a56896a319ad30ce",
+   "usual": 321223.5,
+   "low": 51852,
+   "mid": 121362,
+   "high": 579981,
+   "mean": 364087
+  },
+  {
+   "creator_id": "280af909c7a194735b52f4843627a72bbd9c3564024bf149c6a5b1cdf00b3e1a",
+   "usual": 6738.5,
+   "low": 986,
+   "mid": 5546,
+   "high": 13917,
+   "mean": 16639
+  },
+  {
+   "creator_id": "282aeff1d8b5decc7830c3a4d52c122bea7a28111d01a223afce7f6f04c9feec",
+   "usual": 2559.0,
+   "low": 139,
+   "mid": 1119,
+   "high": 8775,
+   "mean": 3359
+  },
+  {
+   "creator_id": "2835ab0dc9a22a3d5d8a6fbad1ed2d5032a04d109c0ed7e16b2cc28f7fee5d5a",
+   "usual": 11378.5,
+   "low": 1575,
+   "mid": 9141,
+   "high": 23801,
+   "mean": 27425
+  },
+  {
+   "creator_id": "28725ce8110c35fc5842fd220689bfc3870ad8efd582dcc949d1775d5cf3c447",
+   "usual": 1155.5,
+   "low": 92,
+   "mid": 563,
+   "high": 2244,
+   "mean": 1692
+  },
+  {
+   "creator_id": "2918bd39e85955c12654d9e820fb3fc6eb5e5d57cf00d7455f520e2fa2c1a4fd",
+   "usual": 38650.0,
+   "low": 10442,
+   "mid": 40651,
+   "high": 70327,
+   "mean": 121955
+  },
+  {
+   "creator_id": "2a606c7803e9291abd0e08b1ab70106192bc3cbdac8f6ae62926160702ff7e23",
+   "usual": 7597.0,
+   "low": 832,
+   "mid": 7791,
+   "high": 39521,
+   "mean": 23375
+  },
+  {
+   "creator_id": "2aeaa76c25f8078f471a830ed5f7c4adf68fd326643c0881ef3cbbbca7c471e0",
+   "usual": 1534.5,
+   "low": 33,
+   "mid": 332,
+   "high": 2708,
+   "mean": 998
+  },
+  {
+   "creator_id": "2b38344494adaea294bff4b3fa677c3a392cbc7c83ebcc12327b621e73240e4e",
+   "usual": 128.0,
+   "low": 23,
+   "mid": 148,
+   "high": 1926,
+   "mean": 445
+  },
+  {
+   "creator_id": "2b612aecccecc475fb099e991e59d9eeaea9eba5251a39f16138d9d90ab69a65",
+   "usual": 9943.0,
+   "low": 1103,
+   "mid": 6085,
+   "high": 14620,
+   "mean": 18257
+  },
+  {
+   "creator_id": "2c46ce32bcc676b355fbf85dd042518d1a54b0eac45835085c5e6013e6c416cb",
+   "usual": 5626.5,
+   "low": 1031,
+   "mid": 5118,
+   "high": 35317,
+   "mean": 15357
+  },
+  {
+   "creator_id": "2c85ad455d3a21072402f4d34dd61405267043e4e5f7e1cc1ada24cf94a36f03",
+   "usual": 830.0,
+   "low": 69,
+   "mid": 513,
+   "high": 1550,
+   "mean": 1542
+  },
+  {
+   "creator_id": "2ce4685c798cc1789841ff4c9d08921ec33175251b0d87b4137ce141b0435280",
+   "usual": 9921.0,
+   "low": 721,
+   "mid": 3174,
+   "high": 32206,
+   "mean": 9523
+  },
+  {
+   "creator_id": "2d1458f00a736bfb6b66c052962d55d1433630dc1d91fa5e7aa7d363db5b2685",
+   "usual": 553.0,
+   "low": 39,
+   "mid": 166,
+   "high": 1066,
+   "mean": 501
+  },
+  {
+   "creator_id": "2d5301f97b16d0d866f3599fe2243f5fb693d27b7dd4c22b7eea412c5ef97506",
+   "usual": 187972.5,
+   "low": 2069,
+   "mid": 14020,
+   "high": 570013,
+   "mean": 42061
+  },
+  {
+   "creator_id": "2daf851b3a255ef8549ae1d59af6d89c56dd1b2efa4681641e84b8e0a6a778cd",
+   "usual": 1715.0,
+   "low": 781,
+   "mid": 1899,
+   "high": 10398,
+   "mean": 5699
+  },
+  {
+   "creator_id": "2de371e32fe559a5e26ca7ea1f8f92304a0161fca0b92b6f0210f8e6fe8c2b15",
+   "usual": 4359.0,
+   "low": 835,
+   "mid": 2425,
+   "high": 12201,
+   "mean": 7277
+  },
+  {
+   "creator_id": "2df3e9cfeb150ab6437294a0e5f90e761579076800cfe9ac3b79ecb49e34a400",
+   "usual": 3054.5,
+   "low": 194,
+   "mid": 2874,
+   "high": 22412,
+   "mean": 8623
+  },
+  {
+   "creator_id": "2e1230ebace987a69249b798c81a9721a81ff3cfc0b7de3631539a4aafab47d9",
+   "usual": 442.0,
+   "low": 67,
+   "mid": 280,
+   "high": 1030,
+   "mean": 841
+  },
+  {
+   "creator_id": "2e1f132128502a7119bde2bf65612940d0dcafe5f11759387305a46ad44cc15d",
+   "usual": 1398211.5,
+   "low": 167073,
+   "mid": 1048462,
+   "high": 5190476,
+   "mean": 3145388
+  },
+  {
+   "creator_id": "2e3a5454035cd9aa0601c5c93ab5d05ac2a08063ce83b3d7935df8612086e73c",
+   "usual": 775.5,
+   "low": 104,
+   "mid": 250,
+   "high": 1089,
+   "mean": 751
+  },
+  {
+   "creator_id": "2e5847a8d64fb49134a2f97a840d6fc3ea4effb72e1b3787d7120579d81caf69",
+   "usual": 1257.0,
+   "low": 20,
+   "mid": 164,
+   "high": 1519,
+   "mean": 493
+  },
+  {
+   "creator_id": "2e5d28608f0e10e39a705f7de9d25dc726f5806c08004338dad62b3fba86441d",
+   "usual": 562.0,
+   "low": 8,
+   "mid": 41,
+   "high": 880,
+   "mean": 124
+  },
+  {
+   "creator_id": "2f38214b2c3a6154f0e3f01b75556a42d1a0a441d8a493dab73023b633672177",
+   "usual": 7426.0,
+   "low": 693,
+   "mid": 4293,
+   "high": 41902,
+   "mean": 12880
+  },
+  {
+   "creator_id": "2f422d1ac0a5d03b6ffec41f058f93841c17d784092105badae8249fa0ca6988",
+   "usual": 9764.0,
+   "low": 278,
+   "mid": 3438,
+   "high": 55459,
+   "mean": 10315
+  },
+  {
+   "creator_id": "2f5d4a08360c9895e14bbaae0c31989f21e5defdc059c61e9d1c2cb5686e8df9",
+   "usual": 2230672.5,
+   "low": 328328,
+   "mid": 1807093,
+   "high": 6981061,
+   "mean": 5421280
+  },
+  {
+   "creator_id": "2f640f8bf994d4642103979886978ef9de4141457265c8caf2d4fbd5ad5d8c68",
+   "usual": 1914.5,
+   "low": 530,
+   "mid": 1955,
+   "high": 134367,
+   "mean": 5866
+  },
+  {
+   "creator_id": "30115bb6459356c9674d1cc4f4bd293efed8e7143313a8bba6bda4406747d192",
+   "usual": 306790.0,
+   "low": 24840,
+   "mid": 141676,
+   "high": 605361,
+   "mean": 425030
+  },
+  {
+   "creator_id": "3055be9c13604293ebf220744e74aad81fc7ccd89b9b0ee4da439a948b078a2d",
+   "usual": 107.0,
+   "low": 15,
+   "mid": 141,
+   "high": 1416,
+   "mean": 424
+  },
+  {
+   "creator_id": "3119b7fa8738cbdfae7554550ed508041ed489652691b8b1067f64139ea7fddf",
+   "usual": 6107.0,
+   "low": 1028,
+   "mid": 5159,
+   "high": 22731,
+   "mean": 15479
+  },
+  {
+   "creator_id": "31e99eb98997ed8a249b47c58ca5f544e9dc7cb1ba073bfcbcfc2f35915eab96",
+   "usual": 270.0,
+   "low": 23,
+   "mid": 178,
+   "high": 1165,
+   "mean": 536
+  },
+  {
+   "creator_id": "32352783e7d0bcd97d8fbdaeba99f70489bc0840da07a9a5a8fef16893dbcd14",
+   "usual": 12084.5,
+   "low": 859,
+   "mid": 9815,
+   "high": 135309,
+   "mean": 29448
+  },
+  {
+   "creator_id": "329b33d8b05faecced4dd40a0cf94488ba6551b91c69d6a44ce9d887b1295d83",
+   "usual": 219.0,
+   "low": 56,
+   "mid": 377,
+   "high": 2069,
+   "mean": 1134
+  },
+  {
+   "creator_id": "32af5a239d523fe88fd736f9534b55f69dc7a1a52d7f1dfd59a5e7546b958b63",
+   "usual": 762.5,
+   "low": 217,
+   "mid": 626,
+   "high": 3676,
+   "mean": 1880
+  },
+  {
+   "creator_id": "334a531d86c2b19c2d3e390c5bc2a9f1ee6fe784a46d52163a515d023bfb2fc3",
+   "usual": 1261.5,
+   "low": 143,
+   "mid": 817,
+   "high": 2792,
+   "mean": 2454
+  },
+  {
+   "creator_id": "337a1bbad6347933b7d1aa4f373e4f6bbc57576de670224a711dc593366467d3",
+   "usual": 1299.5,
+   "low": 161,
+   "mid": 1649,
+   "high": 4559,
+   "mean": 4950
+  },
+  {
+   "creator_id": "3391316c196b63908c86747434cecbd4524a9809657b37c18311247c19ae81b5",
+   "usual": 2535.0,
+   "low": 237,
+   "mid": 638,
+   "high": 3543,
+   "mean": 1916
+  },
+  {
+   "creator_id": "33af5f9ee607dee824e1ab4de4ca2710d1cf20d86f6fdd88a76ee355f55d121d",
+   "usual": 957.0,
+   "low": 176,
+   "mid": 1195,
+   "high": 2880,
+   "mean": 3587
+  },
+  {
+   "creator_id": "33cb161f8f02f5b51d827a6a3287d7301df52b09465e5de31347273fc621079c",
+   "usual": 675.0,
+   "low": 113,
+   "mid": 614,
+   "high": 2558,
+   "mean": 1845
+  },
+  {
+   "creator_id": "33e4ccc7e0dc54d397c4ab3681d1d6b013d1944cb199db8de32e35c9d9c2d331",
+   "usual": 1685.5,
+   "low": 319,
+   "mid": 1696,
+   "high": 10786,
+   "mean": 5091
+  },
+  {
+   "creator_id": "34f50569a074ba1d69bee1532540da334d79e7e606b8766b6ac13744d279049c",
+   "usual": 320.0,
+   "low": 62,
+   "mid": 313,
+   "high": 1551,
+   "mean": 940
+  },
+  {
+   "creator_id": "3522c871c0b7a830d32a8c0465d6cd70a5200fbbebd87b564c832c6d66acd934",
+   "usual": 23637.5,
+   "low": 1325,
+   "mid": 8640,
+   "high": 66167,
+   "mean": 25921
+  },
+  {
+   "creator_id": "357a907956eb99cd0fe1a5743f3d6c422599afa2e342970a9eeb4f738ed22027",
+   "usual": 52.0,
+   "low": 4,
+   "mid": 78,
+   "high": 739,
+   "mean": 237
+  },
+  {
+   "creator_id": "359dfa82edf79efc613013926d8b75039512ef3e664ce5e72db2dd52112ed045",
+   "usual": 119877.5,
+   "low": 10603,
+   "mid": 52486,
+   "high": 254739,
+   "mean": 157461
+  },
+  {
+   "creator_id": "35c2f0cbbe54752aa33c90c2080c4c7fef1252bb769dc9413bedd959e2080c65",
+   "usual": 1064.0,
+   "low": 211,
+   "mid": 1728,
+   "high": 18963,
+   "mean": 5187
+  },
+  {
+   "creator_id": "36f60585b058a61b1069f6fc91d65e682859708ffc881dbe1e7c4b684fec3ea4",
+   "usual": 10942.0,
+   "low": 457,
+   "mid": 533,
+   "high": 24333,
+   "mean": 1601
+  },
+  {
+   "creator_id": "3807cd571f3e84eefc1e6aee2feac69144f6a7994bd979a1420570dc32525b05",
+   "usual": 1170.5,
+   "low": 397,
+   "mid": 1197,
+   "high": 6636,
+   "mean": 3593
+  },
+  {
+   "creator_id": "384063be3f25905105e7ced2f287ca8c786ab4bfd06ed71f236804511a58434e",
+   "usual": 1838829.0,
+   "low": 181275,
+   "mid": 728272,
+   "high": 2803476,
+   "mean": 2184819
+  },
+  {
+   "creator_id": "38a60b036d2b5af2b26964085f6fddb29dcfd2d89dc6e922b423bdde5cca460c",
+   "usual": 49.0,
+   "low": 14,
+   "mid": 51,
+   "high": 789,
+   "mean": 154
+  },
+  {
+   "creator_id": "391b1f7991ceb6872bd505bad3e5cff347169bb18c6b323a3a1271a4ced853e6",
+   "usual": 3547.0,
+   "low": 137,
+   "mid": 492,
+   "high": 10068,
+   "mean": 1477
+  },
+  {
+   "creator_id": "39204a60d766e5f7a3366c8da8dfed868c047ecf182dc2457e0aeed870560433",
+   "usual": 26769.5,
+   "low": 6229,
+   "mid": 30261,
+   "high": 108733,
+   "mean": 90784
+  },
+  {
+   "creator_id": "395084aed83b2be09597488d1fbc8b92e3cd6d41a9cc96c7478b4c3100400a71",
+   "usual": 8003.5,
+   "low": 277,
+   "mid": 6172,
+   "high": 38552,
+   "mean": 18517
+  },
+  {
+   "creator_id": "3959f96c04367ace961cbde5a9b43ac64f32b2b8d4cfbae99c2f497ba76bcecd",
+   "usual": 89711.5,
+   "low": 31031,
+   "mid": 95588,
+   "high": 797116,
+   "mean": 286767
+  },
+  {
+   "creator_id": "39e4f6acddeeb2ca9f3e8271302e8806cc2271da8dfa28a578092aeb0b876dd1",
+   "usual": 384870.5,
+   "low": 389,
+   "mid": 81431,
+   "high": 765074,
+   "mean": 244295
+  },
+  {
+   "creator_id": "3a046f65a2da2b4429300145d2b3735d0029182203cd1d30912eb2fafef6364b",
+   "usual": 134.5,
+   "low": 3,
+   "mid": 55,
+   "high": 668,
+   "mean": 167
+  },
+  {
+   "creator_id": "3a1075db47c5389460e2f286cc66e3bfe85a6fbb3f2c9fe2597acdc6680681b4",
+   "usual": 464.5,
+   "low": 30,
+   "mid": 319,
+   "high": 1973,
+   "mean": 960
+  },
+  {
+   "creator_id": "3a115df59f0459c25e9ad3d6f953181371f45c98534c3aa6084bc2a87b21daee",
+   "usual": 56.0,
+   "low": 1,
+   "mid": 31,
+   "high": 685,
+   "mean": 95
+  },
+  {
+   "creator_id": "3a5cb05634dde6a740e9adc29cdd4006c05d9af352deb0df3ea29629fc053473",
+   "usual": 318.0,
+   "low": 42,
+   "mid": 578,
+   "high": 2369,
+   "mean": 1735
+  },
+  {
+   "creator_id": "3a6a6013169995efc6565f89a1d7639a4d01be9f622474c478a67ffb64e0a1f7",
+   "usual": 8575.0,
+   "low": 86,
+   "mid": 2135,
+   "high": 29730,
+   "mean": 6406
+  },
+  {
+   "creator_id": "3aea593b82582e30fe2fa5af40c21f5d767cf5b817ccc469980f0a3e2fb5159a",
+   "usual": 13978.5,
+   "low": 2157,
+   "mid": 13729,
+   "high": 32591,
+   "mean": 41189
+  },
+  {
+   "creator_id": "3b47e85bc31e6f9c02d88b34ea0be1227872f0cfa5133af734ea04fb3e95542e",
+   "usual": 12782.5,
+   "low": 1832,
+   "mid": 8087,
+   "high": 27868,
+   "mean": 24264
+  },
+  {
+   "creator_id": "3b5c15a4e091d1bddb061e963c4fa7d6222081aeaabe3c651c630a2d922b3dfd",
+   "usual": 2931.0,
+   "low": 887,
+   "mid": 3359,
+   "high": 24159,
+   "mean": 10080
+  },
+  {
+   "creator_id": "3bd98cc6e1b8811f40911551a29f7103e470737d570a08c7654c2e5d45e76b02",
+   "usual": 2410.5,
+   "low": 265,
+   "mid": 1355,
+   "high": 9404,
+   "mean": 4068
+  },
+  {
+   "creator_id": "3c498d8094560a732894e7a973d0a33d92c51de209dfbfb17a9ca9549bbd9547",
+   "usual": 1025.5,
+   "low": 236,
+   "mid": 925,
+   "high": 2185,
+   "mean": 2776
+  },
+  {
+   "creator_id": "3c7566a48af94e8f948efda50c7b7825aba0d263e1ff71efc8ccfacede50aa42",
+   "usual": 7615.5,
+   "low": 305,
+   "mid": 2527,
+   "high": 35262,
+   "mean": 7582
+  },
+  {
+   "creator_id": "3c838110b8fb21eed82cb712fc46128e1b8418008c36f46f5defe6a58045be2b",
+   "usual": 1293.0,
+   "low": 363,
+   "mid": 1250,
+   "high": 1978,
+   "mean": 3753
+  },
+  {
+   "creator_id": "3c8ba8cef73ee65cc4eb57eb8513482be958bc032a889bada4980166588d6530",
+   "usual": 140.5,
+   "low": 32,
+   "mid": 63,
+   "high": 329,
+   "mean": 192
+  },
+  {
+   "creator_id": "3ca13b025cdeacb08f9c9aa5195a00e4763afcaef6f818857fff3b34c2f53896",
+   "usual": 1518.5,
+   "low": 161,
+   "mid": 1141,
+   "high": 4326,
+   "mean": 3426
+  },
+  {
+   "creator_id": "3cc779d34416f76f1f5bb0eb687b18e0e6cce845d41c119d9c8f0b779d26e75a",
+   "usual": 630.0,
+   "low": 30,
+   "mid": 428,
+   "high": 1171,
+   "mean": 1286
+  },
+  {
+   "creator_id": "3d6a00b3903de078d5b7794c7a735b55a406169cdcecd87116d957388d8c08b7",
+   "usual": 65395.5,
+   "low": 11844,
+   "mid": 57148,
+   "high": 173655,
+   "mean": 171445
+  },
+  {
+   "creator_id": "3d77af0222cb5e0e826b463f6c0c55f6898713115ee6d86f23251bab4ea5a168",
+   "usual": 922.5,
+   "low": 52,
+   "mid": 414,
+   "high": 1836,
+   "mean": 1245
+  },
+  {
+   "creator_id": "3d785e759aea308f0e47465cea29e18e5eec807c9d66a00c296cc513ca2bc51e",
+   "usual": 1616991.5,
+   "low": 281750,
+   "mid": 858206,
+   "high": 3334407,
+   "mean": 2574620
+  },
+  {
+   "creator_id": "3d8477849c4a4aecdad7dadc86789c08a4eb6d85e1fd53d2aa56cafa72f754f9",
+   "usual": 100691.0,
+   "low": 13534,
+   "mid": 44316,
+   "high": 142262,
+   "mean": 132949
+  },
+  {
+   "creator_id": "3dc691982e75718fd227b852fb3d2815579b5fb750108dc4400d634b0cc21ecf",
+   "usual": 674.0,
+   "low": 150,
+   "mid": 876,
+   "high": 2187,
+   "mean": 2631
+  },
+  {
+   "creator_id": "3de9328a4b9f5bfe6020fa3bea43305db3874b1d97a21a5d840bf1989570bfb1",
+   "usual": 140021.0,
+   "low": 6783,
+   "mid": 29808,
+   "high": 255498,
+   "mean": 89426
+  },
+  {
+   "creator_id": "3e646445d05b00c76d773ddd2ee857a4f0862606e65efc6c6cf2059d2ad26e66",
+   "usual": 7782.5,
+   "low": 684,
+   "mid": 3873,
+   "high": 32057,
+   "mean": 11622
+  },
+  {
+   "creator_id": "3e6ce8b704722c7ce525e3207609a24fddaeaac180912067fa03cfc03c7a594d",
+   "usual": 25052.5,
+   "low": 5554,
+   "mid": 23140,
+   "high": 86934,
+   "mean": 69422
+  },
+  {
+   "creator_id": "3e8e48de33df704776a79a05d0462a61165077a2f6c046c64a78c848e70e938e",
+   "usual": 2447.0,
+   "low": 422,
+   "mid": 1675,
+   "high": 5618,
+   "mean": 5026
+  },
+  {
+   "creator_id": "3f09d454e9277e1619e82fedccc216896088c35877e6774c51e15b14347e0411",
+   "usual": 87.0,
+   "low": 6,
+   "mid": 115,
+   "high": 1007,
+   "mean": 348
+  },
+  {
+   "creator_id": "3f37ca47ceffe2be8d36bd4c95c94375899bdc62fe2df318d25ff37fe0214ef0",
+   "usual": 977.0,
+   "low": 124,
+   "mid": 736,
+   "high": 1548,
+   "mean": 2210
+  },
+  {
+   "creator_id": "3f98070dc274690d5be0fa0af91b0a404916666cdeb0f63f1934e4f843432a4d",
+   "usual": 917.5,
+   "low": 18,
+   "mid": 456,
+   "high": 2660,
+   "mean": 1369
+  },
+  {
+   "creator_id": "3fb3f3554384c9a52633550da256c493140d8beb12048bb3eecc0ce1e01a435b",
+   "usual": 776.0,
+   "low": 143,
+   "mid": 783,
+   "high": 1194,
+   "mean": 2352
+  },
+  {
+   "creator_id": "400c0af875e001b11f92ad27d7d7759558b0adcb9b4bc30b9fe2ec43cbc7aabc",
+   "usual": 622.5,
+   "low": 32,
+   "mid": 224,
+   "high": 2145,
+   "mean": 673
+  },
+  {
+   "creator_id": "407a3185532635faf827c9f91cfc85816b6cda07a521e6d279b59c59c2019cf6",
+   "usual": 2917.5,
+   "low": 289,
+   "mid": 1409,
+   "high": 5370,
+   "mean": 4230
+  },
+  {
+   "creator_id": "410a29e2a12c27aef198cfd268edad352fff7ebb577fcf770bddd003452dae3e",
+   "usual": 1732.0,
+   "low": 432,
+   "mid": 1413,
+   "high": 3386,
+   "mean": 4241
+  },
+  {
+   "creator_id": "41adf19007f9959294560a4deab7cd91ddec1a22570812755383f6966d43dcfb",
+   "usual": 150979.5,
+   "low": 40983,
+   "mid": 109221,
+   "high": 1345945,
+   "mean": 327665
+  },
+  {
+   "creator_id": "41c2639e687fc45d24d9bf62dc4814cc6a60174ae4fb300508ad672dbdc26e94",
+   "usual": 901.5,
+   "low": 46,
+   "mid": 474,
+   "high": 30536,
+   "mean": 1424
+  },
+  {
+   "creator_id": "41e175efa814c505449f6d507e008aa2cbbea5cfb41f3b076841c82c0ee7382c",
+   "usual": 22.5,
+   "low": 1,
+   "mid": 22,
+   "high": 164,
+   "mean": 68
+  },
+  {
+   "creator_id": "4207dcdee8390d142f34daed6b0a31b1a7ab532ade9a88749a24f9fb5c865e3f",
+   "usual": 9936.0,
+   "low": 1622,
+   "mid": 4605,
+   "high": 36715,
+   "mean": 13818
+  },
+  {
+   "creator_id": "425918f644daf15d068e58e4ea4d55e67d2178e85ac9aef45d6b2663810263db",
+   "usual": 83.5,
+   "low": 7,
+   "mid": 28,
+   "high": 334,
+   "mean": 86
+  },
+  {
+   "creator_id": "427812916fb7b947eb73e7a70ddaac7f141331363a7d98d613b592e7262a9e69",
+   "usual": 8369.0,
+   "low": 1117,
+   "mid": 3005,
+   "high": 16604,
+   "mean": 9016
+  },
+  {
+   "creator_id": "42a31213270811bffdb4919f583dc9e38303da7727462b1ffdbdf5f5091e060c",
+   "usual": 2.0,
+   "low": 0,
+   "mid": 3,
+   "high": 13,
+   "mean": 11
+  },
+  {
+   "creator_id": "42a7dfd3e30a1d56d31e0a71e1aac40164590f5342effea1458b363eb6f90aba",
+   "usual": 7636.5,
+   "low": 1206,
+   "mid": 3686,
+   "high": 10514,
+   "mean": 11061
+  },
+  {
+   "creator_id": "42f08d747c6b9007e9be7f32cc69e87d59aa2883ab498afebdc4f3b2dfcd7009",
+   "usual": 1279.5,
+   "low": 126,
+   "mid": 1967,
+   "high": 43608,
+   "mean": 5904
+  },
+  {
+   "creator_id": "43046a0eb07e974b0d9b02a5c3b2b8a0ea0d94df59a497e4955e3c6b3588933c",
+   "usual": 48226.5,
+   "low": 10967,
+   "mid": 42737,
+   "high": 177950,
+   "mean": 128212
+  },
+  {
+   "creator_id": "43af92dce0ca293b0fd2956036193d9b6c5d42355b5b63c2146f4f80d9e4c73a",
+   "usual": 39957.5,
+   "low": 4410,
+   "mid": 29424,
+   "high": 200112,
+   "mean": 88275
+  },
+  {
+   "creator_id": "43c508cdf33d5039346e27795e3c8a73773972a70ff00085e64806357c7029d5",
+   "usual": 24.0,
+   "low": 0,
+   "mid": 17,
+   "high": 300,
+   "mean": 52
+  },
+  {
+   "creator_id": "44232215f7b1cef7cab8d6e68e701fee60b63c6de9a5d1aa23abba8460e06b79",
+   "usual": 217804.0,
+   "low": 56253,
+   "mid": 181220,
+   "high": 3714629,
+   "mean": 543663
+  },
+  {
+   "creator_id": "444835d0333cbe01ed1c746333f0eb3b4a9fa2431462263743a9efce8c1c881f",
+   "usual": 281.5,
+   "low": 33,
+   "mid": 87,
+   "high": 688,
+   "mean": 263
+  },
+  {
+   "creator_id": "44d7883de54941ebfa28a7d28158417870b72382a58db221bb2d52dc3db4041c",
+   "usual": 8340.0,
+   "low": 693,
+   "mid": 3610,
+   "high": 20834,
+   "mean": 10832
+  },
+  {
+   "creator_id": "44f6c47f52ffd7808b446ab0ce4bed4b8db2ff087ae66c55e116344b7b286e06",
+   "usual": 1319.0,
+   "low": 278,
+   "mid": 891,
+   "high": 5854,
+   "mean": 2675
+  },
+  {
+   "creator_id": "44fffd30845e3f5cb8de82c727c3bb388e839f9c0ca62865cbeed0742acc31e2",
+   "usual": 56277.0,
+   "low": 15275,
+   "mid": 55793,
+   "high": 184563,
+   "mean": 167382
+  },
+  {
+   "creator_id": "459451847c416f0c1cfd0ffb501f741e8322f7c9a17c58dce997012a1803cea2",
+   "usual": 159445.0,
+   "low": 31663,
+   "mid": 186091,
+   "high": 1511962,
+   "mean": 558275
+  },
+  {
+   "creator_id": "4606ef0fa925876936bbbb8160633ebe6b3e2d9517f59ae6a0a9e38811764f5e",
+   "usual": 9328.0,
+   "low": 1009,
+   "mid": 6607,
+   "high": 65069,
+   "mean": 19822
+  },
+  {
+   "creator_id": "464270bd5acc5f1b1f6c6c2ae5a7652e51b6896fc5c78227f52098cd742d06d7",
+   "usual": 14096.5,
+   "low": 4172,
+   "mid": 19417,
+   "high": 100952,
+   "mean": 58254
+  },
+  {
+   "creator_id": "466d7b588e1580fe3e11e6893d237f0727e66cf9e19ffcd73a01798857f0160a",
+   "usual": 403.0,
+   "low": 5,
+   "mid": 41,
+   "high": 638,
+   "mean": 125
+  },
+  {
+   "creator_id": "4671a6aac05e4295aab712eb9886f8dea15ba56a89a90628886d111050da2f12",
+   "usual": 116.5,
+   "low": 2,
+   "mid": 78,
+   "high": 1076,
+   "mean": 237
+  },
+  {
+   "creator_id": "46887e1e263ed1c004e073367bc17d0fd8f48582abda6ecc9aca30ed4674ec18",
+   "usual": 5906.0,
+   "low": 335,
+   "mid": 2983,
+   "high": 23127,
+   "mean": 8952
+  },
+  {
+   "creator_id": "46b205623145245249e4c53c682215c7ac79c86de0ccbf073bed364d5cc6f5a4",
+   "usual": 216.0,
+   "low": 10,
+   "mid": 97,
+   "high": 965,
+   "mean": 292
+  },
+  {
+   "creator_id": "46cb8f0aa5ac6a6853410e8804904b63e34debdac5bfc65ee6e297473683b84f",
+   "usual": 43747.5,
+   "low": 7292,
+   "mid": 38513,
+   "high": 147555,
+   "mean": 115542
+  },
+  {
+   "creator_id": "477ef372d427fba6b0d9ca05b3b53be1fe28ccd1ddc8dbb8a548d709b2ca93d4",
+   "usual": 53431.0,
+   "low": 10110,
+   "mid": 24962,
+   "high": 80624,
+   "mean": 74887
+  },
+  {
+   "creator_id": "479d9686f0c5e0d4a80ff894eb180a0aef5963b40eac4e6f52997e8ec591293a",
+   "usual": 64.0,
+   "low": 4,
+   "mid": 32,
+   "high": 596,
+   "mean": 97
+  },
+  {
+   "creator_id": "4859fe49782277a48b735c9a6f95bb13fecb2907c1df43f385d9838b6984c8a0",
+   "usual": 357.5,
+   "low": 63,
+   "mid": 245,
+   "high": 1643,
+   "mean": 738
+  },
+  {
+   "creator_id": "4904631939e032cc74b2a598f055e7e1ab65315fcbce126ac2fccdf73a5d38ed",
+   "usual": 634.0,
+   "low": 52,
+   "mid": 175,
+   "high": 1078,
+   "mean": 526
+  },
+  {
+   "creator_id": "492d0a03242a6287fd3153f97db692bbb6c889bddcdd47b2756725111d35d936",
+   "usual": 410.0,
+   "low": 28,
+   "mid": 552,
+   "high": 5905,
+   "mean": 1658
+  },
+  {
+   "creator_id": "496de7d7860d789753fdd91bd9b54ecd1fd6b020b73207677c1a94b2ca2809c4",
+   "usual": 153762.0,
+   "low": 52038,
+   "mid": 221879,
+   "high": 1453700,
+   "mean": 665640
+  },
+  {
+   "creator_id": "4997de3f831597fa6a78b6fa716f0e9adf0703c0824950f9d8cd27b9f47c3f0c",
+   "usual": 1317842.5,
+   "low": 148345,
+   "mid": 613211,
+   "high": 2376547,
+   "mean": 1839634
+  },
+  {
+   "creator_id": "49b96712dc0d3d77a06019c34a0a13753f3d47a8a1360ecf76446c82cc6b39a1",
+   "usual": 1225.0,
+   "low": 79,
+   "mid": 355,
+   "high": 3481,
+   "mean": 1066
+  },
+  {
+   "creator_id": "49d070e35ff1f1f14ea8d4ee455b34e46a83dd9cd93020560ea2160d7704098f",
+   "usual": 3602.0,
+   "low": 533,
+   "mid": 4360,
+   "high": 52689,
+   "mean": 13082
+  },
+  {
+   "creator_id": "49d5c0ff64996258563307db7d2f3eb3a0b2dae79677a2ad9e6366821a5d4b07",
+   "usual": 1819.5,
+   "low": 159,
+   "mid": 835,
+   "high": 2501,
+   "mean": 2508
+  },
+  {
+   "creator_id": "4af07824ae87cb708253308533dff7d20c3597679d46f19a8954d8cd0f4e94e0",
+   "usual": 367.0,
+   "low": 11,
+   "mid": 485,
+   "high": 2336,
+   "mean": 1457
+  },
+  {
+   "creator_id": "4af1e544d0836a10983569ffbfe15ae656a16d00ce035d6d53c568102bea570b",
+   "usual": 27.5,
+   "low": 2,
+   "mid": 23,
+   "high": 75,
+   "mean": 71
+  },
+  {
+   "creator_id": "4af81034fc75b224bdb249e912a665a0f8cbbcb5c4fd41746ec501ef01a45e2b",
+   "usual": 163418.0,
+   "low": 7424,
+   "mid": 61527,
+   "high": 321438,
+   "mean": 184584
+  },
+  {
+   "creator_id": "4b28afdc1392d65ba21244b64bd994ef8243e217be2c7191e23a55c5acdc843d",
+   "usual": 12826.5,
+   "low": 109,
+   "mid": 3044,
+   "high": 59131,
+   "mean": 9135
+  },
+  {
+   "creator_id": "4c0281c522c95e331205c301c4ef84418d3e6d2c10e3c365ee7d37f017878360",
+   "usual": 1675.0,
+   "low": 387,
+   "mid": 1130,
+   "high": 4810,
+   "mean": 3392
+  },
+  {
+   "creator_id": "4c2e0561ae1b8336760074f98e17c97b1550de6f572db2865d3fa076dc42e7bc",
+   "usual": 81.0,
+   "low": 13,
+   "mid": 107,
+   "high": 830,
+   "mean": 324
+  },
+  {
+   "creator_id": "4c472a03850d4b8ce8dc1801e654ff10fe29ebe1518665672968400ff4ed6f1a",
+   "usual": 8894.0,
+   "low": 1777,
+   "mid": 9226,
+   "high": 27346,
+   "mean": 27679
+  },
+  {
+   "creator_id": "4c6c857789371d54ec2b16e313813090ffc071e293a65a2fec6b83b65e34671c",
+   "usual": 100551.5,
+   "low": 1363,
+   "mid": 44171,
+   "high": 529473,
+   "mean": 132515
+  },
+  {
+   "creator_id": "4cba3350ec43bce379db64d0d0124b651690d4a5c9b39d7ae2d28b6b853f51e0",
+   "usual": 3568.5,
+   "low": 779,
+   "mid": 2923,
+   "high": 7024,
+   "mean": 8770
+  },
+  {
+   "creator_id": "4cf5c65d94989b3e898aa0bc5f13793aec278c23c515e83619b7b05ae2fae558",
+   "usual": 365.5,
+   "low": 15,
+   "mid": 591,
+   "high": 2190,
+   "mean": 1776
+  },
+  {
+   "creator_id": "4d7ed0a4619d38d1bd0ae08587e0e0b26fb22ff7a6621924979ef84c7157723c",
+   "usual": 108478.0,
+   "low": 20362,
+   "mid": 102524,
+   "high": 730464,
+   "mean": 307573
+  },
+  {
+   "creator_id": "4d9442a19fc598d68589f131a92c58f02670a7ba99e2a93a5eb6185976b0e7ce",
+   "usual": 305.0,
+   "low": 16,
+   "mid": 146,
+   "high": 1101,
+   "mean": 441
+  },
+  {
+   "creator_id": "4d9e5d99bdf4a57b38f271111a54e3d1937e913b61e8b9eee62fd8327382d0cd",
+   "usual": 16192.5,
+   "low": 2551,
+   "mid": 12822,
+   "high": 62362,
+   "mean": 38467
+  },
+  {
+   "creator_id": "4dff899effbf5be8f3b305b8763cc6611c7a6db89959a9483058652af1dd93b3",
+   "usual": 15880.5,
+   "low": 2581,
+   "mid": 11045,
+   "high": 109907,
+   "mean": 33136
+  },
+  {
+   "creator_id": "4e0cbdc1081bb2260b9dc82d94ec78083f808596164211c4bac0e5907303c5f4",
+   "usual": 22914.5,
+   "low": 1505,
+   "mid": 10406,
+   "high": 55063,
+   "mean": 31219
+  },
+  {
+   "creator_id": "4e6b048fc57074a8643c73a3c117210fbc0c333706c21e5df9fee5a903f8b284",
+   "usual": 1167.0,
+   "low": 28,
+   "mid": 302,
+   "high": 1867,
+   "mean": 907
+  },
+  {
+   "creator_id": "4f2de862df5a2ea127fe4276b9e17a1f33087506d785c65da69c83217960859e",
+   "usual": 165.5,
+   "low": 72,
+   "mid": 166,
+   "high": 1786,
+   "mean": 499
+  },
+  {
+   "creator_id": "4f9e2db8c00689815c7253ecd0556cb5a2961151ca4d2af60f3dfba27a8b88d3",
+   "usual": 51346.5,
+   "low": 6081,
+   "mid": 54814,
+   "high": 112796,
+   "mean": 164445
+  },
+  {
+   "creator_id": "4fa037d7648731f277c96587d87b388b893ed2bb817be8db97927df0db320ab9",
+   "usual": 1302.5,
+   "low": 167,
+   "mid": 441,
+   "high": 1861,
+   "mean": 1325
+  },
+  {
+   "creator_id": "502ec05ecb33ed22a1abe35c74df12e9b1e7404c2f8922944c51808d0ed160c1",
+   "usual": 401.5,
+   "low": 13,
+   "mid": 39,
+   "high": 797,
+   "mean": 119
+  },
+  {
+   "creator_id": "5095ae066f5c06a8aa35ac74ded6e83dce3bea9993deef725a566686901ff0fe",
+   "usual": 4237.5,
+   "low": 739,
+   "mid": 2163,
+   "high": 8242,
+   "mean": 6490
+  },
+  {
+   "creator_id": "51007ea81257c6f0488363b8ba576b98c6985fc9283d3c407010f79da2c32b7b",
+   "usual": 69307.0,
+   "low": 8238,
+   "mid": 27729,
+   "high": 157221,
+   "mean": 83190
+  },
+  {
+   "creator_id": "516977f1a60c437e6c2e771a93a9c9fb283f22ec90c270f9f864f7db359a6727",
+   "usual": 878.0,
+   "low": 211,
+   "mid": 916,
+   "high": 1715,
+   "mean": 2749
+  },
+  {
+   "creator_id": "518d6d48dcd9b1b2932a359f9bd895fdfa843aa578f64c2e8b8d98ada48ec8d8",
+   "usual": 428.0,
+   "low": 157,
+   "mid": 287,
+   "high": 24609,
+   "mean": 862
+  },
+  {
+   "creator_id": "521fea3d1a0bcc41b2e7097d49a861d4cff7df939ca8828ffeaf363ef662b49a",
+   "usual": 7255.0,
+   "low": 1617,
+   "mid": 4436,
+   "high": 86653,
+   "mean": 13311
+  },
+  {
+   "creator_id": "525ab4397e7b0854c4b997ac9dac603e1db4c8a84ac9bae96ecacc04a66978e9",
+   "usual": 28262.5,
+   "low": 3270,
+   "mid": 12862,
+   "high": 54198,
+   "mean": 38589
+  },
+  {
+   "creator_id": "52a1c018062c51c5a7105ffc6900d223c0d9656b7ce7b9990c3562f062084558",
+   "usual": 97203.0,
+   "low": 21498,
+   "mid": 65149,
+   "high": 176848,
+   "mean": 195450
+  },
+  {
+   "creator_id": "52b68c78250100c6bf3a70cd7ad938c076d57a589c31e53fbfcb3cd0f8842b21",
+   "usual": 80.5,
+   "low": 4,
+   "mid": 66,
+   "high": 380,
+   "mean": 200
+  },
+  {
+   "creator_id": "52ba017b205e23ab828c13ea819f0138b24c00b081cab54026f84339b00188ce",
+   "usual": 603.0,
+   "low": 11,
+   "mid": 35,
+   "high": 872,
+   "mean": 107
+  },
+  {
+   "creator_id": "5303f1d699155f0b892b7d06d381691e3a5a2d5391ada5755161d626408af6e7",
+   "usual": 9612.5,
+   "low": 1142,
+   "mid": 7110,
+   "high": 25051,
+   "mean": 21331
+  },
+  {
+   "creator_id": "534caca032d91744b7159d0f047c45b156d3f3e38cb1728be3870400eefa00f7",
+   "usual": 8918.0,
+   "low": 348,
+   "mid": 9205,
+   "high": 68334,
+   "mean": 27618
+  },
+  {
+   "creator_id": "535dcf4819b3494e4f4be06a567aa4217539d06d6982ac5ebd6fe1291993e279",
+   "usual": 223.5,
+   "low": 43,
+   "mid": 230,
+   "high": 538,
+   "mean": 692
+  },
+  {
+   "creator_id": "536643a96ef0082be52a5b9d1314421a6009ae5cb7ed6b2fb34d49f5651709df",
+   "usual": 6565.5,
+   "low": 1621,
+   "mid": 6717,
+   "high": 72763,
+   "mean": 20154
+  },
+  {
+   "creator_id": "5382540a576648367124ebc7c9a0702051bd47a58e01af1cc063f972c12255fb",
+   "usual": 24950.5,
+   "low": 246,
+   "mid": 1133,
+   "high": 60137,
+   "mean": 3401
+  },
+  {
+   "creator_id": "53c08185d457cf7f419e600d5fadd31f5aadf0dc2b3739137a41fff434477a71",
+   "usual": 100.5,
+   "low": 19,
+   "mid": 103,
+   "high": 358,
+   "mean": 311
+  },
+  {
+   "creator_id": "53ed989359e6487ea7015e705f774e70e7e2772dc57870f209274ce74d491267",
+   "usual": 12285.5,
+   "low": 4192,
+   "mid": 12715,
+   "high": 83181,
+   "mean": 38148
+  },
+  {
+   "creator_id": "53f767c487a7fc730b53063ee9f00f7fb11e3a2ef31c92c34841025316fce80d",
+   "usual": 8448.0,
+   "low": 2163,
+   "mid": 8047,
+   "high": 31481,
+   "mean": 24143
+  },
+  {
+   "creator_id": "546b7b0aa98322a73797cbc83ee705cd9122852a24be05d0127860802ad775c0",
+   "usual": 25390.5,
+   "low": 5024,
+   "mid": 21911,
+   "high": 121924,
+   "mean": 65735
+  },
+  {
+   "creator_id": "54710a6d95643ec5089cfca3cc2c3b6fb3eb9aac151e5694d8a41a8f37bd7afa",
+   "usual": 30.5,
+   "low": 3,
+   "mid": 37,
+   "high": 125,
+   "mean": 112
+  },
+  {
+   "creator_id": "54eaf7937e58468221e3f8f21bf46e76c900d8b146ea05ea7adec724e4fda82e",
+   "usual": 722.0,
+   "low": 38,
+   "mid": 237,
+   "high": 1197,
+   "mean": 712
+  },
+  {
+   "creator_id": "552b06d3ee5e198d67012db6dbfcca9611232365163ff4e7ea43ea663f886462",
+   "usual": 79729.5,
+   "low": 1357,
+   "mid": 46036,
+   "high": 427855,
+   "mean": 138111
+  },
+  {
+   "creator_id": "552cc2db23f2d06b668a24ef68009ab3f6b6a97f9ebc6d0a18b7d84ab5be3264",
+   "usual": 435.5,
+   "low": 50,
+   "mid": 241,
+   "high": 1989,
+   "mean": 725
+  },
+  {
+   "creator_id": "554816b6357dd4d5a9d6b7aa40e3bd9a66f939425ab6b4a4d3a9d873483e5b34",
+   "usual": 69.0,
+   "low": 2,
+   "mid": 17,
+   "high": 343,
+   "mean": 54
+  },
+  {
+   "creator_id": "55adee8f54b7e3ad3cd63d6fc2760a0a7470dacdf41fa0e947412108bc033954",
+   "usual": 407.5,
+   "low": 31,
+   "mid": 80,
+   "high": 826,
+   "mean": 241
+  },
+  {
+   "creator_id": "573bd01df24930e614d0216557b4b8e7c926d5010903f49aa45cdd52d04e66e6",
+   "usual": 218.0,
+   "low": 5,
+   "mid": 82,
+   "high": 1032,
+   "mean": 249
+  },
+  {
+   "creator_id": "574b66788c5c900ca1b9a6cdffe303ffa65567210c5174bce4762afa0506d33e",
+   "usual": 7695097.5,
+   "low": 722187,
+   "mid": 3165960,
+   "high": 12288294,
+   "mean": 9497882
+  },
+  {
+   "creator_id": "57c0e1f22c6187d494c73fd8e67ecdbb2392d58dfd861da8c497e8c305fc6788",
+   "usual": 2732.5,
+   "low": 189,
+   "mid": 443,
+   "high": 10480,
+   "mean": 1331
+  },
+  {
+   "creator_id": "58361b52513c697eeb3e2370d917dd2364f17e0bb24941a76e77e148b02f5885",
+   "usual": 196070.0,
+   "low": 19931,
+   "mid": 76199,
+   "high": 397375,
+   "mean": 228598
+  },
+  {
+   "creator_id": "58a5596b382b1b10dfdf75a5fac346a1617f86abce74d4fcfad2091264203476",
+   "usual": 336369.5,
+   "low": 10670,
+   "mid": 66998,
+   "high": 896880,
+   "mean": 200996
+  },
+  {
+   "creator_id": "594cea48f7c3504652cfcdeb67b045aa01e3cbd9cd7abf714033acb32fa99b3b",
+   "usual": 819.5,
+   "low": 108,
+   "mid": 275,
+   "high": 2212,
+   "mean": 827
+  },
+  {
+   "creator_id": "5a0b0b934f2dc8d405bdf1ba719d1896e73346ecef23dd5265148d70fb8376f0",
+   "usual": 4613.5,
+   "low": 178,
+   "mid": 2544,
+   "high": 19498,
+   "mean": 7633
+  },
+  {
+   "creator_id": "5a78e45319d8764f735a8cbd6c9131a4970519dde3eae853d8992f74aaaa2e3b",
+   "usual": 570.0,
+   "low": 31,
+   "mid": 384,
+   "high": 1546,
+   "mean": 1153
+  },
+  {
+   "creator_id": "5ac67f4ef6db4717ec18a3a40834286bdcf5d8efc448bcfa3c7118632a6a5022",
+   "usual": 12095.5,
+   "low": 929,
+   "mid": 10295,
+   "high": 54058,
+   "mean": 30886
+  },
+  {
+   "creator_id": "5b2f4cc11a2a909aaef764907f66b9b2dd95720c3f416a28c018d5b28ef2c538",
+   "usual": 44.0,
+   "low": 7,
+   "mid": 22,
+   "high": 90,
+   "mean": 68
+  },
+  {
+   "creator_id": "5b659c2a2dc0fd356743f1fd89bff803cf3259644a20c5bc019486a3be6e3467",
+   "usual": 24719.0,
+   "low": 2716,
+   "mid": 5956,
+   "high": 36116,
+   "mean": 17871
+  },
+  {
+   "creator_id": "5c43682e54255cb6505ad5820511e11d25584fb442b4ce1fdc85d0da3355624d",
+   "usual": 1612.5,
+   "low": 77,
+   "mid": 1038,
+   "high": 4971,
+   "mean": 3116
+  },
+  {
+   "creator_id": "5d60dc1bcc0f106a06ff7b841c3f274a0a0fec50322061c1ca8f7ad61b18174e",
+   "usual": 1128.5,
+   "low": 174,
+   "mid": 1966,
+   "high": 10165,
+   "mean": 5901
+  },
+  {
+   "creator_id": "5d7486f7c938d7a2ddb2a35e4bf28aceeb9592d54ebd49e23f243bd4670c23cc",
+   "usual": 8328.5,
+   "low": 3947,
+   "mid": 15059,
+   "high": 130907,
+   "mean": 45180
+  },
+  {
+   "creator_id": "5d82a1cd35e946b1acbb24d74abe056cdcfc55997c16a374a3166e819b088d45",
+   "usual": 1342.0,
+   "low": 104,
+   "mid": 1577,
+   "high": 7342,
+   "mean": 4733
+  },
+  {
+   "creator_id": "5dffda23e5d88d6d88042f931550e9a32ab97142dc3601cd082710761c8700a7",
+   "usual": 4358.5,
+   "low": 243,
+   "mid": 2464,
+   "high": 12606,
+   "mean": 7394
+  },
+  {
+   "creator_id": "5e1aab4587099dbd4f5acf34eb6e6851bd00cb7f0cb72afbc19a19489dfd4c0d",
+   "usual": 648.0,
+   "low": 54,
+   "mid": 226,
+   "high": 827,
+   "mean": 680
+  },
+  {
+   "creator_id": "5e8dade51e4df2fc2f3e526882c948feb36f69a8fb90ef30b52537a77563c1d9",
+   "usual": 2178.0,
+   "low": 42,
+   "mid": 491,
+   "high": 6532,
+   "mean": 1474
+  },
+  {
+   "creator_id": "5efca075ba980fd1d0911d0e0c4c5499d5457bd213f6b200ea8727e395741754",
+   "usual": 9124.0,
+   "low": 1688,
+   "mid": 5233,
+   "high": 24873,
+   "mean": 15700
+  },
+  {
+   "creator_id": "5f31ab15a201cd008d58578c3eb0b8164efbb904722ea5ea2569ceb63c19806b",
+   "usual": 1970744.0,
+   "low": 25179,
+   "mid": 100396,
+   "high": 2610936,
+   "mean": 301191
+  },
+  {
+   "creator_id": "5f90c2d62522472882dd1b6e64802f7f7c44efaa5893b6baf717d566048e32b4",
+   "usual": 14461.5,
+   "low": 2192,
+   "mid": 8522,
+   "high": 24912,
+   "mean": 25568
+  },
+  {
+   "creator_id": "5fd93393a6674e2c8deb3be4cc0fc4648323fa17a3b69c732b19143636a98072",
+   "usual": 17573.0,
+   "low": 2473,
+   "mid": 14885,
+   "high": 70276,
+   "mean": 44658
+  },
+  {
+   "creator_id": "60582ce90bf5866929dcce5a2b6af78c593989ec1f0bf67ee6f4f598de993a00",
+   "usual": 104.0,
+   "low": 18,
+   "mid": 90,
+   "high": 202,
+   "mean": 272
+  },
+  {
+   "creator_id": "60d0a22e4145117453ca0fff10becf5b31172b698f8d945b430a7500a3a11a40",
+   "usual": 2176.5,
+   "low": 619,
+   "mid": 1825,
+   "high": 9572,
+   "mean": 5476
+  },
+  {
+   "creator_id": "618d04a27564f55f845e62433e4db1b56af1c2c3a32018b69b89d96ddbe5d1d3",
+   "usual": 45494.0,
+   "low": 3759,
+   "mid": 35056,
+   "high": 155712,
+   "mean": 105169
+  },
+  {
+   "creator_id": "61ea318a36e60f5af505c29b82384da830978c0a3a9afb9272d6cf3a07d70308",
+   "usual": 75914.0,
+   "low": 9881,
+   "mid": 52679,
+   "high": 134423,
+   "mean": 158038
+  },
+  {
+   "creator_id": "61f2fb4ac24566d0ca923b686bf731255ebefc5b1d831741cf5108684c2e9e56",
+   "usual": 18939.5,
+   "low": 2570,
+   "mid": 17670,
+   "high": 41190,
+   "mean": 53011
+  },
+  {
+   "creator_id": "61f8455e91bf919989a5615d542d8b6227cdaa2abe6967babf61ff862ffeead1",
+   "usual": 59705.0,
+   "low": 6955,
+   "mid": 39398,
+   "high": 133565,
+   "mean": 118196
+  },
+  {
+   "creator_id": "62098fc3b07a7e685765f8a5bda2f579de2592683ecf68c98345eece514b1e44",
+   "usual": 1571.5,
+   "low": 199,
+   "mid": 473,
+   "high": 2220,
+   "mean": 1421
+  },
+  {
+   "creator_id": "627f638eca448349f844795c7e084848f7eaaa6269c85b0d25c7b2a2fd463f2c",
+   "usual": 3902.0,
+   "low": 115,
+   "mid": 1341,
+   "high": 20188,
+   "mean": 4025
+  },
+  {
+   "creator_id": "6371a8ad71983d42ca2201c5c880ec0e73f4c0c2f42cade33c6cdcc8c8732014",
+   "usual": 8789.5,
+   "low": 2174,
+   "mid": 9274,
+   "high": 33168,
+   "mean": 27823
+  },
+  {
+   "creator_id": "63dc11a9488b1c5ad8f52ceaf349f83aaf1e6304ad404f5445bd7783e52238c1",
+   "usual": 8435.5,
+   "low": 261,
+   "mid": 2953,
+   "high": 36834,
+   "mean": 8861
+  },
+  {
+   "creator_id": "640878fa765d343035e4b60c7dec59fbe4475e89ee4cb65628331014738ddb93",
+   "usual": 18995.0,
+   "low": 6366,
+   "mid": 15014,
+   "high": 185263,
+   "mean": 45045
+  },
+  {
+   "creator_id": "642a4b17a8a6d107570af9883ee29a537639bb208471d2dd59c3e701a4212f66",
+   "usual": 432.0,
+   "low": 12,
+   "mid": 69,
+   "high": 899,
+   "mean": 210
+  },
+  {
+   "creator_id": "64593e5501ba26387d1734f8dff404f71fd66e4e1f70ee9738ff5e94941192e0",
+   "usual": 55646.5,
+   "low": 11328,
+   "mid": 26729,
+   "high": 104452,
+   "mean": 80188
+  },
+  {
+   "creator_id": "64b3ed50f2c3171e85954b245f72c690bdf0eaecb8654cfcfcdedcda80944f08",
+   "usual": 9765.5,
+   "low": 2963,
+   "mid": 11330,
+   "high": 133323,
+   "mean": 33992
+  },
+  {
+   "creator_id": "64b481816de3acdb346e71ce5291e3a9ed2051a0b3041f6cc0b52423ecfbface",
+   "usual": 353.5,
+   "low": 35,
+   "mid": 133,
+   "high": 847,
+   "mean": 402
+  },
+  {
+   "creator_id": "64d9f311900b2415767ce5666aae3b77e8bca100b472f2f2d6c11b33d0abb9b0",
+   "usual": 8638518.0,
+   "low": 495797,
+   "mid": 2349113,
+   "high": 17167858,
+   "mean": 7047341
+  },
+  {
+   "creator_id": "650f17a9d4de6562aef35e48e08695e12058ec6dc5a933824fe9bbb7dbb545a0",
+   "usual": 4958.5,
+   "low": 922,
+   "mid": 1837,
+   "high": 15347,
+   "mean": 5512
+  },
+  {
+   "creator_id": "6530b9b2228d3289bc282f4ca3a8781e54177b50ee4b9c6a861ab6bb330c6368",
+   "usual": 521.5,
+   "low": 64,
+   "mid": 994,
+   "high": 2995,
+   "mean": 2984
+  },
+  {
+   "creator_id": "662138e2a45e416adbcc56336a4f15aeedd55a138eae0a82e56b7f211ef51f60",
+   "usual": 334.0,
+   "low": 53,
+   "mid": 406,
+   "high": 1092,
+   "mean": 1221
+  },
+  {
+   "creator_id": "668933aa13b47e0d7c9271d6cf3706b7381590eb78b32bf2c099fb2e5ba70806",
+   "usual": 343.0,
+   "low": 118,
+   "mid": 386,
+   "high": 2205,
+   "mean": 1159
+  },
+  {
+   "creator_id": "66d0a78b04a3f7518d22760536e455fae80b65658c7144ae7cc4a1dd944c2ca2",
+   "usual": 59248.0,
+   "low": 6763,
+   "mid": 22028,
+   "high": 89029,
+   "mean": 66086
+  },
+  {
+   "creator_id": "66e8b763f2b1b55eddc8c4d47c4e81bff44d35aaa2f6764ba91bad63196f11dc",
+   "usual": 1764.0,
+   "low": 199,
+   "mid": 983,
+   "high": 2817,
+   "mean": 2951
+  },
+  {
+   "creator_id": "66f0719cc8007dcdb90b0127fb6566c0013e97d084bfb07b9ee94e807d62ad8c",
+   "usual": 656.5,
+   "low": 39,
+   "mid": 150,
+   "high": 1186,
+   "mean": 453
+  },
+  {
+   "creator_id": "68557ff6b0a3b179655d13bfeafafebcd52df8535594b02c8e408bbfb0d7c3dd",
+   "usual": 3201.5,
+   "low": 610,
+   "mid": 2507,
+   "high": 6170,
+   "mean": 7524
+  },
+  {
+   "creator_id": "6931f93ff8033bfc9cac2d09ef7c83c80919cae5fbae3c45c3ee030239815439",
+   "usual": 624755.0,
+   "low": 12218,
+   "mid": 47648,
+   "high": 1030720,
+   "mean": 142945
+  },
+  {
+   "creator_id": "6962552f6d540bd39638c9bef47530b683200690404812ba2c5b7823e9f4842b",
+   "usual": 2002.0,
+   "low": 285,
+   "mid": 1336,
+   "high": 3127,
+   "mean": 4010
+  },
+  {
+   "creator_id": "69c69a254fb99c81b9d670faebc807ee86126137436e40f74e1ddb591db737ca",
+   "usual": 127.0,
+   "low": 1,
+   "mid": 87,
+   "high": 623,
+   "mean": 262
+  },
+  {
+   "creator_id": "6a38b49b7cb45a85293e9399d70bed1184d2a4838268e342e7793c7b5097ace8",
+   "usual": 403.0,
+   "low": 5,
+   "mid": 82,
+   "high": 776,
+   "mean": 247
+  },
+  {
+   "creator_id": "6a6095f81e66e37712b13d8c932e5e6da14f7d001105b23812506ed834a02ede",
+   "usual": 3107.0,
+   "low": 553,
+   "mid": 1996,
+   "high": 9460,
+   "mean": 5990
+  },
+  {
+   "creator_id": "6a8d060e5d87493539ba40a80aa2467abb87b642327eadf15cc1177945e3e62d",
+   "usual": 1388.5,
+   "low": 114,
+   "mid": 1331,
+   "high": 8402,
+   "mean": 3996
+  },
+  {
+   "creator_id": "6d1856b962e4e4d63fde7e24bf212d46efaf2ae240570c505e1642650ff23618",
+   "usual": 4123013.5,
+   "low": 466124,
+   "mid": 2437756,
+   "high": 7702714,
+   "mean": 7313270
+  },
+  {
+   "creator_id": "6d60bbe11452e2ede79e4a86ee75775ad21c7082aa1552a112a35ccf84387f69",
+   "usual": 246.0,
+   "low": 36,
+   "mid": 295,
+   "high": 1787,
+   "mean": 886
+  },
+  {
+   "creator_id": "6d7fb0352229a46853b14793cbc0fa46cee235d924550ab4c87d29cc0b8f36eb",
+   "usual": 57819.5,
+   "low": 5882,
+   "mid": 29453,
+   "high": 118292,
+   "mean": 88360
+  },
+  {
+   "creator_id": "6e81481ff9d297f9f92d057d4ee1588a56fc2254bcdc24b29a0079b5abd879be",
+   "usual": 53.5,
+   "low": 1,
+   "mid": 23,
+   "high": 228,
+   "mean": 71
+  },
+  {
+   "creator_id": "6ebebe371156fd47eb8350d8cabbd6b89d1146ae6cf6ef4b426077d1dd72b279",
+   "usual": 143.5,
+   "low": 6,
+   "mid": 74,
+   "high": 1020,
+   "mean": 224
+  },
+  {
+   "creator_id": "6f0972ed8dd1c36762c226b20166e176e876c2756bd542cab836a9271a760810",
+   "usual": 20.5,
+   "low": 2,
+   "mid": 33,
+   "high": 351,
+   "mean": 102
+  },
+  {
+   "creator_id": "6f64cf082f3ef409bc077cf719679e3c95d39e621defc45fa69a3e3e0c255cd6",
+   "usual": 2711.5,
+   "low": 333,
+   "mid": 2441,
+   "high": 7824,
+   "mean": 7325
+  },
+  {
+   "creator_id": "6fc7c4f91edfdf30ab31e11d2a45d6af205b190f3a3f7762f89fffb94ef6d6bc",
+   "usual": 28001.0,
+   "low": 2039,
+   "mid": 29650,
+   "high": 123146,
+   "mean": 88953
+  },
+  {
+   "creator_id": "7025708ba2a156a4e994345925484be95917318b0411203f9977c28496265380",
+   "usual": 786.5,
+   "low": 100,
+   "mid": 655,
+   "high": 2162,
+   "mean": 1967
+  },
+  {
+   "creator_id": "7044c6a81f11109a9291b76983a16724da989a8d1ec9bb396b4be888e235d729",
+   "usual": 13374.0,
+   "low": 2791,
+   "mid": 13213,
+   "high": 36374,
+   "mean": 39640
+  },
+  {
+   "creator_id": "704879317e0ebc611b087ff4d3b99327d0f5e307633af161037eb31d2bb83147",
+   "usual": 1606.0,
+   "low": 152,
+   "mid": 738,
+   "high": 4524,
+   "mean": 2216
+  },
+  {
+   "creator_id": "704e31c501843f3959ea4ce0ac9799709c3e5f078627443fb43000ef1d16fda8",
+   "usual": 10453.0,
+   "low": 765,
+   "mid": 6450,
+   "high": 31842,
+   "mean": 19351
+  },
+  {
+   "creator_id": "705f274961474cd5000bd0000c1b4b0eef95ed95c8e56996b4363a9e53d3e6e5",
+   "usual": 13674.0,
+   "low": 1385,
+   "mid": 4932,
+   "high": 21182,
+   "mean": 14799
+  },
+  {
+   "creator_id": "70a2a36a137d0daeb5cca2625e36dceffa6e94f59fcb91defdfbb466588ee564",
+   "usual": 25044.0,
+   "low": 3354,
+   "mid": 16782,
+   "high": 89094,
+   "mean": 50348
+  },
+  {
+   "creator_id": "70abceeec26311dac2dcfe95a7774dae20e42ffab777b3c1c267ae56b94edcb6",
+   "usual": 578.5,
+   "low": 73,
+   "mid": 212,
+   "high": 1357,
+   "mean": 639
+  },
+  {
+   "creator_id": "70ee674bcb9b4f92783638e2ad29a1a6ae33fb2ceaaf6249df465b93d0c46d17",
+   "usual": 568.0,
+   "low": 65,
+   "mid": 407,
+   "high": 1153,
+   "mean": 1224
+  },
+  {
+   "creator_id": "71434239ede257cc254229f429c9d026886cb9c17f9511717f48223edc87c451",
+   "usual": 1678.5,
+   "low": 184,
+   "mid": 969,
+   "high": 3953,
+   "mean": 2909
+  },
+  {
+   "creator_id": "715dacc5380b53ed4251d6fc1ac41d16d35079cf6f330f21dcae975fcf4702a6",
+   "usual": 12281.5,
+   "low": 1765,
+   "mid": 15101,
+   "high": 65456,
+   "mean": 45305
+  },
+  {
+   "creator_id": "71ecbde36a2a85eee2ee0902b2d161ae7c54822cb49b7237b8a3a608d87c075e",
+   "usual": 33675.0,
+   "low": 582,
+   "mid": 7018,
+   "high": 94552,
+   "mean": 21056
+  },
+  {
+   "creator_id": "720055b7bd6ee81ccafe2edf1f72f7d52c44de56c260aa18e8d3f5fde4a84830",
+   "usual": 2164.5,
+   "low": 615,
+   "mid": 2098,
+   "high": 10373,
+   "mean": 6296
+  },
+  {
+   "creator_id": "72773720e7505d6d219a69d5b6929882cd5330faee50b16f9bb31b3d1d1e48a8",
+   "usual": 2.0,
+   "low": 0,
+   "mid": 2,
+   "high": 79,
+   "mean": 9
+  },
+  {
+   "creator_id": "727ad47bb2c45eead6f5cdbab6b967d420dd50865ba0e6411d1f6c1b4e1a207c",
+   "usual": 146645.5,
+   "low": 20374,
+   "mid": 84616,
+   "high": 913737,
+   "mean": 253849
+  },
+  {
+   "creator_id": "72e3d96c58a6dccfbcec84b39d13ba74eb0381ff035b07384f73a2a3171845ca",
+   "usual": 54.5,
+   "low": 1,
+   "mid": 58,
+   "high": 582,
+   "mean": 175
+  },
+  {
+   "creator_id": "73d1457ef96da89ae190125435b0b7a0cebff66e22158f25f2b29825d0357da5",
+   "usual": 6863.0,
+   "low": 1001,
+   "mid": 3222,
+   "high": 13787,
+   "mean": 9667
+  },
+  {
+   "creator_id": "741a53b83f9cde3da1108e1e4b34835374201bcdaae46ee7a2300077befe891f",
+   "usual": 582.5,
+   "low": 48,
+   "mid": 192,
+   "high": 1103,
+   "mean": 577
+  },
+  {
+   "creator_id": "74afb995891af662bf16c1f214f2756add4c9aef902f27425571964f26b54bd8",
+   "usual": 1187.0,
+   "low": 298,
+   "mid": 682,
+   "high": 8750,
+   "mean": 2047
+  },
+  {
+   "creator_id": "74de228d6511edd75623187d1e1390150fbc933daaa64dca7730a36138e6122e",
+   "usual": 911.5,
+   "low": 9,
+   "mid": 79,
+   "high": 10505,
+   "mean": 240
+  },
+  {
+   "creator_id": "74e9b9bbe91efdf889ea0437b5e7e2639ac92393c219b468fc8699924a619dc7",
+   "usual": 598.5,
+   "low": 165,
+   "mid": 616,
+   "high": 4875,
+   "mean": 1851
+  },
+  {
+   "creator_id": "75afec7c19bf680f8aa1087d6f2b9ffadc6f0d9899e4ff8ec9695a0ce5325c0a",
+   "usual": 8036.5,
+   "low": 1540,
+   "mid": 9115,
+   "high": 50291,
+   "mean": 27347
+  },
+  {
+   "creator_id": "764d5c601b46f67677986543619302cb46c19cd0d2a6070b1976fbfe1b417321",
+   "usual": 2636.0,
+   "low": 722,
+   "mid": 2603,
+   "high": 5327,
+   "mean": 7812
+  },
+  {
+   "creator_id": "764e66b390d1def567b1bb73ed122a5ee34be014b80a956a326923f0809ede1f",
+   "usual": 590.5,
+   "low": 28,
+   "mid": 110,
+   "high": 1067,
+   "mean": 333
+  },
+  {
+   "creator_id": "76afd624da6158c3e82981f56f2c8d1ea1f1d574c1abd287a92a1feab1d99f50",
+   "usual": 112.5,
+   "low": 35,
+   "mid": 117,
+   "high": 692,
+   "mean": 352
+  },
+  {
+   "creator_id": "7714d8d08b435460d9d7dd5ed9b31814f50e60c762500713641d6960777da1b0",
+   "usual": 226.0,
+   "low": 1,
+   "mid": 82,
+   "high": 1371,
+   "mean": 248
+  },
+  {
+   "creator_id": "777894b39d6d0c5da2e537be346d1fd00e795274d943fa8f837a3204edf5d34c",
+   "usual": 1349.5,
+   "low": 185,
+   "mid": 1674,
+   "high": 5760,
+   "mean": 5024
+  },
+  {
+   "creator_id": "77e4a2ad93497126a3174d810e49b616146c9a54b39cfabd076990aa73a58a1f",
+   "usual": 10631.0,
+   "low": 1136,
+   "mid": 12757,
+   "high": 52182,
+   "mean": 38273
+  },
+  {
+   "creator_id": "77edf64a8ffa7c37110181458014587ee15a24bebc2716d57ee0a4127aa631fc",
+   "usual": 1603.5,
+   "low": 312,
+   "mid": 730,
+   "high": 3571,
+   "mean": 2192
+  },
+  {
+   "creator_id": "78780a8dfeee08ce2a34d2b91e368a44c99882ac6d936babc46f89680a53837e",
+   "usual": 5863328.0,
+   "low": 115890,
+   "mid": 1448372,
+   "high": 12472819,
+   "mean": 4345117
+  },
+  {
+   "creator_id": "7887c3ddeeb61e0042e9bd06f53af3366423004cb148076e1faebdddb107836d",
+   "usual": 36354.5,
+   "low": 5934,
+   "mid": 38207,
+   "high": 160166,
+   "mean": 114622
+  },
+  {
+   "creator_id": "78aadf550c3bf8280cf5ea3beb6d3eab139e24b7f4cb41676c1c68344f36995c",
+   "usual": 66544.5,
+   "low": 17223,
+   "mid": 77707,
+   "high": 386465,
+   "mean": 233123
+  },
+  {
+   "creator_id": "79394c3911cb243d00cb97ac4cb749ee1cbc110a3bba70493c0abe183729810c",
+   "usual": 63642.0,
+   "low": 9040,
+   "mid": 127900,
+   "high": 673984,
+   "mean": 383701
+  },
+  {
+   "creator_id": "7995155c249f292038c6eba1e57c43a4148c29110cb91018763c6f8f0c7b0f91",
+   "usual": 17055.5,
+   "low": 2189,
+   "mid": 7104,
+   "high": 30054,
+   "mean": 21314
+  },
+  {
+   "creator_id": "79c1d20c8b96828a17f3249f1c8f9f9782256c3df1d8d14cf272c02b02d87c46",
+   "usual": 14.5,
+   "low": 0,
+   "mid": 14,
+   "high": 485,
+   "mean": 44
+  },
+  {
+   "creator_id": "79eb1588a631cbea89052df079015c0c4a3b3c42b07cf60ece81837109fd3a09",
+   "usual": 45.0,
+   "low": 5,
+   "mid": 121,
+   "high": 835,
+   "mean": 366
+  },
+  {
+   "creator_id": "7a3364ab519ea4d3dfac076519c588b8ca0631445c4b68576bdda76e8c6eef4e",
+   "usual": 1009.5,
+   "low": 235,
+   "mid": 1152,
+   "high": 2960,
+   "mean": 3457
+  },
+  {
+   "creator_id": "7a68a113d653be13cf98b0a241a95461f3d8438b85451e522dc3cc70ca090f3c",
+   "usual": 902.5,
+   "low": 109,
+   "mid": 437,
+   "high": 1895,
+   "mean": 1313
+  },
+  {
+   "creator_id": "7a7c4127c73669388e05caab77e8b65386cecc9695703df28d777e9549d147a7",
+   "usual": 305.5,
+   "low": 108,
+   "mid": 362,
+   "high": 2004,
+   "mean": 1089
+  },
+  {
+   "creator_id": "7b3e1e97c2bda034fe873a814f46da85a7698a2f984ad8f98a15099987b5ff1b",
+   "usual": 3497.0,
+   "low": 1102,
+   "mid": 2931,
+   "high": 17864,
+   "mean": 8794
+  },
+  {
+   "creator_id": "7b5ca612a2c49d5ca6ff5ca008333ba1b509f777e7b036248a9b7f64ee776e02",
+   "usual": 240.5,
+   "low": 5,
+   "mid": 85,
+   "high": 1359,
+   "mean": 257
+  },
+  {
+   "creator_id": "7bac999649c717e8cb44e175fb1a193ed6c668dde0b9631a640f9ccd39c8314b",
+   "usual": 429897.5,
+   "low": 34117,
+   "mid": 279477,
+   "high": 1926213,
+   "mean": 838433
+  },
+  {
+   "creator_id": "7caec69690a8e33d8c2ab2f7dcfae52d1e3174af4343e7547c5dda08649819e6",
+   "usual": 232820.5,
+   "low": 45643,
+   "mid": 190224,
+   "high": 1093118,
+   "mean": 570673
+  },
+  {
+   "creator_id": "7d3552451e8a875669abf7e424c2fc3c366e91f1ff949a5a38bc7bc9d3322f8a",
+   "usual": 80645.0,
+   "low": 7803,
+   "mid": 29358,
+   "high": 127050,
+   "mean": 88076
+  },
+  {
+   "creator_id": "7d873ed660086e2de51c9555322d475fba39edbf6a25307f43c8c602b0f41a02",
+   "usual": 25318.5,
+   "low": 2005,
+   "mid": 3363,
+   "high": 40613,
+   "mean": 10090
+  },
+  {
+   "creator_id": "7da1147a10ee4acbc1aaf7b34922605480fcd1f2dd6318ad2e6b832c89d00ce2",
+   "usual": 18.5,
+   "low": 2,
+   "mid": 20,
+   "high": 639,
+   "mean": 61
+  },
+  {
+   "creator_id": "7dec98bebd7ff0edadc3c315c2ddeeb3abe36de1f377242844d92440fe252074",
+   "usual": 2136.0,
+   "low": 269,
+   "mid": 1949,
+   "high": 10592,
+   "mean": 5850
+  },
+  {
+   "creator_id": "7df7869864fe8373b217e1c41840fb6df87bc9fe34d9493325f5af99747077c5",
+   "usual": 850.0,
+   "low": 20,
+   "mid": 317,
+   "high": 3757,
+   "mean": 952
+  },
+  {
+   "creator_id": "7e57130f18933273be897c4ad58d00e0b66260752f1bca8cb9cda03ef4a93ecb",
+   "usual": 719.0,
+   "low": 137,
+   "mid": 855,
+   "high": 2506,
+   "mean": 2566
+  },
+  {
+   "creator_id": "7f05909ca875d16583f01e7c358780ae955c71c088d43d4efae0d96543acc60b",
+   "usual": 39315.0,
+   "low": 6554,
+   "mid": 29370,
+   "high": 111876,
+   "mean": 88111
+  },
+  {
+   "creator_id": "7f4701364857eddbc51cace5da8738dba7dd7c7da9a0be5bd2873a116287212c",
+   "usual": 89785.5,
+   "low": 13789,
+   "mid": 44911,
+   "high": 279467,
+   "mean": 134734
+  },
+  {
+   "creator_id": "7f774f178d14e979bf52fe40df43c8b5a847630e2a745a2e8c955e2fa5eac87f",
+   "usual": 4364.5,
+   "low": 642,
+   "mid": 2830,
+   "high": 10011,
+   "mean": 8491
+  },
+  {
+   "creator_id": "80511ba4034a365d88741411c28944a2474346a6e2de385a2c1a1dca77de883e",
+   "usual": 2864.0,
+   "low": 486,
+   "mid": 1417,
+   "high": 5449,
+   "mean": 4253
+  },
+  {
+   "creator_id": "809d8e32215fbb7596cc858cfc65e7a40aa49931f9dd863e85899e1f001b02fb",
+   "usual": 1124.5,
+   "low": 20,
+   "mid": 195,
+   "high": 1882,
+   "mean": 587
+  },
+  {
+   "creator_id": "80fec940d45c90f1d63502d6d72803ce4af5fc3ee43ea44212487e4bffcb9aa4",
+   "usual": 7663.0,
+   "low": 671,
+   "mid": 2997,
+   "high": 17670,
+   "mean": 8993
+  },
+  {
+   "creator_id": "81520e5de3f4d151d58af84eec2b009e11597ae0b5eb6b5f529d500de2442890",
+   "usual": 5594.5,
+   "low": 543,
+   "mid": 1994,
+   "high": 16403,
+   "mean": 5983
+  },
+  {
+   "creator_id": "8172614d792e0c7987367888fa279dc3df70828e1d9b92f46362170d70bc8769",
+   "usual": 273.0,
+   "low": 69,
+   "mid": 352,
+   "high": 1522,
+   "mean": 1057
+  },
+  {
+   "creator_id": "8179d61b4db22f03061b84ca4698d8c663410790f860a106929e4e6864b144e4",
+   "usual": 74.0,
+   "low": 14,
+   "mid": 34,
+   "high": 255,
+   "mean": 105
+  },
+  {
+   "creator_id": "81948106b07c0bffd0fb4e0cb9464ca8d6d19ce48bfee4c9c8b8c4de59411849",
+   "usual": 3602.5,
+   "low": 639,
+   "mid": 1658,
+   "high": 9616,
+   "mean": 4977
+  },
+  {
+   "creator_id": "81b512a4c243c4304a0be4539545dd8995c99a46c54f96db624d3b240d3ef616",
+   "usual": 1482.5,
+   "low": 345,
+   "mid": 1554,
+   "high": 4987,
+   "mean": 4664
+  },
+  {
+   "creator_id": "8248e0cef4e32c13388ca8307164196b478ca2249d3612995a8f245526417257",
+   "usual": 670.0,
+   "low": 41,
+   "mid": 443,
+   "high": 3521,
+   "mean": 1331
+  },
+  {
+   "creator_id": "82b7ebf7aa59001fef56a50d69d3ba394f43d7c243c5b7335f226a73651ee756",
+   "usual": 5399.5,
+   "low": 222,
+   "mid": 1887,
+   "high": 23816,
+   "mean": 5664
+  },
+  {
+   "creator_id": "82e8ae04b6649bd5bba977c0a97c3b7a1b7dfc06cf476a8f01e16d097331bd15",
+   "usual": 3085.5,
+   "low": 538,
+   "mid": 2643,
+   "high": 5296,
+   "mean": 7931
+  },
+  {
+   "creator_id": "82fbdbf35611a7d75e4ceb46304266826db79c79d782a79a40b86e5f857ffaad",
+   "usual": 59992.5,
+   "low": 6861,
+   "mid": 69734,
+   "high": 997775,
+   "mean": 209204
+  },
+  {
+   "creator_id": "8307263db8eadd6b3dba64689dc062705870a2f71bb01785883a0a65367b65fb",
+   "usual": 240.5,
+   "low": 99,
+   "mid": 355,
+   "high": 2112,
+   "mean": 1066
+  },
+  {
+   "creator_id": "835b0a56313ddea72a589e02a066776e5487d77e7abf74f8fbf4c2913b16136f",
+   "usual": 276.5,
+   "low": 82,
+   "mid": 262,
+   "high": 1174,
+   "mean": 788
+  },
+  {
+   "creator_id": "83620a6ca148ec6466c21353021381c68a552cfb8896eb751bc815d302a56fc1",
+   "usual": 559.0,
+   "low": 56,
+   "mid": 995,
+   "high": 2790,
+   "mean": 2986
+  },
+  {
+   "creator_id": "8385fff41c21691da6c183b5fac0b1545f3ef5cc5ccd5322ee3667ec999f9345",
+   "usual": 38318.5,
+   "low": 6251,
+   "mid": 36507,
+   "high": 104381,
+   "mean": 109524
+  },
+  {
+   "creator_id": "84645ec83e7e14dccae32f633e5277ef3bc582f92da4fe4b727ccbc4c8871044",
+   "usual": 4251016.0,
+   "low": 536460,
+   "mid": 2800520,
+   "high": 9877628,
+   "mean": 8401563
+  },
+  {
+   "creator_id": "8527d91947652946d4b7338cf4c4ef090649c4539de3cfe0b9be2d1f164f78ff",
+   "usual": 483.5,
+   "low": 82,
+   "mid": 427,
+   "high": 2315,
+   "mean": 1283
+  },
+  {
+   "creator_id": "855b462dfaadf4306fe8d8af4610a84b227ab107307d021d09cf2e05bae3d66a",
+   "usual": 29.0,
+   "low": 4,
+   "mid": 32,
+   "high": 155,
+   "mean": 98
+  },
+  {
+   "creator_id": "859d3c6ad8c023c5db89e3fbb8e8a186b810a7a4dbfc92c209fe1b6e816de818",
+   "usual": 14966.0,
+   "low": 1485,
+   "mid": 12484,
+   "high": 29217,
+   "mean": 37455
+  },
+  {
+   "creator_id": "85a57a9195a4af00568d212d6978514787837a6b3bce74c842a4ca530cf6b7ae",
+   "usual": 25572.0,
+   "low": 2259,
+   "mid": 12787,
+   "high": 67679,
+   "mean": 38364
+  },
+  {
+   "creator_id": "8648dbc216e3eab5137da13a01cd1a1cc0b9764107455a57bf8733db45dccf99",
+   "usual": 281020.5,
+   "low": 44624,
+   "mid": 159731,
+   "high": 652312,
+   "mean": 479194
+  },
+  {
+   "creator_id": "865d629f9ced5e2e9fe155205cfe8805743445eacfb1439c597dc140b31aa8a8",
+   "usual": 17312.5,
+   "low": 1950,
+   "mid": 8974,
+   "high": 34630,
+   "mean": 26924
+  },
+  {
+   "creator_id": "866aa20884a6fe8e44b1d48eb692992a3daac6bd8d0435fd1dba080841a26757",
+   "usual": 127.5,
+   "low": 24,
+   "mid": 131,
+   "high": 1173,
+   "mean": 396
+  },
+  {
+   "creator_id": "86916ad24a2e31ea339bff17fd87005d4f7e88410b366ad717daec6ce35df31e",
+   "usual": 657441.5,
+   "low": 12349,
+   "mid": 116160,
+   "high": 1423561,
+   "mean": 348481
+  },
+  {
+   "creator_id": "87527d4666aec9512acfe9f8c8bdd7a768e4e0c10c002fca6672dae3dfb74de8",
+   "usual": 1226.0,
+   "low": 80,
+   "mid": 327,
+   "high": 1656,
+   "mean": 982
+  },
+  {
+   "creator_id": "875e6456e8360a4bf0b2d64e1474371f0007bfeafc8e2412d861fecec42dbce4",
+   "usual": 17586.0,
+   "low": 2817,
+   "mid": 4246,
+   "high": 29004,
+   "mean": 12739
+  },
+  {
+   "creator_id": "875f47231088d14a15dd18950862fa756f9c7b5af00cb95669b8bea0da719709",
+   "usual": 3978.0,
+   "low": 1511,
+   "mid": 2902,
+   "high": 34792,
+   "mean": 8709
+  },
+  {
+   "creator_id": "8770301eb3cf6de585e3a183587201ce05c29b535b54654dc1044af95458ea4b",
+   "usual": 114.5,
+   "low": 7,
+   "mid": 32,
+   "high": 361,
+   "mean": 99
+  },
+  {
+   "creator_id": "8798ad59a46e0b4a44bec9ccb0cef6893a1140e8312a669c6f45232dc354e59c",
+   "usual": 1673.5,
+   "low": 118,
+   "mid": 542,
+   "high": 1985,
+   "mean": 1628
+  },
+  {
+   "creator_id": "87d5e7584855a0a395bb3c623dbb6dec3c1ca5d2bb25f8b654e4219f38063eb5",
+   "usual": 2871.5,
+   "low": 594,
+   "mid": 2155,
+   "high": 3795,
+   "mean": 6467
+  },
+  {
+   "creator_id": "880ce42f4ffb1028ad02d6b371e7eea3e6aefc26d219d2a293ecf7fce8765a27",
+   "usual": 593757.0,
+   "low": 9846,
+   "mid": 95842,
+   "high": 1873534,
+   "mean": 287527
+  },
+  {
+   "creator_id": "881313c1fb85e1d52a643a5343b0109bc0b21f34ab9fe6fdb4b62d06de23a864",
+   "usual": 101369.5,
+   "low": 4011,
+   "mid": 27569,
+   "high": 230490,
+   "mean": 82709
+  },
+  {
+   "creator_id": "8823efeaa4b7e639ad474df5e58555a03131e349e852d3abf61fec9ae15dd218",
+   "usual": 16477.5,
+   "low": 2874,
+   "mid": 16886,
+   "high": 45930,
+   "mean": 50661
+  },
+  {
+   "creator_id": "8911374653e2224f82c52f82981bc2091cb9c2ba239718a1a9de47c72e375b84",
+   "usual": 46738.5,
+   "low": 5588,
+   "mid": 38973,
+   "high": 94068,
+   "mean": 116922
+  },
+  {
+   "creator_id": "8921647e734f92f92f4001a1fa79ebc32fe1b84e7703797b0986cb9103cefed4",
+   "usual": 54491.0,
+   "low": 3802,
+   "mid": 35561,
+   "high": 159405,
+   "mean": 106685
+  },
+  {
+   "creator_id": "8922273f31d93f87238e43ee5bb4cffa790d84bfc4d6bfaa57454cfd75da29f5",
+   "usual": 493.0,
+   "low": 79,
+   "mid": 502,
+   "high": 1199,
+   "mean": 1507
+  },
+  {
+   "creator_id": "89e89838b3660ffbb1e3d319f8feee64812c9f3382fc2448f1f7b488db91f9fc",
+   "usual": 172.0,
+   "low": 5,
+   "mid": 77,
+   "high": 1232,
+   "mean": 234
+  },
+  {
+   "creator_id": "8a464c02573630a5c6a7d74d269e6506c7c9ceacb621e182404dccf38792ab08",
+   "usual": 3095.0,
+   "low": 52,
+   "mid": 643,
+   "high": 12342,
+   "mean": 1932
+  },
+  {
+   "creator_id": "8a8557be93ca265c18ea24ff8d87f5f5063a9c1630a60e5af9dbfe3f8bbf3ae4",
+   "usual": 1058.5,
+   "low": 408,
+   "mid": 1502,
+   "high": 9268,
+   "mean": 4507
+  },
+  {
+   "creator_id": "8a89c6bd577dad8ea44d23d9f208d46c6b199ab564bef18092acd9168457790b",
+   "usual": 1078.5,
+   "low": 87,
+   "mid": 256,
+   "high": 1364,
+   "mean": 771
+  },
+  {
+   "creator_id": "8aa028bd83e291c0e5687a6bdb7bc1ffcd9742d7be77d978676a3be056fcced5",
+   "usual": 8548.5,
+   "low": 1314,
+   "mid": 3293,
+   "high": 14090,
+   "mean": 9882
+  },
+  {
+   "creator_id": "8ab17e8ed8e37a2421d75383ba4a687fd578830f0a4d7674113b7525bfd6217a",
+   "usual": 121622.5,
+   "low": 3218,
+   "mid": 30778,
+   "high": 285237,
+   "mean": 92335
+  },
+  {
+   "creator_id": "8aef579f3891bd15f708557980878d577baba645f2a2c2c3bdc885a7551497c3",
+   "usual": 10877.0,
+   "low": 1178,
+   "mid": 6976,
+   "high": 34829,
+   "mean": 20929
+  },
+  {
+   "creator_id": "8bd8f7f811ef3071bbee58b98b47745e44ed5755e613f1bbd09997f7a46b6572",
+   "usual": 12801.0,
+   "low": 1913,
+   "mid": 6327,
+   "high": 79601,
+   "mean": 18982
+  },
+  {
+   "creator_id": "8c00f53ecfb22184200902fcbdcbe1d8c538c78e2e8dc489c1e737b0be13201e",
+   "usual": 11052.5,
+   "low": 2236,
+   "mid": 12312,
+   "high": 54401,
+   "mean": 36939
+  },
+  {
+   "creator_id": "8c682c74125d64b06ac3e863ef90a65019f2d07e9ff1071136270f9cf4f4765e",
+   "usual": 2361.5,
+   "low": 500,
+   "mid": 2638,
+   "high": 5397,
+   "mean": 7915
+  },
+  {
+   "creator_id": "8c9f07c3d8dd59e1a41d37d7f20221c7344980fc3c105d5ac59c9caa74e1fb00",
+   "usual": 29616.5,
+   "low": 1378,
+   "mid": 19210,
+   "high": 132530,
+   "mean": 57633
+  },
+  {
+   "creator_id": "8cfdae3fb9e8c0b4a89270eaa2307a724d16ee45cc64b637429010b18f313353",
+   "usual": 594009.0,
+   "low": 54949,
+   "mid": 282584,
+   "high": 2069538,
+   "mean": 847753
+  },
+  {
+   "creator_id": "8e0b15ae798333596d3c1d577fc9ed8a41630672c45b8e8af69ee6b30dbe73a9",
+   "usual": 49521.0,
+   "low": 5317,
+   "mid": 36981,
+   "high": 109163,
+   "mean": 110945
+  },
+  {
+   "creator_id": "8ed447c77f08bdb274952720440ff9b70468ee82675f4b896285388d54a7c36f",
+   "usual": 981641.0,
+   "low": 16544,
+   "mid": 324347,
+   "high": 2936541,
+   "mean": 973043
+  },
+  {
+   "creator_id": "8f81ebc7276c69d6902b46eaab9413fd5b22e4d4eadcd14a8b0902b17a738e59",
+   "usual": 10001.0,
+   "low": 1763,
+   "mid": 9028,
+   "high": 33454,
+   "mean": 27086
+  },
+  {
+   "creator_id": "8f95e4f6fa2b2223f860d209728139a78af7dc22c3ec23141b3a2908808bc4e8",
+   "usual": 17306.0,
+   "low": 321,
+   "mid": 8742,
+   "high": 120914,
+   "mean": 26227
+  },
+  {
+   "creator_id": "90012d7871e68ffc2eb63f116fc8d08829e90ac93d9a938c405aec4c039ed680",
+   "usual": 7023.5,
+   "low": 281,
+   "mid": 3782,
+   "high": 25961,
+   "mean": 11347
+  },
+  {
+   "creator_id": "9006113acbc530c69dc55c4fdfb31c051fafdd79d31cc63ee5ca2ed16354f81a",
+   "usual": 869294.5,
+   "low": 108049,
+   "mid": 422462,
+   "high": 1758284,
+   "mean": 1267388
+  },
+  {
+   "creator_id": "908edc7ee45a52b014d256b87d561da5a8ef976a0d7ce884d874f65d64424aa4",
+   "usual": 1783.5,
+   "low": 287,
+   "mid": 1651,
+   "high": 6367,
+   "mean": 4956
+  },
+  {
+   "creator_id": "91275f141fbcab0a21aecb58ce05d41709dcde8bcc4cbd22c26190b243ef6a22",
+   "usual": 28121.0,
+   "low": 6377,
+   "mid": 22159,
+   "high": 58058,
+   "mean": 66479
+  },
+  {
+   "creator_id": "918b7071090b554536c4cdda6cbb7a1c64daa27492b1deaf4827277223613ca1",
+   "usual": 2733116.5,
+   "low": 378097,
+   "mid": 2219390,
+   "high": 6689954,
+   "mean": 6658173
+  },
+  {
+   "creator_id": "92170d90fed8999ffa04b7006b00d0e3d9baa804984c44244185c5c6eaa55e5f",
+   "usual": 521.5,
+   "low": 19,
+   "mid": 335,
+   "high": 1592,
+   "mean": 1008
+  },
+  {
+   "creator_id": "92607ed808cf5a85aaff032c55f579121372afa5e0551f55207e03cf37b9a058",
+   "usual": 171.0,
+   "low": 3,
+   "mid": 85,
+   "high": 776,
+   "mean": 258
+  },
+  {
+   "creator_id": "92b304f76fb7b5179838d673380989611ae8d498370df53ef1de33244d89bc8c",
+   "usual": 7521.0,
+   "low": 1192,
+   "mid": 6112,
+   "high": 31190,
+   "mean": 18337
+  },
+  {
+   "creator_id": "92c32e89255ce4cabd6409e089ae44ddcef98bf2f7e5703accb5078fad142f25",
+   "usual": 43173.0,
+   "low": 1418,
+   "mid": 22769,
+   "high": 165977,
+   "mean": 68310
+  },
+  {
+   "creator_id": "92f81b80ec168a868fccefe48831089536ead86885ba12dc961581ca8b6c2ec0",
+   "usual": 48405.0,
+   "low": 1407,
+   "mid": 21876,
+   "high": 195742,
+   "mean": 65629
+  },
+  {
+   "creator_id": "93124ee37d6e666665ee411467a56081e1f18ef8e7268aa00869014164d8b3ca",
+   "usual": 368.0,
+   "low": 29,
+   "mid": 210,
+   "high": 841,
+   "mean": 633
+  },
+  {
+   "creator_id": "935ede3baebbc68fd10eef3d948a7b89a80079489b92446db8d8c9039a0728cd",
+   "usual": 3779.5,
+   "low": 188,
+   "mid": 3804,
+   "high": 44680,
+   "mean": 11414
+  },
+  {
+   "creator_id": "94265549c426b00d097231e4428db0cc633877075af454949b00c350fe97b1d7",
+   "usual": 186205.5,
+   "low": 28029,
+   "mid": 83374,
+   "high": 323399,
+   "mean": 250123
+  },
+  {
+   "creator_id": "951b19b57812cf580077efb8cf696a3448d0d79be4e83c095893733dbfcd8c8f",
+   "usual": 40301.5,
+   "low": 2291,
+   "mid": 22349,
+   "high": 126648,
+   "mean": 67050
+  },
+  {
+   "creator_id": "958169aee9058b93d624d6bb94c9c4769275bfeda26a1926d9ed077d3b2705e2",
+   "usual": 885.5,
+   "low": 184,
+   "mid": 1019,
+   "high": 3024,
+   "mean": 3059
+  },
+  {
+   "creator_id": "958542570f8deda03779d0d06924d2aad44a932272d2ef261fbe69f3cbb43c73",
+   "usual": 63552.5,
+   "low": 6567,
+   "mid": 38291,
+   "high": 161157,
+   "mean": 114874
+  },
+  {
+   "creator_id": "95f6b86bddf3378e229d0a8cab5f48b1623137a28e2418551d64443233fdb36c",
+   "usual": 866525.0,
+   "low": 30693,
+   "mid": 329293,
+   "high": 2055529,
+   "mean": 987880
+  },
+  {
+   "creator_id": "965e60da38f7fd01a33c379344efd46485a229f0f4577240c307ee29705b5234",
+   "usual": 5.5,
+   "low": 1,
+   "mid": 7,
+   "high": 78,
+   "mean": 24
+  },
+  {
+   "creator_id": "97000de1424983804df777f4af149e3d9f2aff3685129fc04d324b87e88b37fb",
+   "usual": 135188.0,
+   "low": 44198,
+   "mid": 119075,
+   "high": 684286,
+   "mean": 357227
+  },
+  {
+   "creator_id": "97585cfa4e0ea2f1b3ff7cd7bce3afd6133c71fc6c842ddbb768a2e143cd5bef",
+   "usual": 302.0,
+   "low": 5,
+   "mid": 145,
+   "high": 1726,
+   "mean": 437
+  },
+  {
+   "creator_id": "97a3ce9ca89e7acca71e67a9f21dda938a910ac42c2a10ebc4f46267b3a09535",
+   "usual": 118.0,
+   "low": 3,
+   "mid": 95,
+   "high": 666,
+   "mean": 288
+  },
+  {
+   "creator_id": "98203c8c2e4f3ae8e7680643da0623bd279589d4af9e8443f8a1adb094cacb76",
+   "usual": 42535.0,
+   "low": 6325,
+   "mid": 19862,
+   "high": 83047,
+   "mean": 59589
+  },
+  {
+   "creator_id": "986d4801bad6183e13283d7eecb7df887fd5c2b0246edc0492ce3f629bed33ec",
+   "usual": 1821.0,
+   "low": 230,
+   "mid": 1207,
+   "high": 3875,
+   "mean": 3623
+  },
+  {
+   "creator_id": "989aae74e123a1977f2e43b32b8e02efb707842d598819d408e258761223fa41",
+   "usual": 727.5,
+   "low": 11,
+   "mid": 184,
+   "high": 2837,
+   "mean": 553
+  },
+  {
+   "creator_id": "98a657ed01d00c021c3c602798de8e073d387c7b7f5838fa81161f1816378073",
+   "usual": 98822.0,
+   "low": 8470,
+   "mid": 21777,
+   "high": 188864,
+   "mean": 65333
+  },
+  {
+   "creator_id": "99051f0569d5a6db8833d77a044816c991043a92a4f1951d5514dccc18a9febf",
+   "usual": 6696.0,
+   "low": 632,
+   "mid": 3560,
+   "high": 13810,
+   "mean": 10682
+  },
+  {
+   "creator_id": "99286cab712ddb498cbff91cbbd00f86cb304fe048f83d7914b05627d3eb5937",
+   "usual": 110523.0,
+   "low": 2871,
+   "mid": 24869,
+   "high": 491032,
+   "mean": 74609
+  },
+  {
+   "creator_id": "9956e477fd42d1993626fe78eefb015a9ade9cbb8c65ee91ef960b57946ef7c9",
+   "usual": 488.0,
+   "low": 66,
+   "mid": 784,
+   "high": 1728,
+   "mean": 2355
+  },
+  {
+   "creator_id": "99c5c9a44c34281c3b5810a74270bb14938cc3951de82cc468e10be73b6b1a05",
+   "usual": 68.0,
+   "low": 9,
+   "mid": 68,
+   "high": 372,
+   "mean": 206
+  },
+  {
+   "creator_id": "9a54d88609a52dd1866d89f49f2b30ef1187fcca4f95ab56ecc3ad1ee9ed5120",
+   "usual": 38512.5,
+   "low": 6327,
+   "mid": 37818,
+   "high": 120660,
+   "mean": 113455
+  },
+  {
+   "creator_id": "9a8b990e1b06e9ea2123117035be83a22d91c00d5af8c23086edf05f51e62ecc",
+   "usual": 102.0,
+   "low": 11,
+   "mid": 106,
+   "high": 1121,
+   "mean": 321
+  },
+  {
+   "creator_id": "9a99b03f513eb9759d5e40225cbf393e926bba272471a35bf90f8ddfea28320f",
+   "usual": 742.0,
+   "low": 31,
+   "mid": 211,
+   "high": 3377,
+   "mean": 636
+  },
+  {
+   "creator_id": "9ae37272a66eece2865e843692a9c5ff97b1e67cec94214c30229d3989f36515",
+   "usual": 114179.5,
+   "low": 12096,
+   "mid": 58267,
+   "high": 308509,
+   "mean": 174802
+  },
+  {
+   "creator_id": "9b27d903e5fdd73f39c6d2d36c14a11b292aca64588b3de453a5521c9775094b",
+   "usual": 2782.5,
+   "low": 274,
+   "mid": 2651,
+   "high": 6801,
+   "mean": 7955
+  },
+  {
+   "creator_id": "9b637960419f315469476850d71bd074254815af13e9e577f143bdee208b32fa",
+   "usual": 338.0,
+   "low": 29,
+   "mid": 374,
+   "high": 1644,
+   "mean": 1125
+  },
+  {
+   "creator_id": "9c02033d09e436c564aae320251ef2f5120ca30227cedb4625b8950bb06c6705",
+   "usual": 1317.5,
+   "low": 285,
+   "mid": 1051,
+   "high": 1955,
+   "mean": 3154
+  },
+  {
+   "creator_id": "9c092d5aa5d765abd4e5bc5e1e4c10f37002996157ec9bcd494a3723e129ce18",
+   "usual": 5233.0,
+   "low": 481,
+   "mid": 5624,
+   "high": 18267,
+   "mean": 16873
+  },
+  {
+   "creator_id": "9c36af22974e7b120132e30b6f99e06c404b7f55f4953f49233a76bdc16b755c",
+   "usual": 901.0,
+   "low": 16,
+   "mid": 73,
+   "high": 1352,
+   "mean": 222
+  },
+  {
+   "creator_id": "9c6affe174777201a63058eed3cacaa9a233f74987bb36afdfdc2e216bfa72e7",
+   "usual": 156.5,
+   "low": 20,
+   "mid": 144,
+   "high": 878,
+   "mean": 434
+  },
+  {
+   "creator_id": "9cae4d29771cdce86fb71120771c6e7b0cc93754a8ee1a51623814853d41992e",
+   "usual": 1113.5,
+   "low": 49,
+   "mid": 207,
+   "high": 1938,
+   "mean": 623
+  },
+  {
+   "creator_id": "9cd7a6838873cbf88635568193a77ceb8c55bfd4cb0133f6bb8f616bd61802c8",
+   "usual": 391.5,
+   "low": 7,
+   "mid": 59,
+   "high": 680,
+   "mean": 179
+  },
+  {
+   "creator_id": "9d08c2ea44fab9b8293f7e193a94ecd22d9778a25d0e5bbfafb1075d2822d98a",
+   "usual": 131541.5,
+   "low": 10504,
+   "mid": 33687,
+   "high": 180008,
+   "mean": 101064
+  },
+  {
+   "creator_id": "9d8d034fb788457eca2a63964db1263896ca26f90d64ac02324a7f47cb2c61b4",
+   "usual": 18637.5,
+   "low": 2840,
+   "mid": 8483,
+   "high": 49003,
+   "mean": 25451
+  },
+  {
+   "creator_id": "9d9f1cdc251b59b01bdf8b2d23ddbda340296d11ae6161a4cb0d9201a578accf",
+   "usual": 562.0,
+   "low": 61,
+   "mid": 427,
+   "high": 847,
+   "mean": 1283
+  },
+  {
+   "creator_id": "9dad86efe68d9cc4c7f4bc53a7c8800502437a3a1136d36d514b45bab3ca459d",
+   "usual": 14689.0,
+   "low": 2877,
+   "mid": 10640,
+   "high": 116911,
+   "mean": 31921
+  },
+  {
+   "creator_id": "9e4ba09e70a6ab6f7015bff37b894444764b8567b23ca5034c322b219c72a9cc",
+   "usual": 170292.5,
+   "low": 36811,
+   "mid": 150991,
+   "high": 1973008,
+   "mean": 452976
+  },
+  {
+   "creator_id": "9e8d293584bd577841d0e67c749439763f5e6f3a77931e92fb3038f68105d7ca",
+   "usual": 1366.0,
+   "low": 279,
+   "mid": 573,
+   "high": 1546,
+   "mean": 1720
+  },
+  {
+   "creator_id": "9eacb22233b3f114c72294f28c5a2aec34c6447979bafa323bf2309e882250b9",
+   "usual": 43070.0,
+   "low": 5977,
+   "mid": 19939,
+   "high": 110499,
+   "mean": 59819
+  },
+  {
+   "creator_id": "9eb3eeb8f3ba48078a24267bde88ccf161e2ff6a27adfead899564ddf3e0411e",
+   "usual": 315.0,
+   "low": 18,
+   "mid": 211,
+   "high": 878,
+   "mean": 634
+  },
+  {
+   "creator_id": "9edbd267953e73702508e8bff8d5b44261080784d4776e919497b6274de6fcde",
+   "usual": 1075.5,
+   "low": 106,
+   "mid": 564,
+   "high": 2166,
+   "mean": 1694
+  },
+  {
+   "creator_id": "9ee831470dbd6e3e6a9802a54a479ae05c7c9d10bca601cd59a10afcc9e733d9",
+   "usual": 315.5,
+   "low": 91,
+   "mid": 438,
+   "high": 1974,
+   "mean": 1317
+  },
+  {
+   "creator_id": "9ef1fdbf79cccb5b54d174b73c7e2fb5541ced69215b60c83c192f7600b2e6b4",
+   "usual": 3522.0,
+   "low": 805,
+   "mid": 2771,
+   "high": 12088,
+   "mean": 8316
+  },
+  {
+   "creator_id": "9f153272f728a7dd9ce5efbe009bacca44c85f030675517a021fece969f36a7c",
+   "usual": 78898.0,
+   "low": 10759,
+   "mid": 33863,
+   "high": 170839,
+   "mean": 101592
+  },
+  {
+   "creator_id": "9f1df0fd884bf3881057515880d11433ec5d88f3fe272669a4d3201c0f5d1dca",
+   "usual": 7599.5,
+   "low": 211,
+   "mid": 1571,
+   "high": 17236,
+   "mean": 4714
+  },
+  {
+   "creator_id": "9f71e89e2b08812429b11911114a03e021977c62ddb0847f252d3c7a8febcf05",
+   "usual": 9746.0,
+   "low": 94,
+   "mid": 1852,
+   "high": 43872,
+   "mean": 5557
+  },
+  {
+   "creator_id": "9f975464b86f1991b1950cf64d1b4ae58be19fbe5a0a6f3334c756db9cc75f1d",
+   "usual": 1021.5,
+   "low": 126,
+   "mid": 651,
+   "high": 2029,
+   "mean": 1955
+  },
+  {
+   "creator_id": "9f9c1efc52e1a8090699b0812559f3f71e561ec202e931c57d56d011d9b63e17",
+   "usual": 31428.5,
+   "low": 4164,
+   "mid": 21486,
+   "high": 122031,
+   "mean": 64460
+  },
+  {
+   "creator_id": "9fb0de9170f817c8fa0c310104b898b170a2eec6f179ea0e2961817fb9a68ebc",
+   "usual": 459.5,
+   "low": 22,
+   "mid": 70,
+   "high": 821,
+   "mean": 212
+  },
+  {
+   "creator_id": "9ff38c8d5ed24e5b967cd4bce2ccb1b7a98b67f40c613f06dcc8c52af25cb5cc",
+   "usual": 60.5,
+   "low": 15,
+   "mid": 61,
+   "high": 494,
+   "mean": 185
+  },
+  {
+   "creator_id": "a137d5bf089f5f229f5178ed9a32ba319c6aef6f71aaf287f370eba142bb0163",
+   "usual": 6068.5,
+   "low": 1109,
+   "mid": 2878,
+   "high": 10591,
+   "mean": 8637
+  },
+  {
+   "creator_id": "a15c44d8bd83bc4cceccff42b114b7877e2eab63c6e057b4223c67cb819b9b5f",
+   "usual": 174999.5,
+   "low": 21124,
+   "mid": 37763,
+   "high": 249778,
+   "mean": 113291
+  },
+  {
+   "creator_id": "a2423f699a112be99b2097fa8c4ae428542c2a68471ec409d2767bbfa08fbd8d",
+   "usual": 6075.5,
+   "low": 983,
+   "mid": 2851,
+   "high": 16668,
+   "mean": 8556
+  },
+  {
+   "creator_id": "a28bbb4a46ecef968536e61c75aaf5c745cfdcca474af6a126539a9cf5a47da7",
+   "usual": 301074.0,
+   "low": 78487,
+   "mid": 347649,
+   "high": 1334687,
+   "mean": 1042950
+  },
+  {
+   "creator_id": "a292b9cf2022ec51c1fc31774af8deb820ab29e376f2470b53b87329f32d69d6",
+   "usual": 593.5,
+   "low": 15,
+   "mid": 495,
+   "high": 1918,
+   "mean": 1487
+  },
+  {
+   "creator_id": "a2b1304bf4db8653b62d6f6c16a0b52e25906a1020100ee9951cb889957c7fd2",
+   "usual": 6065.5,
+   "low": 991,
+   "mid": 4403,
+   "high": 32973,
+   "mean": 13210
+  },
+  {
+   "creator_id": "a2c643622dfd2fd64e78773e89c2b0480a10619d843314b40dc619221d8c7e31",
+   "usual": 369.0,
+   "low": 72,
+   "mid": 447,
+   "high": 1817,
+   "mean": 1342
+  },
+  {
+   "creator_id": "a39b60d2c4d44033b6c033b95cfd7900438560f94e51dba12f4413757ca080ad",
+   "usual": 17121.5,
+   "low": 366,
+   "mid": 3620,
+   "high": 58997,
+   "mean": 10862
+  },
+  {
+   "creator_id": "a408eeb41f4b3f4f64ae047b1ae1946fbbb8054c82583846fe1f65ce988f34f2",
+   "usual": 176.5,
+   "low": 9,
+   "mid": 65,
+   "high": 1239,
+   "mean": 196
+  },
+  {
+   "creator_id": "a418f578e14d0f1842568a82dee5d9840547f5ff05139b129c851b8fb3c68a07",
+   "usual": 163.5,
+   "low": 33,
+   "mid": 251,
+   "high": 1754,
+   "mean": 754
+  },
+  {
+   "creator_id": "a43df794f839acf5c1278c51580b2a386c776f4eadb1704a6dda94480a0dffe5",
+   "usual": 1955.0,
+   "low": 393,
+   "mid": 2068,
+   "high": 8610,
+   "mean": 6207
+  },
+  {
+   "creator_id": "a4eb8e8a003d5772e335f8f0a681f2897c5897e9b6f34914713f9b1829bd1bb6",
+   "usual": 153995.0,
+   "low": 24889,
+   "mid": 157467,
+   "high": 738335,
+   "mean": 472403
+  },
+  {
+   "creator_id": "a51f940e709803e2ff2b3226a922b82b756f13ad87c781a38dbf547fb27afe71",
+   "usual": 14263.5,
+   "low": 2343,
+   "mid": 12527,
+   "high": 63644,
+   "mean": 37584
+  },
+  {
+   "creator_id": "a5550dcbfc040adfb94f498f25a4c73d234ed74a08a6a0367de3388f6a22311a",
+   "usual": 5754.5,
+   "low": 250,
+   "mid": 721,
+   "high": 10500,
+   "mean": 2166
+  },
+  {
+   "creator_id": "a5ab398b8782b42a59e9d0c6950e469b7190f1da1f7ba6bac59b8186476cf474",
+   "usual": 18.0,
+   "low": 3,
+   "mid": 21,
+   "high": 227,
+   "mean": 66
+  },
+  {
+   "creator_id": "a5ab559a20327c20d0d2bfdbb8a80f0212514dcc8d181047e28e0ce3924d6b28",
+   "usual": 243029.5,
+   "low": 11377,
+   "mid": 61673,
+   "high": 860747,
+   "mean": 185020
+  },
+  {
+   "creator_id": "a6338b70f130dcb6481c53abe1b7ac6c101d51e226d4d68cda4fc10d903013cc",
+   "usual": 1128.5,
+   "low": 40,
+   "mid": 243,
+   "high": 1537,
+   "mean": 730
+  },
+  {
+   "creator_id": "a64dae34bd6773e1e1671abcd4f74d794c9afc6d6f27f714367353dd180a35e5",
+   "usual": 16010.5,
+   "low": 5067,
+   "mid": 16524,
+   "high": 111590,
+   "mean": 49575
+  },
+  {
+   "creator_id": "a65a30dd07b375e0ed5013498e00264b62a7fcfca6fc7fe236ade4d455f21a32",
+   "usual": 17038.5,
+   "low": 960,
+   "mid": 5361,
+   "high": 58930,
+   "mean": 16086
+  },
+  {
+   "creator_id": "a7006d5a370a34bb3b93f841423d6dd7ba7df4b62469dfff5b9ad5b3c31fb038",
+   "usual": 2523.0,
+   "low": 303,
+   "mid": 1293,
+   "high": 5098,
+   "mean": 3880
+  },
+  {
+   "creator_id": "a79ba463b4b89a8a25f9a4a8785182e6f008f09a148dd002893d92f70e76d96f",
+   "usual": 2699.5,
+   "low": 339,
+   "mid": 2067,
+   "high": 7267,
+   "mean": 6203
+  },
+  {
+   "creator_id": "a8a3e4ac8bf480610f75f67a58e9bd738193762ea7106c4a53339027c5caec7f",
+   "usual": 70475.5,
+   "low": 10571,
+   "mid": 63816,
+   "high": 142227,
+   "mean": 191451
+  },
+  {
+   "creator_id": "a8a62851e8eee76290afa32f1aa20a7be8ed0ca1cd01d1a689967b3045f7f07d",
+   "usual": 145.0,
+   "low": 15,
+   "mid": 140,
+   "high": 1139,
+   "mean": 421
+  },
+  {
+   "creator_id": "a8b8c7eea4a6379d04d6043cf2e8412c75bb001f7612e5f6405cb0914bccdcaf",
+   "usual": 662.0,
+   "low": 36,
+   "mid": 476,
+   "high": 2620,
+   "mean": 1431
+  },
+  {
+   "creator_id": "a8be64bd660a07e48a4df1176782c1d05e8b88ddba597028c5219513f57346ed",
+   "usual": 141293.5,
+   "low": 19130,
+   "mid": 60185,
+   "high": 234107,
+   "mean": 180558
+  },
+  {
+   "creator_id": "a8c063fc3c2ae93be7591b9c0dd6245e8bf6752d977d0a0dd48985acbec875d8",
+   "usual": 4878.5,
+   "low": 1044,
+   "mid": 3982,
+   "high": 25701,
+   "mean": 11947
+  },
+  {
+   "creator_id": "a9124e6bd3711520dba79eef818acd8c68e438becc34674daf45c7c6a01ef758",
+   "usual": 2187.0,
+   "low": 315,
+   "mid": 1285,
+   "high": 8987,
+   "mean": 3858
+  },
+  {
+   "creator_id": "a9bff4ab21be59ebe7c7b606b4cca6e313ddf7a240bdfa6401c5e95d64284405",
+   "usual": 18577.5,
+   "low": 3597,
+   "mid": 7948,
+   "high": 71002,
+   "mean": 23845
+  },
+  {
+   "creator_id": "a9e83a6cfabbbd742b9c05e1874530c1da362521b0987008f6f2b60d78cf1450",
+   "usual": 46686.5,
+   "low": 5532,
+   "mid": 21791,
+   "high": 82999,
+   "mean": 65376
+  },
+  {
+   "creator_id": "aa09c0d0e2fd30d273c504c61dc7d85e7924db025ec9912d5d0422a863a85760",
+   "usual": 1095.0,
+   "low": 27,
+   "mid": 134,
+   "high": 3128,
+   "mean": 404
+  },
+  {
+   "creator_id": "aa34fa62e7617d160a28740360571a280882e02ce3ca26b18c8be1451614efdf",
+   "usual": 250.0,
+   "low": 75,
+   "mid": 513,
+   "high": 4005,
+   "mean": 1541
+  },
+  {
+   "creator_id": "aa5605f249510468df45ddf0e6ed23c6dc01032a2b8b68c67d0f9b0565635201",
+   "usual": 758.0,
+   "low": 32,
+   "mid": 128,
+   "high": 886,
+   "mean": 386
+  },
+  {
+   "creator_id": "aa72213807850d7c12364449705fbce9783cc9cd89d511cbecca76f3497fc9da",
+   "usual": 194480.5,
+   "low": 32634,
+   "mid": 64774,
+   "high": 283916,
+   "mean": 194324
+  },
+  {
+   "creator_id": "ab6ca30ffeaef8aa6824237240edd26c7fbe78d71e4c4fe81c180d2c9f6cfc60",
+   "usual": 2.0,
+   "low": 0,
+   "mid": 2,
+   "high": 218,
+   "mean": 9
+  },
+  {
+   "creator_id": "abf68f1eaacce113d983bdeecb11200ed8d6c433b33fc622b989d29f6fb1c3a4",
+   "usual": 202729.0,
+   "low": 35744,
+   "mid": 93805,
+   "high": 308929,
+   "mean": 281416
+  },
+  {
+   "creator_id": "abfb348a8138464e07aebbf8e6d8a740ca74d6f6254bf0a9a530efe38b3eaafb",
+   "usual": 257.0,
+   "low": 8,
+   "mid": 167,
+   "high": 968,
+   "mean": 502
+  },
+  {
+   "creator_id": "ac6c9affbe31015074699d967b2caa75f7a16be6256786e62eb511c9e3d09ca8",
+   "usual": 12.5,
+   "low": 2,
+   "mid": 14,
+   "high": 112,
+   "mean": 43
+  },
+  {
+   "creator_id": "ac7e2770c0b2d8926e172689a8a41d0b041b0be6c13087c0d12a9134c125cba2",
+   "usual": 374.5,
+   "low": 52,
+   "mid": 242,
+   "high": 897,
+   "mean": 727
+  },
+  {
+   "creator_id": "ac883a292e3477fd69bf030893c503ee2df4cd51da39769b60fe90144d2399f4",
+   "usual": 783.5,
+   "low": 56,
+   "mid": 255,
+   "high": 1259,
+   "mean": 766
+  },
+  {
+   "creator_id": "acdc73d88971d188d48e3cf952ff5356ae3eae812854b5c775b31715a1551810",
+   "usual": 1338.5,
+   "low": 188,
+   "mid": 1184,
+   "high": 3150,
+   "mean": 3555
+  },
+  {
+   "creator_id": "ad0cd101d24f53e7bccb23e37448d735005a86a85ef993bd36bacc89d9181146",
+   "usual": 17580.5,
+   "low": 3571,
+   "mid": 13802,
+   "high": 64812,
+   "mean": 41409
+  },
+  {
+   "creator_id": "ad85e503342ae374c9f5a518340df7cdda71c2eb0f9cd36a74136e7debdfb148",
+   "usual": 33659.0,
+   "low": 3388,
+   "mid": 27085,
+   "high": 81982,
+   "mean": 81257
+  },
+  {
+   "creator_id": "adcef95ae38e0f8b53d8281b1d0b7172f69ccbb866d0cefc103845608352a0cf",
+   "usual": 153195.5,
+   "low": 9747,
+   "mid": 109095,
+   "high": 657929,
+   "mean": 327286
+  },
+  {
+   "creator_id": "ae844d4f396fc06f157bf90a677bbe50603302e5f720eb633ae5565cefd75aa1",
+   "usual": 709.5,
+   "low": 75,
+   "mid": 563,
+   "high": 1363,
+   "mean": 1692
+  },
+  {
+   "creator_id": "aed9d5ee8a91e582de439487ffc7cfbe9d52b75c4e1cd8054b381371c2237809",
+   "usual": 5668.0,
+   "low": 1487,
+   "mid": 5233,
+   "high": 16878,
+   "mean": 15702
+  },
+  {
+   "creator_id": "af13e475590999239fe66abee1e94badd9d4057861431c7994b5564068dcf691",
+   "usual": 529.5,
+   "low": 52,
+   "mid": 385,
+   "high": 1355,
+   "mean": 1157
+  },
+  {
+   "creator_id": "af53c5bb5fe3dac0e660e602298bdeaa79c1c22fe00d2f3082bfcc2b88da79e3",
+   "usual": 120.5,
+   "low": 24,
+   "mid": 62,
+   "high": 750,
+   "mean": 188
+  },
+  {
+   "creator_id": "afafd02eb49a4494315f1eed9572f23c4c8de895b0ab89243ec557c561ab9b80",
+   "usual": 53.5,
+   "low": 15,
+   "mid": 54,
+   "high": 775,
+   "mean": 163
+  },
+  {
+   "creator_id": "afb6df3929c7d14e6b65a6d0e48e5b24267a1c63fd8e9f3d0733d08446d2931d",
+   "usual": 1379.0,
+   "low": 215,
+   "mid": 1259,
+   "high": 1998,
+   "mean": 3779
+  },
+  {
+   "creator_id": "afc95d23a6ad415733cfb0d699c98622957eab99c65e2e55682eb929ff27a7f1",
+   "usual": 633.0,
+   "low": 30,
+   "mid": 156,
+   "high": 1027,
+   "mean": 471
+  },
+  {
+   "creator_id": "afed9d674e7e17dc7fada6699131d595b1258e900a7c4a1ad1ce14320d295de9",
+   "usual": 1112.0,
+   "low": 138,
+   "mid": 974,
+   "high": 2514,
+   "mean": 2925
+  },
+  {
+   "creator_id": "aff250fc0a3aafff8bcca7daff10972db764516495d887d512adb8685400e4e5",
+   "usual": 140917.5,
+   "low": 2912,
+   "mid": 21472,
+   "high": 646291,
+   "mean": 64418
+  },
+  {
+   "creator_id": "b1056179b99aab92b3705a18ec5d25bf8df67a098e2c398587b5f8767b2b47dd",
+   "usual": 114797.5,
+   "low": 9033,
+   "mid": 30186,
+   "high": 175265,
+   "mean": 90560
+  },
+  {
+   "creator_id": "b10f3653ef25c8ab44e1f7b20a74949be2bbb7d15f84ec044328052a9e34ae67",
+   "usual": 1922.0,
+   "low": 303,
+   "mid": 1005,
+   "high": 3056,
+   "mean": 3016
+  },
+  {
+   "creator_id": "b1509b65f968698aece100f22c0d28cdfe4a3484cdf9b7bef85248954e466908",
+   "usual": 123612.5,
+   "low": 38536,
+   "mid": 157823,
+   "high": 1551723,
+   "mean": 473470
+  },
+  {
+   "creator_id": "b187e39d6be0770c8ce22bfb66771e764c37df2d411dad1f43a0b7b216348607",
+   "usual": 15094.0,
+   "low": 1722,
+   "mid": 22954,
+   "high": 127576,
+   "mean": 68864
+  },
+  {
+   "creator_id": "b1b82c3d3c300bb6dea4961841ddd1be8cc875e2077a085608b3a7fb619358e7",
+   "usual": 3260.0,
+   "low": 934,
+   "mid": 2517,
+   "high": 34951,
+   "mean": 7552
+  },
+  {
+   "creator_id": "b1b8fa67d0fc09c2b71bbd45ab84bed7bed9cd9459e0e175332e27c5d5bb099d",
+   "usual": 1374.5,
+   "low": 74,
+   "mid": 234,
+   "high": 1663,
+   "mean": 705
+  },
+  {
+   "creator_id": "b1bec598b6a357cf71871119833568e93505c55c3ca6c610893b770bc8c6725e",
+   "usual": 2074.0,
+   "low": 112,
+   "mid": 343,
+   "high": 2270,
+   "mean": 1030
+  },
+  {
+   "creator_id": "b25c9a4d725f4767e737252c4f07c92ac85ee07e25288b513bc99fd5d8522351",
+   "usual": 4444.0,
+   "low": 1236,
+   "mid": 5030,
+   "high": 16375,
+   "mean": 15091
+  },
+  {
+   "creator_id": "b299c95347fb2d5d3d20af83059fb9b488c90745ea2e17f91704380c724caf89",
+   "usual": 266.5,
+   "low": 27,
+   "mid": 165,
+   "high": 693,
+   "mean": 498
+  },
+  {
+   "creator_id": "b2e2f3f2d47b4e25ef48ce7eb3a9521be894d7e4051ae64cec374516bf52b26b",
+   "usual": 7737.0,
+   "low": 277,
+   "mid": 1533,
+   "high": 20719,
+   "mean": 4600
+  },
+  {
+   "creator_id": "b369a4717d7430e65ca1164674c0268571148bb5550989053e5b4622e68f79f7",
+   "usual": 2263.0,
+   "low": 531,
+   "mid": 2628,
+   "high": 15290,
+   "mean": 7887
+  },
+  {
+   "creator_id": "b390fcb70681b24b4d0eddf8330aab6feac3400a57620e4e2328c940dff8e581",
+   "usual": 17427.0,
+   "low": 3097,
+   "mid": 11198,
+   "high": 44037,
+   "mean": 33596
+  },
+  {
+   "creator_id": "b4368735f2f74412df8d93e0fbec04d8c153a5b3df00386132366075252773df",
+   "usual": 114.0,
+   "low": 14,
+   "mid": 49,
+   "high": 234,
+   "mean": 149
+  },
+  {
+   "creator_id": "b4c1e422a6969cae01b6927304e051cf4ab1a6d9a6695afcf8f8687db2c4da51",
+   "usual": 109194.0,
+   "low": 17750,
+   "mid": 97053,
+   "high": 543429,
+   "mean": 291160
+  },
+  {
+   "creator_id": "b4fd41abfc6a892a4587f9df331a3ad8c573f6ac01043246c6b1e4953985fdf5",
+   "usual": 4199.5,
+   "low": 397,
+   "mid": 1366,
+   "high": 11555,
+   "mean": 4100
+  },
+  {
+   "creator_id": "b52daac97d046aa32c169b2cead1b60328821e493a6da43c0bddc2ca2363b01e",
+   "usual": 3553017.5,
+   "low": 281651,
+   "mid": 3560383,
+   "high": 35972924,
+   "mean": 10681151
+  },
+  {
+   "creator_id": "b58515e580adaedf8d6b37b96ecacb67fc8b92e724b01f31df27aee80bc480f4",
+   "usual": 12.5,
+   "low": 1,
+   "mid": 12,
+   "high": 151,
+   "mean": 39
+  },
+  {
+   "creator_id": "b65d824dc6c567e31d0e3b58c1cf009c03e893094f7078084f77868d747b7552",
+   "usual": 767301.0,
+   "low": 89807,
+   "mid": 704115,
+   "high": 1662482,
+   "mean": 2112346
+  },
+  {
+   "creator_id": "b65df8d0d511e7eb649fa350adee2b606f96e7eb9695b4a38cf3c16519f85689",
+   "usual": 577.0,
+   "low": 18,
+   "mid": 40,
+   "high": 753,
+   "mean": 122
+  },
+  {
+   "creator_id": "b6901608105f2fda5f1197c02bff685fb9f7299136b07ac8a35b64e87a563f7a",
+   "usual": 2319.5,
+   "low": 389,
+   "mid": 713,
+   "high": 5282,
+   "mean": 2140
+  },
+  {
+   "creator_id": "b6fc19b0d07f3d635d20534f84e3321d5f59e2f1ffad1fcdbdc1fe7aba419ca6",
+   "usual": 1745.5,
+   "low": 382,
+   "mid": 1660,
+   "high": 3557,
+   "mean": 4982
+  },
+  {
+   "creator_id": "b747c22fbbbc5ee2cf74f2b4089a7b9dd041ccc4587e1c46b19ee1f674bcc2b6",
+   "usual": 24560.5,
+   "low": 1462,
+   "mid": 13650,
+   "high": 93599,
+   "mean": 40951
+  },
+  {
+   "creator_id": "b76259d952323cc8fda47b850549df965016256e95f84c363830f945da6db737",
+   "usual": 5816.0,
+   "low": 1570,
+   "mid": 4661,
+   "high": 10863,
+   "mean": 13986
+  },
+  {
+   "creator_id": "b7e0166ec528d00a33b2b7992cd3f70231721f82e0d622b4906656a6c9bc91eb",
+   "usual": 360.5,
+   "low": 62,
+   "mid": 363,
+   "high": 3200,
+   "mean": 1090
+  },
+  {
+   "creator_id": "b80d858944bde842f414b68bc3e7ffd65d6076f896c1ff0126eacba45f0388d0",
+   "usual": 97387.0,
+   "low": 10844,
+   "mid": 41503,
+   "high": 268392,
+   "mean": 124512
+  },
+  {
+   "creator_id": "b8104cf1f15cfcd170863b5460c8aa678ea46da599c565a0b180e3084604dda5",
+   "usual": 4.0,
+   "low": 0,
+   "mid": 6,
+   "high": 25,
+   "mean": 19
+  },
+  {
+   "creator_id": "b8bacf7799e4d7a17b43fef61604833e49dae66e6a105f63bc316cb3844ab378",
+   "usual": 271.5,
+   "low": 23,
+   "mid": 111,
+   "high": 889,
+   "mean": 334
+  },
+  {
+   "creator_id": "b8c761c6b85faf1fa46efbae1a62ddfb398f7ef9a18f4d43af40bae20fbadb6f",
+   "usual": 1183.0,
+   "low": 112,
+   "mid": 729,
+   "high": 2713,
+   "mean": 2189
+  },
+  {
+   "creator_id": "b8fab562a007161b95174691f8516a445383aef209cbd0b69f107ad1405dfe43",
+   "usual": 28185.5,
+   "low": 3625,
+   "mid": 9936,
+   "high": 65901,
+   "mean": 29810
+  },
+  {
+   "creator_id": "b92f71cb9c4f5a5e256a2aadd7ec4b43fd01b767e51cf16e05d873ec36302195",
+   "usual": 176.5,
+   "low": 32,
+   "mid": 207,
+   "high": 858,
+   "mean": 622
+  },
+  {
+   "creator_id": "b9535dd2d74bad409df60c158537274598e428eccef1883f46676fbf0a2577b5",
+   "usual": 282.0,
+   "low": 53,
+   "mid": 348,
+   "high": 1018,
+   "mean": 1047
+  },
+  {
+   "creator_id": "b9b506736fc69b29373ac4c8e1d27cbe75fb986df672e80a942038cf62a281f4",
+   "usual": 21527.5,
+   "low": 7278,
+   "mid": 32838,
+   "high": 131421,
+   "mean": 98515
+  },
+  {
+   "creator_id": "b9f878fef9e63c5b396bc8a6b4fc1fd187a3f9f7bb3699a5084b224d8b70cc3c",
+   "usual": 1079.5,
+   "low": 181,
+   "mid": 874,
+   "high": 2160,
+   "mean": 2625
+  },
+  {
+   "creator_id": "ba1fc58a0f5d9eae6de2e8799f892465fa2d48fe230959de833794777488ce43",
+   "usual": 4.0,
+   "low": 0,
+   "mid": 1,
+   "high": 15,
+   "mean": 6
+  },
+  {
+   "creator_id": "ba4cf494e11f790db3683666d084f0fc4c5d459ddc474d21872470a5f263473b",
+   "usual": 728.0,
+   "low": 156,
+   "mid": 733,
+   "high": 3433,
+   "mean": 2202
+  },
+  {
+   "creator_id": "bb0fd2969776f6b7f0407ca855eaa60228d0ee8405b32479c81479187d601b88",
+   "usual": 74132.5,
+   "low": 4376,
+   "mid": 16740,
+   "high": 91119,
+   "mean": 50223
+  },
+  {
+   "creator_id": "bb19216d5d214cc6f78adfb3a4d67d5ef0aa93d67f5e59502a2f89f16f0f4987",
+   "usual": 807.5,
+   "low": 97,
+   "mid": 309,
+   "high": 2997,
+   "mean": 930
+  },
+  {
+   "creator_id": "bb59d36e56c17728654654db6cc10ce272f91b3d4712b5367595aa5668483dd9",
+   "usual": 482912.5,
+   "low": 60943,
+   "mid": 831385,
+   "high": 4854580,
+   "mean": 2494158
+  },
+  {
+   "creator_id": "bb68506ad69e4c2c614f3e9544cae0bc2a19fb0b432dec9a565f08a65adbaf32",
+   "usual": 64074.0,
+   "low": 9815,
+   "mid": 19445,
+   "high": 103139,
+   "mean": 58338
+  },
+  {
+   "creator_id": "bb7cb4687dd743d43e0ef0d000e5b7c98293349e0b8cb94d149c984d79207f32",
+   "usual": 714.0,
+   "low": 27,
+   "mid": 109,
+   "high": 831,
+   "mean": 330
+  },
+  {
+   "creator_id": "bb8920fbf687331044762410073c898e04e809bce8cd18d4ebc0194ac5054b5d",
+   "usual": 27408.0,
+   "low": 14339,
+   "mid": 28699,
+   "high": 178865,
+   "mean": 86100
+  },
+  {
+   "creator_id": "bc92c2416217931ddb9575ee8ea27f857dfb5ca60b44346e99eb7258dc7978b0",
+   "usual": 7418.0,
+   "low": 4178,
+   "mid": 13830,
+   "high": 71937,
+   "mean": 41492
+  },
+  {
+   "creator_id": "bcf513f53ad5c154daa4a3cce3229f2291239825e6cb7a7836d3cab8c5283183",
+   "usual": 12949.0,
+   "low": 305,
+   "mid": 2142,
+   "high": 70106,
+   "mean": 6428
+  },
+  {
+   "creator_id": "bcf66b7a12c4c4da039a74e9fb3b6991de043fd8890856febb470c7541245bbf",
+   "usual": 42431.5,
+   "low": 7604,
+   "mid": 39643,
+   "high": 189868,
+   "mean": 118930
+  },
+  {
+   "creator_id": "bd2dd6dc2244bb86a771883c5af78a3719b1c6c0cba85df3905bac4b5aa1df94",
+   "usual": 13036.5,
+   "low": 2031,
+   "mid": 9094,
+   "high": 46793,
+   "mean": 27284
+  },
+  {
+   "creator_id": "bd3f279ef2e2e4951da2ca066ba28f0ec0db2ab9b61d57ccb909321a5544eab9",
+   "usual": 7516.0,
+   "low": 1100,
+   "mid": 3713,
+   "high": 17820,
+   "mean": 11141
+  },
+  {
+   "creator_id": "bd92ab75a66a1b6c7d36a7db77d5ba1f6cb3295cedb9e14dd37a939b6c92911d",
+   "usual": 3728.5,
+   "low": 1248,
+   "mid": 4803,
+   "high": 21510,
+   "mean": 14411
+  },
+  {
+   "creator_id": "bdc09dc0d199a99b91080c91611ce7e96a948b106d9fd4103cf96fdee0885c49",
+   "usual": 385.0,
+   "low": 82,
+   "mid": 375,
+   "high": 2103,
+   "mean": 1128
+  },
+  {
+   "creator_id": "bde555e2b234034d6e16bec3f6032457df6a61b6e3766b4653604dc966ae8396",
+   "usual": 93055.5,
+   "low": 3961,
+   "mid": 63987,
+   "high": 448774,
+   "mean": 191964
+  },
+  {
+   "creator_id": "be1a8fbc896ba7f134f094522aff5bf2952085d3502f45e89d61b8dfc7d65600",
+   "usual": 128130.0,
+   "low": 16023,
+   "mid": 47570,
+   "high": 296155,
+   "mean": 142711
+  },
+  {
+   "creator_id": "be1ee717eb26d84f42f046a9e0afdd45b0f48d217afd07b9a2cbea4a5e3a61c0",
+   "usual": 4855.0,
+   "low": 2223,
+   "mid": 4878,
+   "high": 21425,
+   "mean": 14636
+  },
+  {
+   "creator_id": "be2a46fa6ce5f97c7e44dd09ff81aac918f28150f065fccb70ffefb59f1cf3bc",
+   "usual": 13.0,
+   "low": 3,
+   "mid": 15,
+   "high": 129,
+   "mean": 47
+  },
+  {
+   "creator_id": "be4a441f26a0f3ecfc1f7d8c7eb8a7ac9a0872d66d7b1c6727d9c6eb77312ed6",
+   "usual": 220.0,
+   "low": 2,
+   "mid": 137,
+   "high": 1074,
+   "mean": 414
+  },
+  {
+   "creator_id": "beb4b891429bda1dbf4b8ff50e053f07d6bf0d05ed460a4e3694b5f6e7d1b155",
+   "usual": 28124.0,
+   "low": 6759,
+   "mid": 27396,
+   "high": 132041,
+   "mean": 82190
+  },
+  {
+   "creator_id": "bedf5ce7fc2973b6852fe8996ae5266bdbdc248d1e429b88a1c8cb8a572129eb",
+   "usual": 298.5,
+   "low": 24,
+   "mid": 289,
+   "high": 2211,
+   "mean": 869
+  },
+  {
+   "creator_id": "bf098b6f5342d279a9c3dddb9cddd7ee5d485fc0ded03ddfae213e89b90020d4",
+   "usual": 2753.0,
+   "low": 199,
+   "mid": 1759,
+   "high": 19868,
+   "mean": 5280
+  },
+  {
+   "creator_id": "bf6c64d4a1c40610966bf31d9019b8d5894a1b481d69b8291fa9b57082d799a1",
+   "usual": 54509.0,
+   "low": 4233,
+   "mid": 14714,
+   "high": 107547,
+   "mean": 44144
+  },
+  {
+   "creator_id": "bfb8fba8fa9afadfc1b5392925a95a6d5b66a9f3d3e69c68f75df7cb63ade75f",
+   "usual": 292.5,
+   "low": 61,
+   "mid": 427,
+   "high": 1791,
+   "mean": 1284
+  },
+  {
+   "creator_id": "bfdb416741966d408ae0c80d4a6baf0d31078b66847b0842d22bd1f194d8238a",
+   "usual": 1258.0,
+   "low": 228,
+   "mid": 1212,
+   "high": 2101,
+   "mean": 3637
+  },
+  {
+   "creator_id": "c0a0fd4d1c8ffd34c58ba4d2902477d18ae7c3409de243dacad5667e0569d7ca",
+   "usual": 89415.0,
+   "low": 8360,
+   "mid": 70028,
+   "high": 229645,
+   "mean": 210087
+  },
+  {
+   "creator_id": "c0f81217eda7fb2196c3f2c6a317c993338a2ed464e8dd85ec31056c62a5dd2d",
+   "usual": 2482.5,
+   "low": 88,
+   "mid": 259,
+   "high": 3530,
+   "mean": 778
+  },
+  {
+   "creator_id": "c134f802c28f460dd244a138b98f0ba6eaed9a37683ac99c691b21b7915a00ef",
+   "usual": 312.5,
+   "low": 17,
+   "mid": 196,
+   "high": 1981,
+   "mean": 589
+  },
+  {
+   "creator_id": "c15fbf9a06fa6cbba68d568b690a436b1656ff7306eee212004a7fe49dec7347",
+   "usual": 18834.0,
+   "low": 4381,
+   "mid": 18250,
+   "high": 44556,
+   "mean": 54753
+  },
+  {
+   "creator_id": "c1654739436c2f0f244dc08f90e44ba4e60f4ac1c62b6396b7b86da315b6df35",
+   "usual": 54.5,
+   "low": 0,
+   "mid": 54,
+   "high": 847,
+   "mean": 164
+  },
+  {
+   "creator_id": "c18e2dd23883e4612a4f7caaf6cd423c2fe98229733cbd4a5a66bd6b9d3d77fb",
+   "usual": 1352.5,
+   "low": 42,
+   "mid": 198,
+   "high": 2137,
+   "mean": 596
+  },
+  {
+   "creator_id": "c1cb60c5503e90cf40e23ab4635e1a2d29e479492a3049a516e703cf8feccf02",
+   "usual": 616.5,
+   "low": 53,
+   "mid": 777,
+   "high": 2440,
+   "mean": 2334
+  },
+  {
+   "creator_id": "c220a286fc3cdc988b1577c6113bae1b10998d04d6b15dbd828510747d9365c9",
+   "usual": 364.0,
+   "low": 30,
+   "mid": 209,
+   "high": 3300,
+   "mean": 630
+  },
+  {
+   "creator_id": "c2487ad7260c89399ef08102ebb30d8a52c8395250f212ab7121d9d5bd97f28b",
+   "usual": 8745.5,
+   "low": 548,
+   "mid": 2730,
+   "high": 44161,
+   "mean": 8193
+  },
+  {
+   "creator_id": "c262712ac0c5b24bc4680e8b68e474c19027bd96098226d9710cbe4c912c3983",
+   "usual": 90700.0,
+   "low": 9897,
+   "mid": 95002,
+   "high": 414896,
+   "mean": 285008
+  },
+  {
+   "creator_id": "c28b459f281bec19b56b7c5cc3b13e0a318f8aeba0f5153976136c87e069fbc9",
+   "usual": 27404.5,
+   "low": 1296,
+   "mid": 11736,
+   "high": 68285,
+   "mean": 35211
+  },
+  {
+   "creator_id": "c35b07346a8ec24958150c915043b66a989ced7c54c952ed6bdccca22e767eed",
+   "usual": 11288.5,
+   "low": 2078,
+   "mid": 12786,
+   "high": 60735,
+   "mean": 38360
+  },
+  {
+   "creator_id": "c3cb6ac95231d99051d6305981ca886f6261827491fc0d9b8e9a44ff1d6a1291",
+   "usual": 284.0,
+   "low": 43,
+   "mid": 341,
+   "high": 5491,
+   "mean": 1025
+  },
+  {
+   "creator_id": "c6144a93d2eadc6a16c89cbd821ad857a91c44f16091e23391b102564c295640",
+   "usual": 18145.5,
+   "low": 1369,
+   "mid": 5721,
+   "high": 42115,
+   "mean": 17165
+  },
+  {
+   "creator_id": "c7543017cc76fa35e277d1daba0abbccfa23e5a3adef0620a238d9158871e74b",
+   "usual": 148.0,
+   "low": 15,
+   "mid": 125,
+   "high": 414,
+   "mean": 376
+  },
+  {
+   "creator_id": "c78dc4d50ba10be3a23a80ffdee07481319965ba697c050ece1e95a1b8c81567",
+   "usual": 17474.0,
+   "low": 2973,
+   "mid": 13629,
+   "high": 48907,
+   "mean": 40888
+  },
+  {
+   "creator_id": "c7e5812b74e1a305d724fc7133fd0c1fbeee89fbc8364a975857a78e928af09e",
+   "usual": 33.0,
+   "low": 7,
+   "mid": 49,
+   "high": 189,
+   "mean": 148
+  },
+  {
+   "creator_id": "c82829a6a315bb3cc48cc1b6ad9bf5303110e57a15ebb3c1a923fbb209cd5a90",
+   "usual": 62338.5,
+   "low": 2280,
+   "mid": 36336,
+   "high": 280092,
+   "mean": 109009
+  },
+  {
+   "creator_id": "c85a6b308b5c7760a985b92dc965ba95bd782b99bf73bf714f290f8d56830080",
+   "usual": 306.0,
+   "low": 42,
+   "mid": 384,
+   "high": 1244,
+   "mean": 1155
+  },
+  {
+   "creator_id": "c8689e54555ac0c06a09c7436e08c091af512b3405b0ca367b8c9307539423d6",
+   "usual": 3052.0,
+   "low": 182,
+   "mid": 2006,
+   "high": 12122,
+   "mean": 6020
+  },
+  {
+   "creator_id": "c86fe256c96658a8db10ca2351874708209f84007aa07fa5499602ebcf8af052",
+   "usual": 1204.5,
+   "low": 8,
+   "mid": 32,
+   "high": 1318,
+   "mean": 99
+  },
+  {
+   "creator_id": "c88d3628077f0e504712d784a8143f80c148d1626e2dff3ec3e9d10c885c1b85",
+   "usual": 5383.0,
+   "low": 2049,
+   "mid": 3772,
+   "high": 55645,
+   "mean": 11317
+  },
+  {
+   "creator_id": "c8ab37ebd20d301195744367100f6a522b444e1f00454065e391023b3aa8ca0a",
+   "usual": 222.0,
+   "low": 25,
+   "mid": 103,
+   "high": 451,
+   "mean": 310
+  },
+  {
+   "creator_id": "c8e19ab81bfbfd34c4907e92f1cb8a1d95cff8a06907c107298f869d2bb2ebef",
+   "usual": 27053.0,
+   "low": 5271,
+   "mid": 28979,
+   "high": 219113,
+   "mean": 86938
+  },
+  {
+   "creator_id": "c8f3a7582b7f6c70d8ee00cd7e936a832eea09a6d9f99fc21d6b95ec0efe7b2d",
+   "usual": 25.5,
+   "low": 1,
+   "mid": 18,
+   "high": 96,
+   "mean": 57
+  },
+  {
+   "creator_id": "c94c7f9e06768a3cd7a3d36fc5c13964562c4857f2aeb38d4b683f6c10d03127",
+   "usual": 65413.0,
+   "low": 9889,
+   "mid": 45570,
+   "high": 139305,
+   "mean": 136713
+  },
+  {
+   "creator_id": "c96a389e2edd07d6e7e276813a0eafa466c6a22dcb6b423bdf36e8141559cb54",
+   "usual": 281.5,
+   "low": 31,
+   "mid": 241,
+   "high": 1205,
+   "mean": 724
+  },
+  {
+   "creator_id": "c9a7e0a4a5aa9837691469cd218be4432c2d2b3ac7288b29163479946dae4f25",
+   "usual": 275103.5,
+   "low": 27997,
+   "mid": 90841,
+   "high": 467521,
+   "mean": 272524
+  },
+  {
+   "creator_id": "c9b53fb25049662c2321bc728da0c87f3e056f4693a5c6ad6edd4b8acc63e864",
+   "usual": 10312.5,
+   "low": 131,
+   "mid": 6203,
+   "high": 326702,
+   "mean": 18611
+  },
+  {
+   "creator_id": "c9b5eaa54d4b4f1bd64f2342ca88531709f3f34057c3e4a38ec7b2dc5ca6726d",
+   "usual": 373968.0,
+   "low": 767,
+   "mid": 26814,
+   "high": 455482,
+   "mean": 80443
+  },
+  {
+   "creator_id": "c9e5322fc4a89851da85e679c133aaf87dae911e8880ba68be14dc8f313cc5fb",
+   "usual": 94076.5,
+   "low": 18073,
+   "mid": 85239,
+   "high": 542063,
+   "mean": 255720
+  },
+  {
+   "creator_id": "cac76557ac309f571ca39d9d2ee9b4bb50b5b799b348f452a28c9e56ab7ddeff",
+   "usual": 20.0,
+   "low": 7,
+   "mid": 29,
+   "high": 348,
+   "mean": 90
+  },
+  {
+   "creator_id": "cb07d08af808a2cf3480211d49255206088b5b5c55b0b57e43f811db88edb867",
+   "usual": 42216.5,
+   "low": 3957,
+   "mid": 31084,
+   "high": 134470,
+   "mean": 93255
+  },
+  {
+   "creator_id": "cb0fb7cf3eb6275f14b62ddc06099fe3fbdf407f8e12ae5ee8d6fa1adf30be56",
+   "usual": 279457.5,
+   "low": 66694,
+   "mid": 212387,
+   "high": 1860412,
+   "mean": 637164
+  },
+  {
+   "creator_id": "cb26d59c6871233a949a1346b1793eda33b13d1e8806c2c4d1b5be062b273d43",
+   "usual": 122.0,
+   "low": 74,
+   "mid": 163,
+   "high": 2409,
+   "mean": 492
+  },
+  {
+   "creator_id": "cb783b1c1d335d65c0d8ebb782d7cde96ee707beb6dd5440c2d69846afc434d0",
+   "usual": 281.0,
+   "low": 11,
+   "mid": 171,
+   "high": 1392,
+   "mean": 515
+  },
+  {
+   "creator_id": "cbd9d836c3bf41ad754965864df758145b69796cf01be2796a16f708c26c9c7c",
+   "usual": 2547.5,
+   "low": 468,
+   "mid": 1179,
+   "high": 4021,
+   "mean": 3539
+  },
+  {
+   "creator_id": "cbf0e0039246f52c3f9439e579e6c0417a1124f47619402605c8e079b5725779",
+   "usual": 38907.5,
+   "low": 9474,
+   "mid": 30305,
+   "high": 62265,
+   "mean": 90916
+  },
+  {
+   "creator_id": "cbfd1288989dd568e41490b1c55885a075900edc7cb3e0ed90e11f5d8f0abbdf",
+   "usual": 106605.5,
+   "low": 943,
+   "mid": 13885,
+   "high": 231964,
+   "mean": 41658
+  },
+  {
+   "creator_id": "cc2e9107c89b118f804ff8f6652442d90d96fd6522be254d9fc19662d8343f95",
+   "usual": 55080.5,
+   "low": 6425,
+   "mid": 27773,
+   "high": 113768,
+   "mean": 83322
+  },
+  {
+   "creator_id": "cc488e00b4b73c1a51ba3f1ed0e198e33f8dfd354334711b74f09ef23a958887",
+   "usual": 1231.5,
+   "low": 176,
+   "mid": 1278,
+   "high": 3861,
+   "mean": 3837
+  },
+  {
+   "creator_id": "cd571199953506ef9518b8fc51ff5b4bfbcea83ead2a48d90d5a40596663765f",
+   "usual": 118532.0,
+   "low": 22073,
+   "mid": 87458,
+   "high": 944995,
+   "mean": 262376
+  },
+  {
+   "creator_id": "cd83fbdc0fc03d7d7d4d86ffefdacfa6b7180b1aab14115ef44522442e6ee183",
+   "usual": 1456214.5,
+   "low": 85683,
+   "mid": 376077,
+   "high": 5758003,
+   "mean": 1128232
+  },
+  {
+   "creator_id": "cd883785a689619e6ac5f17be5de02cb33329178ca764f08bb293f7d5edffa2a",
+   "usual": 103246.0,
+   "low": 750,
+   "mid": 31719,
+   "high": 338915,
+   "mean": 95160
+  },
+  {
+   "creator_id": "cdc3f4643e3a6ab06d07cef5a9bc6344df930dfa96b163d1fcaa31d44c13c736",
+   "usual": 5944123.0,
+   "low": 64798,
+   "mid": 356820,
+   "high": 9292318,
+   "mean": 1070461
+  },
+  {
+   "creator_id": "ce1c0bc16189695c75f01071964a0c8df10ef8145cac4e3ea4c2c134af4f0823",
+   "usual": 384.5,
+   "low": 80,
+   "mid": 335,
+   "high": 1410,
+   "mean": 1006
+  },
+  {
+   "creator_id": "ce322404b492e12dbc5dfe53d109e8eae45b762748f39689d13fb83012bf4475",
+   "usual": 1277.5,
+   "low": 339,
+   "mid": 1268,
+   "high": 1811,
+   "mean": 3807
+  },
+  {
+   "creator_id": "ce8abdccde056e85b6f651beb8a10c26bc7d22fd48a93c22a6d6df62771bdc0d",
+   "usual": 1265.0,
+   "low": 138,
+   "mid": 394,
+   "high": 1631,
+   "mean": 1185
+  },
+  {
+   "creator_id": "cf1cf1f122a34e9329583722bd317ac1a87ac45b083ecde90706eda061c6fa54",
+   "usual": 6872.5,
+   "low": 651,
+   "mid": 3679,
+   "high": 22833,
+   "mean": 11038
+  },
+  {
+   "creator_id": "cf37a4e6bc34f1f159b94bd54e6fc9100e4a918badbe3f9af9f3b22985693c6b",
+   "usual": 285604.5,
+   "low": 33167,
+   "mid": 82974,
+   "high": 581873,
+   "mean": 248925
+  },
+  {
+   "creator_id": "cf3ae7295817ae3bfad363a650bcb8dc2d5232968f82fadd61c1985b44f274ea",
+   "usual": 25064.5,
+   "low": 3619,
+   "mid": 24707,
+   "high": 73660,
+   "mean": 74124
+  },
+  {
+   "creator_id": "cf7a8a1a70d997918ba6611e4fe31e4273f803f7da4b50f098d8ecdd01651228",
+   "usual": 23809.5,
+   "low": 1781,
+   "mid": 22656,
+   "high": 83140,
+   "mean": 67970
+  },
+  {
+   "creator_id": "cfc167d3b58f7f2bf7f2df5e82d7777b78425706c0a75efa4adeb0d752bd07e9",
+   "usual": 289985.5,
+   "low": 39243,
+   "mid": 214778,
+   "high": 697516,
+   "mean": 644337
+  },
+  {
+   "creator_id": "cfda4394c75b6d086d377f548033f70df76b841e29ae092946222bf12f213de2",
+   "usual": 39.5,
+   "low": 3,
+   "mid": 15,
+   "high": 132,
+   "mean": 46
+  },
+  {
+   "creator_id": "d01555e69609f2d0d95b5c95baeac4d423f2f9197db6d1ebad8fb03a6ffcfda0",
+   "usual": 1091.0,
+   "low": 89,
+   "mid": 592,
+   "high": 3493,
+   "mean": 1778
+  },
+  {
+   "creator_id": "d067e5e66b35933679d6a2628ca97906e864cc8d50afbff9d7dd65cd1f8767d6",
+   "usual": 1023.5,
+   "low": 180,
+   "mid": 384,
+   "high": 2320,
+   "mean": 1154
+  },
+  {
+   "creator_id": "d09c3e24b4e18e12486172f165da8681adddffc3e6b219324255cf23a8763a88",
+   "usual": 33590.0,
+   "low": 6636,
+   "mid": 16918,
+   "high": 58555,
+   "mean": 50755
+  },
+  {
+   "creator_id": "d0b77998a09395ae6331d8a0eae6cb53adb73c8c56555febfe272659da967400",
+   "usual": 300552.0,
+   "low": 13406,
+   "mid": 62093,
+   "high": 459289,
+   "mean": 186280
+  },
+  {
+   "creator_id": "d0df5419c1cef542eee268cdf4c89522b1d7995860cffb37ef535857214f22e2",
+   "usual": 2829.5,
+   "low": 319,
+   "mid": 1305,
+   "high": 5169,
+   "mean": 3917
+  },
+  {
+   "creator_id": "d0e52a84f3ea5c56f119f7b8013b15251b1dfc6dd28eda10ea13321752cb1f31",
+   "usual": 22430.0,
+   "low": 2708,
+   "mid": 9483,
+   "high": 69040,
+   "mean": 28452
+  },
+  {
+   "creator_id": "d0f9e686107912c525def7b70d6a98883570752854ad628c938a59a20810b01f",
+   "usual": 269220.5,
+   "low": 23141,
+   "mid": 135840,
+   "high": 709300,
+   "mean": 407522
+  },
+  {
+   "creator_id": "d102e1c4d66a67e900f29a49feb21a5e9433e32f589a6ccae13ba37658276fe7",
+   "usual": 335.5,
+   "low": 43,
+   "mid": 276,
+   "high": 1158,
+   "mean": 830
+  },
+  {
+   "creator_id": "d13e43579708975faa93dee4f0da916d8c39433de164aa157e861b967221f829",
+   "usual": 28200.5,
+   "low": 1898,
+   "mid": 14705,
+   "high": 57849,
+   "mean": 44116
+  },
+  {
+   "creator_id": "d1616fa28496d9a6e160c656a865956b3e96a517f4d72f768f1b7d4c50d7ba86",
+   "usual": 143.0,
+   "low": 21,
+   "mid": 160,
+   "high": 763,
+   "mean": 483
+  },
+  {
+   "creator_id": "d16f8c3c627303fa4b39bb1615c8d3b4d5ed1b12f00a31520c6559d982d4c182",
+   "usual": 617.0,
+   "low": 14,
+   "mid": 275,
+   "high": 2457,
+   "mean": 826
+  },
+  {
+   "creator_id": "d170f2358228befb660d3b52a1814e9151ddad45d34f63e89ca278602b91cd0f",
+   "usual": 219565.0,
+   "low": 31901,
+   "mid": 70875,
+   "high": 363051,
+   "mean": 212627
+  },
+  {
+   "creator_id": "d2508c5b0343d45e76e67ac6a42e22ade24ebcc3c2e973ae0b03d9c8ce7e3573",
+   "usual": 35543.0,
+   "low": 2417,
+   "mid": 24869,
+   "high": 344841,
+   "mean": 74609
+  },
+  {
+   "creator_id": "d25e10c7072751f1dc946f6a6e2b2dbe01efdbafc54c2f042a762eb38c3adfd9",
+   "usual": 75376.0,
+   "low": 11972,
+   "mid": 41575,
+   "high": 101119,
+   "mean": 124727
+  },
+  {
+   "creator_id": "d262d02248dcf78ed5f3759945993a1b741807b4b4009f3e2eb909cc208e0423",
+   "usual": 1368.5,
+   "low": 87,
+   "mid": 374,
+   "high": 1347,
+   "mean": 1124
+  },
+  {
+   "creator_id": "d364d36c6b588c8c3d453b4894ad4a3a0c2a7ea5ccee2942b4cf06b4bd7473dc",
+   "usual": 558226.5,
+   "low": 122781,
+   "mid": 512255,
+   "high": 2006720,
+   "mean": 1536766
+  },
+  {
+   "creator_id": "d3786b63d24259d0951f594432adc75a95fb5d2676a96598369247a22bde5b73",
+   "usual": 1401.0,
+   "low": 211,
+   "mid": 883,
+   "high": 4193,
+   "mean": 2650
+  },
+  {
+   "creator_id": "d4617ef17f7df568d2c54a5996b7f9777bb2a72a1977bb4ca1b66453cf146d4c",
+   "usual": 170657.5,
+   "low": 36952,
+   "mid": 147432,
+   "high": 491727,
+   "mean": 442298
+  },
+  {
+   "creator_id": "d47bff75c6434fea5ae69703f8f8a23dda233e466021bf959bf15cd630cfea1e",
+   "usual": 1407.5,
+   "low": 257,
+   "mid": 2657,
+   "high": 90727,
+   "mean": 7974
+  },
+  {
+   "creator_id": "d4eb906cffcbd17aadc4499ec500e6dee1c62a7eab0ea872f53793e8e4d69d8a",
+   "usual": 3002.5,
+   "low": 57,
+   "mid": 1333,
+   "high": 17337,
+   "mean": 4001
+  },
+  {
+   "creator_id": "d56d1eb8e2283eea25f3c76dc82985be0a9f355b7f38427afb00034070014dd3",
+   "usual": 34.0,
+   "low": 6,
+   "mid": 39,
+   "high": 496,
+   "mean": 118
+  },
+  {
+   "creator_id": "d5d7911b6e1f7976b2688b9fd65e6ecfa802874075a9a3d2c4b5951934d5cd3e",
+   "usual": 369.5,
+   "low": 72,
+   "mid": 167,
+   "high": 605,
+   "mean": 503
+  },
+  {
+   "creator_id": "d5ee57bd3bf18448a41c9ab7cd4d64bc557fee2680e13dad236516d6419074c1",
+   "usual": 171253.0,
+   "low": 25066,
+   "mid": 45494,
+   "high": 456860,
+   "mean": 136483
+  },
+  {
+   "creator_id": "d68879a35da5bab886ce183636ccf6827647731891cafcade0c83c860e2d812e",
+   "usual": 231.5,
+   "low": 13,
+   "mid": 117,
+   "high": 971,
+   "mean": 354
+  },
+  {
+   "creator_id": "d701c903d8a54b31e67ddf1e42fa190d30e64489c21b25e783c3a2fcc42976c6",
+   "usual": 263.0,
+   "low": 102,
+   "mid": 504,
+   "high": 1647,
+   "mean": 1514
+  },
+  {
+   "creator_id": "d724e1dd5c1bfc8a17a1e41d48875e3c801ece1fea6dab61af20e3e3bcc3204f",
+   "usual": 131764.0,
+   "low": 15876,
+   "mid": 81348,
+   "high": 651367,
+   "mean": 244045
+  },
+  {
+   "creator_id": "d7261280ad9cbb215122c2690ae9ff11d0aca8cea9824b53928c457196764ff4",
+   "usual": 23701.0,
+   "low": 3142,
+   "mid": 19327,
+   "high": 137211,
+   "mean": 57983
+  },
+  {
+   "creator_id": "d7af5c5f3baea806a8a8ebfc871cb4dfbe0f89752cb92163aa8db5d43a6aeeef",
+   "usual": 1465.0,
+   "low": 323,
+   "mid": 698,
+   "high": 2007,
+   "mean": 2096
+  },
+  {
+   "creator_id": "d804201632c41c47d7eec4e6684bcd14a252870497bc2e3dccf6e1e97d7c1d5b",
+   "usual": 784442.0,
+   "low": 7522,
+   "mid": 93163,
+   "high": 1820128,
+   "mean": 279490
+  },
+  {
+   "creator_id": "d83047a8b24ad35d9539c6a07a3ecc081501e1fe9a1f879d7c10362f4331a365",
+   "usual": 19569.0,
+   "low": 289,
+   "mid": 10073,
+   "high": 138312,
+   "mean": 30222
+  },
+  {
+   "creator_id": "d8ab74e5a40d422231442244aeeb69fa0d70dc4726ae7525a40b2a5c54cb95fc",
+   "usual": 7061.0,
+   "low": 1214,
+   "mid": 7641,
+   "high": 16155,
+   "mean": 22925
+  },
+  {
+   "creator_id": "d8efc69280dbf695185d97bdf38e99acefc06db5c37a1636124da0e1ca106259",
+   "usual": 602.5,
+   "low": 43,
+   "mid": 199,
+   "high": 1214,
+   "mean": 599
+  },
+  {
+   "creator_id": "d915ffcf51502b79761626e9e79150b4ccdf33b2c245106ab2a7a50212bb6a9e",
+   "usual": 670208.0,
+   "low": 225684,
+   "mid": 578743,
+   "high": 2650213,
+   "mean": 1736231
+  },
+  {
+   "creator_id": "d91b02297014b769d4143b272d7827acdd8586aeeb3c369e283e49dd2da2d04d",
+   "usual": 842.5,
+   "low": 21,
+   "mid": 356,
+   "high": 2028,
+   "mean": 1069
+  },
+  {
+   "creator_id": "d93c657c1ace1470174a8cecde727781b8934faff4feb1b25d9737cb5228a087",
+   "usual": 185.5,
+   "low": 29,
+   "mid": 244,
+   "high": 1144,
+   "mean": 734
+  },
+  {
+   "creator_id": "d9427aba659da629daa774335a0f2cc9a161ceea128b46a696256de011f5b0f8",
+   "usual": 322.5,
+   "low": 45,
+   "mid": 348,
+   "high": 2229,
+   "mean": 1047
+  },
+  {
+   "creator_id": "d95fac06228341f084e7d1a5a856c7a6ba59ce10c6f873700946c106a475d7a1",
+   "usual": 510.0,
+   "low": 10,
+   "mid": 271,
+   "high": 1742,
+   "mean": 816
+  },
+  {
+   "creator_id": "d9afc9cfa92b7b1361429ca90479e4b38d5403363364b38f80d1fcffeee560d2",
+   "usual": 238.5,
+   "low": 39,
+   "mid": 199,
+   "high": 1720,
+   "mean": 598
+  },
+  {
+   "creator_id": "d9ec363d552155f5c8f3d94cbcad693a25a0374151c54b66693cac655f73daaf",
+   "usual": 237005.0,
+   "low": 18188,
+   "mid": 135889,
+   "high": 460653,
+   "mean": 407670
+  },
+  {
+   "creator_id": "da713ce5c80f3a30b3cf8c612761301b081a827566ce77154d4f195eaba85325",
+   "usual": 111.0,
+   "low": 2,
+   "mid": 28,
+   "high": 353,
+   "mean": 87
+  },
+  {
+   "creator_id": "dae2da3461e84c0a53732e9e25f53f14a043ebc02f0ee7edd36f6b50b961675f",
+   "usual": 152850.0,
+   "low": 18761,
+   "mid": 100631,
+   "high": 474458,
+   "mean": 301894
+  },
+  {
+   "creator_id": "db21c339e203910609cd24d49a503d4a15134db4a5f7d8ddea1d7969f697a3de",
+   "usual": 5271.5,
+   "low": 582,
+   "mid": 2969,
+   "high": 9605,
+   "mean": 8910
+  },
+  {
+   "creator_id": "db221b5bf547b68c4e0f0b566b7907a9a4a477cab8cb9a522b1a0e24fceabf71",
+   "usual": 6262722.5,
+   "low": 692649,
+   "mid": 2608020,
+   "high": 14081571,
+   "mean": 7824063
+  },
+  {
+   "creator_id": "db89d820e5bab3d769f37af1f60501ae1e762a04601a7e39170474902b36402c",
+   "usual": 6956.5,
+   "low": 1293,
+   "mid": 4206,
+   "high": 14960,
+   "mean": 12620
+  },
+  {
+   "creator_id": "dbd8417d5d003c252e146a0728ac0408a34f9dbe675cca2cde492cf347a9eb99",
+   "usual": 64688.0,
+   "low": 5172,
+   "mid": 39879,
+   "high": 133788,
+   "mean": 119640
+  },
+  {
+   "creator_id": "dc7695cd7877cbf7ed464b25adc17ae18ff6bdfa0283845282fb37cc44594956",
+   "usual": 559.0,
+   "low": 9,
+   "mid": 120,
+   "high": 1517,
+   "mean": 362
+  },
+  {
+   "creator_id": "dce11cc0f610d82d64f084fe720d72c34bf75f6e0e03e08e92fda42447e2eb39",
+   "usual": 90.0,
+   "low": 9,
+   "mid": 95,
+   "high": 680,
+   "mean": 287
+  },
+  {
+   "creator_id": "dd03cac466086d0b303965e40396abf411e9ec4231e8a02c5397850db9daa221",
+   "usual": 101022.5,
+   "low": 14200,
+   "mid": 38538,
+   "high": 155228,
+   "mean": 115617
+  },
+  {
+   "creator_id": "dd2cb6b5cd275b828dddc55246b65ced2432af128d1072b106036d3b6181b013",
+   "usual": 10438.5,
+   "low": 484,
+   "mid": 3153,
+   "high": 22241,
+   "mean": 9462
+  },
+  {
+   "creator_id": "dd30ea030bd69188e489f0cae7a6bed9d7c46aae796f0bbd32021f9a21ad9216",
+   "usual": 12600.5,
+   "low": 1043,
+   "mid": 9007,
+   "high": 50686,
+   "mean": 27022
+  },
+  {
+   "creator_id": "ddcc9b35f482314a33bbed7ba6586b4291fe70bcfcf5294618ad951d510f64b7",
+   "usual": 165.0,
+   "low": 8,
+   "mid": 36,
+   "high": 505,
+   "mean": 110
+  },
+  {
+   "creator_id": "de094481e10090d1289d2d02ff397bc583aac92825c9da756be9fd6864c3a527",
+   "usual": 47395.5,
+   "low": 7176,
+   "mid": 51117,
+   "high": 111033,
+   "mean": 153353
+  },
+  {
+   "creator_id": "de20f74a6cebd3f2097e3ece51156160ea0c1792c7e83148b04e0982df2ac6a6",
+   "usual": 6105.0,
+   "low": 1355,
+   "mid": 3150,
+   "high": 7940,
+   "mean": 9453
+  },
+  {
+   "creator_id": "de6ad57df43c78b9e3010927c37e5a681a3e36551bee31595a45bbc1a0a6ed29",
+   "usual": 3480.0,
+   "low": 30,
+   "mid": 1903,
+   "high": 15802,
+   "mean": 5710
+  },
+  {
+   "creator_id": "deefccd9ef58b91e676d35766e3847038887608a50ee49351ec10c1729099d40",
+   "usual": 128.5,
+   "low": 32,
+   "mid": 140,
+   "high": 751,
+   "mean": 421
+  },
+  {
+   "creator_id": "df05f8c0a69cbf17c624fe77495bd18517918333734849c63dea97b9cc6b07c2",
+   "usual": 522790.5,
+   "low": 64595,
+   "mid": 244201,
+   "high": 1049744,
+   "mean": 732604
+  },
+  {
+   "creator_id": "df284248a2fa748c88b1b7ed4b855d0a90e5147cb63005d56b914d74bef50344",
+   "usual": 8057.5,
+   "low": 945,
+   "mid": 5922,
+   "high": 27816,
+   "mean": 17769
+  },
+  {
+   "creator_id": "df292e533849c43ee47df9ef9094ae0c30a6b05e1928d21392fc4bfc3394ca85",
+   "usual": 37853.5,
+   "low": 6179,
+   "mid": 36786,
+   "high": 575133,
+   "mean": 110360
+  },
+  {
+   "creator_id": "dff2c9656d67a303ba989eec2796affd4d7efc7fcd2cae7f89a22102a238bb7b",
+   "usual": 241.5,
+   "low": 31,
+   "mid": 171,
+   "high": 1229,
+   "mean": 516
+  },
+  {
+   "creator_id": "e039dac828748a1482bcef27bb238e631d789d0bd8f00c0ae76d0871eca9f3eb",
+   "usual": 81.0,
+   "low": 4,
+   "mid": 88,
+   "high": 777,
+   "mean": 266
+  },
+  {
+   "creator_id": "e09d0d738bc3a4d639b912c7850b87ffc93ea1a3e8b602ea8c6daa33a6272a36",
+   "usual": 386897.5,
+   "low": 77985,
+   "mid": 229125,
+   "high": 953302,
+   "mean": 687377
+  },
+  {
+   "creator_id": "e10b3a4b741501c4db44c6b589e066757e6c51af9e3ecccf0e97b51c2b57b842",
+   "usual": 11350.5,
+   "low": 897,
+   "mid": 6708,
+   "high": 34992,
+   "mean": 20127
+  },
+  {
+   "creator_id": "e1425d560a8e52a3080250145bb8ae3f9e501913043ad168d1d0d0e0a1ff36e9",
+   "usual": 84116.0,
+   "low": 15247,
+   "mid": 60233,
+   "high": 377063,
+   "mean": 180701
+  },
+  {
+   "creator_id": "e185c90a1d1a93d266177156236e355ab60e14ec397c4c63c77c9be4d1601051",
+   "usual": 4732.0,
+   "low": 298,
+   "mid": 1300,
+   "high": 8356,
+   "mean": 3901
+  },
+  {
+   "creator_id": "e1a4c3c942831ef59c06c03488f49d1e378f4815233075e3e89e0c7c81f14bee",
+   "usual": 33.5,
+   "low": 14,
+   "mid": 97,
+   "high": 1001,
+   "mean": 292
+  },
+  {
+   "creator_id": "e1a7ad67372b8df0e581d76a6e2312e03afeb36c94da2c53d3edc39d05d29249",
+   "usual": 792.5,
+   "low": 319,
+   "mid": 677,
+   "high": 2845,
+   "mean": 2034
+  },
+  {
+   "creator_id": "e37a2272b83e4671f270f8409b6a718c474a9bf715827cf5cf8385e8ddc3538d",
+   "usual": 10840.0,
+   "low": 959,
+   "mid": 4007,
+   "high": 54614,
+   "mean": 12024
+  },
+  {
+   "creator_id": "e402ee2c45c056579e0aef007533b0e7265002db0575b041b8512db4d6ec8c06",
+   "usual": 1627.0,
+   "low": 162,
+   "mid": 944,
+   "high": 7734,
+   "mean": 2835
+  },
+  {
+   "creator_id": "e42f85ce414e983cb039f23ab51ab582ff4888f6c6211194c9715f96931e0183",
+   "usual": 3990.5,
+   "low": 583,
+   "mid": 1386,
+   "high": 6976,
+   "mean": 4159
+  },
+  {
+   "creator_id": "e43b86ddaf078c89bedfae458a83f10648eeb7975ed414718f9984b204c35d03",
+   "usual": 3724.5,
+   "low": 2332,
+   "mid": 4621,
+   "high": 39433,
+   "mean": 13864
+  },
+  {
+   "creator_id": "e56458e6ab8e775226121fdd759d9fb1543064a5f9751fcea05534597be4cb01",
+   "usual": 308.0,
+   "low": 46,
+   "mid": 351,
+   "high": 1205,
+   "mean": 1056
+  },
+  {
+   "creator_id": "e592a11192869127ba336eb7fe7a596ff0de9f10e973a31df7705568747861b1",
+   "usual": 3848.0,
+   "low": 173,
+   "mid": 546,
+   "high": 10231,
+   "mean": 1639
+  },
+  {
+   "creator_id": "e605fd20387c77ea03fbfa41215e5fc2128e51a84ee258e28d1772d6bce891c6",
+   "usual": 3524167.0,
+   "low": 199097,
+   "mid": 1829362,
+   "high": 8561525,
+   "mean": 5488088
+  },
+  {
+   "creator_id": "e616271b5811c5577941928ce8df53b822b30d0850cd0cb22c33df0dfd0a747d",
+   "usual": 129744.0,
+   "low": 24725,
+   "mid": 44088,
+   "high": 251553,
+   "mean": 132265
+  },
+  {
+   "creator_id": "e61e1b712d9f2b266b4d599af51ee1ebe566c531438a2edbf041916037565e23",
+   "usual": 203.0,
+   "low": 3,
+   "mid": 52,
+   "high": 1046,
+   "mean": 159
+  },
+  {
+   "creator_id": "e62d28a4d190affd708e61b1205465c5533b0efff83ad1b949b8308998919bb0",
+   "usual": 4391.0,
+   "low": 1453,
+   "mid": 3060,
+   "high": 18954,
+   "mean": 9182
+  },
+  {
+   "creator_id": "e657c0c53b37e16edc5ecee244d459fe70b4c957e67cf5c1f8ec5caa5e2d8ba7",
+   "usual": 259.5,
+   "low": 23,
+   "mid": 180,
+   "high": 833,
+   "mean": 541
+  },
+  {
+   "creator_id": "e668f6ba050a13ac0920a3689e84afc80cf5044f384be3546b1f68d323388e2f",
+   "usual": 20067.5,
+   "low": 5077,
+   "mid": 15635,
+   "high": 127935,
+   "mean": 46907
+  },
+  {
+   "creator_id": "e67813e5c37fd958ee6a5f52defb373c997cde762ce7ffa91c0bb256f47a3fac",
+   "usual": 304433.5,
+   "low": 42963,
+   "mid": 185643,
+   "high": 1400275,
+   "mean": 556932
+  },
+  {
+   "creator_id": "e6781da30808b02059d778aa6d61bcc4c7673264522bea6c7a01fa567d43c65c",
+   "usual": 6029.0,
+   "low": 638,
+   "mid": 1532,
+   "high": 9059,
+   "mean": 4599
+  },
+  {
+   "creator_id": "e6e9809e88b47d21fc67919cd8a3163595e0535ea3781bd5f2aaf07b85369ab8",
+   "usual": 441196.0,
+   "low": 109282,
+   "mid": 363303,
+   "high": 1906198,
+   "mean": 1089912
+  },
+  {
+   "creator_id": "e722a7a0f72fdbed7b4bf646d2c7255145455794432fc72fb6f40109e07dc572",
+   "usual": 8007.5,
+   "low": 1573,
+   "mid": 5048,
+   "high": 22349,
+   "mean": 15145
+  },
+  {
+   "creator_id": "e7717a8cc1050e9a284f0041d975d5b30b5e2ee75155ab87d6efae00b1be0b10",
+   "usual": 308955.5,
+   "low": 43270,
+   "mid": 122800,
+   "high": 582413,
+   "mean": 368401
+  },
+  {
+   "creator_id": "e7d09d3ac4bc373172b783580b9ddca018fbb7c6d19c0b24ba807fec43844134",
+   "usual": 455890.5,
+   "low": 35489,
+   "mid": 309308,
+   "high": 2221488,
+   "mean": 927926
+  },
+  {
+   "creator_id": "e7dfebb901dc8a943b0077bbf80fbb3dc298e5acbe4166ccd2091a7f022e360d",
+   "usual": 300.5,
+   "low": 17,
+   "mid": 209,
+   "high": 1477,
+   "mean": 630
+  },
+  {
+   "creator_id": "e7e35f19a604a98caa475a098af74666a97b50c6b59087da76795b26e7a7213a",
+   "usual": 12199.0,
+   "low": 1302,
+   "mid": 6845,
+   "high": 65325,
+   "mean": 20536
+  },
+  {
+   "creator_id": "e8f76024dee55c3f28c40bf363ab5f4f4444ab0c459b443b5191226952b343cc",
+   "usual": 2516.0,
+   "low": 400,
+   "mid": 1007,
+   "high": 3488,
+   "mean": 3022
+  },
+  {
+   "creator_id": "e93701de2aa80a80676194748db670e7d3433851957516ab9ac1e84fc4b32d96",
+   "usual": 2381.0,
+   "low": 124,
+   "mid": 826,
+   "high": 5519,
+   "mean": 2480
+  },
+  {
+   "creator_id": "ea64279713f2edab240e637a13f18110a07b35049a9c782c2f4262b71dee985d",
+   "usual": 1180.0,
+   "low": 270,
+   "mid": 933,
+   "high": 35150,
+   "mean": 2802
+  },
+  {
+   "creator_id": "eadcb20a94d02454ddc4251748c9bbdd41103b64ea0c67ae8910dac63ac024a3",
+   "usual": 144193.5,
+   "low": 25028,
+   "mid": 148659,
+   "high": 866680,
+   "mean": 445979
+  },
+  {
+   "creator_id": "eaeb2142594ed23ee704a661b94551a943b87f14aaec26b2606a9ca175365856",
+   "usual": 881.5,
+   "low": 98,
+   "mid": 661,
+   "high": 2044,
+   "mean": 1985
+  },
+  {
+   "creator_id": "eb397f6f68d30205cf2d0bad7c20d6bcf2a452348976f8578f1689ac657c9c64",
+   "usual": 1136.5,
+   "low": 414,
+   "mid": 969,
+   "high": 8959,
+   "mean": 2909
+  },
+  {
+   "creator_id": "eba9c00391501347bc90560e04e6a939f4ca5a0a0a94d26731ec69beceebf2b1",
+   "usual": 708.0,
+   "low": 88,
+   "mid": 229,
+   "high": 2358,
+   "mean": 688
+  },
+  {
+   "creator_id": "ebb07bbfd2f128014518d465db6598ea16809a3cb55149697a8c154130c4b749",
+   "usual": 95864.5,
+   "low": 12861,
+   "mid": 81594,
+   "high": 347011,
+   "mean": 244785
+  },
+  {
+   "creator_id": "ec678cc00e029c84680b9b92095b01127b4f85ac8d5e501af0fa41796861a748",
+   "usual": 1621.0,
+   "low": 308,
+   "mid": 999,
+   "high": 2335,
+   "mean": 2999
+  },
+  {
+   "creator_id": "eca6c717039f6a90fd2586733eca1f28345196e40ec930a06b686b12156516d0",
+   "usual": 25.0,
+   "low": 7,
+   "mid": 51,
+   "high": 291,
+   "mean": 156
+  },
+  {
+   "creator_id": "ed2033373de2e5e090c9d0f95db724a01c2b046bf9642684856710829f89c04e",
+   "usual": 6240.0,
+   "low": 1348,
+   "mid": 2732,
+   "high": 12974,
+   "mean": 8199
+  },
+  {
+   "creator_id": "ed2129ee091854e0a6072c31128d62a530ccb8b626d7e356d7b5f4d2e473f219",
+   "usual": 453.5,
+   "low": 4,
+   "mid": 91,
+   "high": 944,
+   "mean": 276
+  },
+  {
+   "creator_id": "ed3f6aaa5f5d020a6c873c3a532c5452b49b086ae995ee8e9ada2d45afc78b5c",
+   "usual": 4337.0,
+   "low": 823,
+   "mid": 3025,
+   "high": 11160,
+   "mean": 9078
+  },
+  {
+   "creator_id": "ed8331585f3a5d783c59da7588cd8a290a79b53531c70a7f44751d33eb8bc406",
+   "usual": 1021.0,
+   "low": 224,
+   "mid": 3988,
+   "high": 9976,
+   "mean": 11966
+  },
+  {
+   "creator_id": "ed9672e88d825ccd397f3cecaf1092923a142b61ddca31d7e38e92fe5e2621bd",
+   "usual": 229.0,
+   "low": 71,
+   "mid": 202,
+   "high": 1178,
+   "mean": 608
+  },
+  {
+   "creator_id": "edc244d4225db8b557474e037d383606158abd04b0ec68726b875952e398e0bf",
+   "usual": 133520.0,
+   "low": 14015,
+   "mid": 20733,
+   "high": 217104,
+   "mean": 62200
+  },
+  {
+   "creator_id": "ef4c6b2cabd9ca98b0d006636dc0d51d90a3b1e64a85905bb5b824fda48481e8",
+   "usual": 7417.5,
+   "low": 1342,
+   "mid": 6250,
+   "high": 14598,
+   "mean": 18751
+  },
+  {
+   "creator_id": "efe598cfaeddbd658bec78a22055e537fac4fd142a085892aef38c9e0eb95fd7",
+   "usual": 9081.0,
+   "low": 1709,
+   "mid": 4215,
+   "high": 15135,
+   "mean": 12646
+  },
+  {
+   "creator_id": "f00a2b7d2b413ebbee02b25595b54dfa14820b25f5f62443a21cbfc91b8efd87",
+   "usual": 1278.0,
+   "low": 132,
+   "mid": 739,
+   "high": 4081,
+   "mean": 2219
+  },
+  {
+   "creator_id": "f00b833597c3429798e2b2be6292a11fcab83b0cea3278d8e358dbb47b32b755",
+   "usual": 704.5,
+   "low": 198,
+   "mid": 588,
+   "high": 1473,
+   "mean": 1767
+  },
+  {
+   "creator_id": "f00d1e44df70a0a76e25d4bd04a0d84c705af811473763356672268196758b6e",
+   "usual": 639.0,
+   "low": 155,
+   "mid": 872,
+   "high": 2187,
+   "mean": 2618
+  },
+  {
+   "creator_id": "f00eca27b94159d364f72ea28a726a82e075271969824dff2ddddaf71e30a033",
+   "usual": 810.0,
+   "low": 182,
+   "mid": 990,
+   "high": 3405,
+   "mean": 2971
+  },
+  {
+   "creator_id": "f0176166ddb6fcd4cd2b97e9d0639445c52592495f0c65ca1582cee2fb98fe64",
+   "usual": 220955.0,
+   "low": 37912,
+   "mid": 167458,
+   "high": 494478,
+   "mean": 502376
+  },
+  {
+   "creator_id": "f02711e4b379088d3ddf165bad2b20b0779aaa0dd7f1704bb16d34b26bc72511",
+   "usual": 284.0,
+   "low": 30,
+   "mid": 248,
+   "high": 1338,
+   "mean": 745
+  },
+  {
+   "creator_id": "f083c61e667209e52d62586a27cddca2b7dd689f193922125bb443e1efb664d1",
+   "usual": 1112.5,
+   "low": 223,
+   "mid": 824,
+   "high": 3652,
+   "mean": 2473
+  },
+  {
+   "creator_id": "f0862fa717651e44b94aa09063d7307e0748d3bb5a3c577b836ac6ebe0acbd18",
+   "usual": 49132.0,
+   "low": 572,
+   "mid": 16940,
+   "high": 220394,
+   "mean": 50822
+  },
+  {
+   "creator_id": "f0e33072c395c3b420c5ea85433a6d38d72e92e9a740b6ad1297a6d2b2ef7231",
+   "usual": 16.5,
+   "low": 4,
+   "mid": 25,
+   "high": 290,
+   "mean": 77
+  },
+  {
+   "creator_id": "f0f97e041e2d6dc466de1191ea29311d71eb87e3b89ec6545a7336925a1f7236",
+   "usual": 2513.0,
+   "low": 207,
+   "mid": 1129,
+   "high": 4619,
+   "mean": 3388
+  },
+  {
+   "creator_id": "f0fa2145eaf7f17141579cbaf064f4ebb656d9227f9c19dccab0c735c418cd2f",
+   "usual": 558.0,
+   "low": 154,
+   "mid": 585,
+   "high": 1740,
+   "mean": 1756
+  },
+  {
+   "creator_id": "f11db8ab28ae0cf7ec730beb7f40d0cda10ace0ae2c81abad8c4edf670565478",
+   "usual": 514.5,
+   "low": 5,
+   "mid": 528,
+   "high": 1649,
+   "mean": 1585
+  },
+  {
+   "creator_id": "f172adb9371319e620e14f55e74f17591530a08ced12e736e1bcdd0ec48b8f1d",
+   "usual": 88274.0,
+   "low": 11962,
+   "mid": 33617,
+   "high": 156262,
+   "mean": 100853
+  },
+  {
+   "creator_id": "f1901ac480995da0c0bc9da39d6e96dfcaf5989b3324044b935d1b70f7444bd0",
+   "usual": 19765.0,
+   "low": 239,
+   "mid": 2058,
+   "high": 60238,
+   "mean": 6175
+  },
+  {
+   "creator_id": "f1bf1b338d6074fa84891113ff4d6d10562960f5be639303f7e1811a5695f1f3",
+   "usual": 129693.0,
+   "low": 6723,
+   "mid": 52213,
+   "high": 503422,
+   "mean": 156640
+  },
+  {
+   "creator_id": "f2a841b215780b4075d2d9d31078459910ccb6ae53e49562153a12f8cdee714f",
+   "usual": 385208.0,
+   "low": 90513,
+   "mid": 462444,
+   "high": 2245422,
+   "mean": 1387335
+  },
+  {
+   "creator_id": "f2b1a75dd76b119ec65f5f8912e2ba8289bf432dccc4f8994721715e65ab717f",
+   "usual": 246.5,
+   "low": 33,
+   "mid": 144,
+   "high": 1133,
+   "mean": 434
+  },
+  {
+   "creator_id": "f358fafb5f16c3e7b3f4f71c56be999b918aba2c8ef4238032269e296e61d656",
+   "usual": 10776.0,
+   "low": 159,
+   "mid": 1668,
+   "high": 49102,
+   "mean": 5005
+  },
+  {
+   "creator_id": "f35b385fe1f8d9feaa55b196bbc50b8824928fb36777cc06983a24c2af191d3a",
+   "usual": 9013.5,
+   "low": 1598,
+   "mid": 5342,
+   "high": 19833,
+   "mean": 16029
+  },
+  {
+   "creator_id": "f3b6cacee85bcc36f976744986384505638aafb33c125876e1e8771aaa8224b9",
+   "usual": 723.5,
+   "low": 30,
+   "mid": 106,
+   "high": 1303,
+   "mean": 321
+  },
+  {
+   "creator_id": "f443e56ba9ac514832b887b36fedaaaeb439db978341488a5433709d824658f5",
+   "usual": 47448.5,
+   "low": 4754,
+   "mid": 39471,
+   "high": 179138,
+   "mean": 118414
+  },
+  {
+   "creator_id": "f4b90a62c588d4b8b74a066df108bdfa9b70f9ea3de91e5ddee21affdf98206a",
+   "usual": 1531.5,
+   "low": 440,
+   "mid": 1292,
+   "high": 6302,
+   "mean": 3879
+  },
+  {
+   "creator_id": "f4e636eb0a30111980f94573e51e763303ad2b3f6f0cfaad22f9c4eb1d29cd1d",
+   "usual": 844.5,
+   "low": 77,
+   "mid": 688,
+   "high": 2195,
+   "mean": 2067
+  },
+  {
+   "creator_id": "f59dfae665f5995d0e57ef05a4ec4fd12479092a035a14e512ed92b3ab4bdf60",
+   "usual": 19.0,
+   "low": 1,
+   "mid": 25,
+   "high": 114,
+   "mean": 76
+  },
+  {
+   "creator_id": "f5d3b54aba94cc7224cceffbe3d692642ba0afd0c0b77f6d41d6d5b2de8ef474",
+   "usual": 4512575.0,
+   "low": 525041,
+   "mid": 1399867,
+   "high": 6939522,
+   "mean": 4199604
+  },
+  {
+   "creator_id": "f5f668684e4dd1d68d6ff3405a28a208f632c147a838a35073bc4130ef88fe60",
+   "usual": 25119.0,
+   "low": 9368,
+   "mid": 23185,
+   "high": 88068,
+   "mean": 69558
+  },
+  {
+   "creator_id": "f63fc1596d2c0ffeca4cb0c3bba5509113f1cea82299e26f7fbc26d7a254a097",
+   "usual": 399614.0,
+   "low": 56225,
+   "mid": 383456,
+   "high": 1808968,
+   "mean": 1150369
+  },
+  {
+   "creator_id": "f65646111d92a8cffcbd9d6ad85a75953a0c0aea480382beb15ad5cba2cdc45f",
+   "usual": 1977.0,
+   "low": 392,
+   "mid": 1611,
+   "high": 9584,
+   "mean": 4834
+  },
+  {
+   "creator_id": "f6b40f77f26d6566d2464810464688fa3afd8094566c06151c95dca3f9946f97",
+   "usual": 10078.5,
+   "low": 1628,
+   "mid": 4636,
+   "high": 49282,
+   "mean": 13909
+  },
+  {
+   "creator_id": "f6bb111ac4a302f370926c35202364060e3ee095fb2befab805af797dfe07d1e",
+   "usual": 45709.5,
+   "low": 4009,
+   "mid": 24707,
+   "high": 115131,
+   "mean": 74124
+  },
+  {
+   "creator_id": "f70f040fc40f6acc18f3a39a047bd64bb2aeade3b1fb25b33c6ae12dd8c25d15",
+   "usual": 852.5,
+   "low": 198,
+   "mid": 1416,
+   "high": 10319,
+   "mean": 4251
+  },
+  {
+   "creator_id": "f841604a1b9093631491a86953d36093da0aa0ee59fda0fff7773bb5fc6e2260",
+   "usual": 107679.0,
+   "low": 22360,
+   "mid": 105230,
+   "high": 684041,
+   "mean": 315692
+  },
+  {
+   "creator_id": "f867513be7843c8733020ff125d81b80d5204a58f88fcf50e161d3da533e7c43",
+   "usual": 578518.0,
+   "low": 64070,
+   "mid": 236775,
+   "high": 3395850,
+   "mean": 710328
+  },
+  {
+   "creator_id": "f8d2e6427893f555c7582ed2be6e4bf77c8fd009c6cdccc1525cdf1a03b4bc42",
+   "usual": 440.5,
+   "low": 37,
+   "mid": 328,
+   "high": 1407,
+   "mean": 985
+  },
+  {
+   "creator_id": "f956756942d9a8cc30d4528f1dbb329a3b488bb1bbd99d28633c4e4032fd1e31",
+   "usual": 113.5,
+   "low": 20,
+   "mid": 133,
+   "high": 710,
+   "mean": 402
+  },
+  {
+   "creator_id": "f97f0bb350e9be8d1db3b93a09cc854d46794a7d400051e04c020ea43b375209",
+   "usual": 491.0,
+   "low": 51,
+   "mid": 473,
+   "high": 6569,
+   "mean": 1421
+  },
+  {
+   "creator_id": "f9801fc2623d6c03131d9fd694b8b63299633d60fbb21686e18c043e98e57f3d",
+   "usual": 63328.0,
+   "low": 4052,
+   "mid": 31302,
+   "high": 147223,
+   "mean": 93909
+  },
+  {
+   "creator_id": "f99b4e177ee0591f5b551b148c0a8b402c0f30951e8bb011f6ba76ef7d6f5156",
+   "usual": 8258.5,
+   "low": 731,
+   "mid": 2380,
+   "high": 13220,
+   "mean": 7141
+  },
+  {
+   "creator_id": "f9ddaaf7d1a83ae756ce1f3568e5503d67ccbab96ac6d3d7eb1bd4f3daa31d4a",
+   "usual": 2432.5,
+   "low": 33,
+   "mid": 479,
+   "high": 8200,
+   "mean": 1439
+  },
+  {
+   "creator_id": "f9de4abe8a9c9a67faf37033ccc20fc762c839de5836227c5ca62716716f6a32",
+   "usual": 1504.5,
+   "low": 237,
+   "mid": 552,
+   "high": 4465,
+   "mean": 1658
+  },
+  {
+   "creator_id": "fa20b00bb48f4272a3e40e3f5e8f9d446daf2bd66e2d6bb928bcb2862f34caba",
+   "usual": 59.0,
+   "low": 16,
+   "mid": 63,
+   "high": 2208,
+   "mean": 192
+  },
+  {
+   "creator_id": "faa055f1f165b1ce861039c47acedc07280efc56a232daec87ec56be41ad2e48",
+   "usual": 14075.0,
+   "low": 3865,
+   "mid": 12564,
+   "high": 73743,
+   "mean": 37695
+  },
+  {
+   "creator_id": "fb4a294f8d522fdc9d30baa5f2acca0d50f1cdb4a745a2867b373fcffa206da3",
+   "usual": 25784.0,
+   "low": 7468,
+   "mid": 23202,
+   "high": 143012,
+   "mean": 69607
+  },
+  {
+   "creator_id": "fc06265f6e1361666ab26e0ad0d4b63eaf0f8b8c2aa4a0e3054fd23cd7fa1102",
+   "usual": 657.0,
+   "low": 14,
+   "mid": 342,
+   "high": 1547,
+   "mean": 1027
+  },
+  {
+   "creator_id": "fc31ce1f395d28d0805eb9b3623979aff62f84b0a64d88e281aa4d859952bc72",
+   "usual": 206471.0,
+   "low": 32283,
+   "mid": 170740,
+   "high": 1216890,
+   "mean": 512222
+  },
+  {
+   "creator_id": "fc82f62539698b6d3e9f528b913ac612a7f6c8c23d3cfdb0499c7fbd3f33d371",
+   "usual": 9688.5,
+   "low": 2573,
+   "mid": 9233,
+   "high": 65205,
+   "mean": 27700
+  },
+  {
+   "creator_id": "fcdd23780e2ac7fafeefbf7e36f9577bbf06e5d0898fda30ec1116dc8d80c59d",
+   "usual": 113526.0,
+   "low": 5208,
+   "mid": 83759,
+   "high": 496978,
+   "mean": 251279
+  },
+  {
+   "creator_id": "fe0fb079e226c35c1bab6201494aa3076cc04a417296866db7123cba2299dc1c",
+   "usual": 1298.0,
+   "low": 107,
+   "mid": 331,
+   "high": 1780,
+   "mean": 996
+  },
+  {
+   "creator_id": "ff15a9e672f8052874a5c4e78d9b0396430cd23aa220d5ff05442267539650ec",
+   "usual": 1736.0,
+   "low": 322,
+   "mid": 1558,
+   "high": 6921,
+   "mean": 4677
+  },
+  {
+   "creator_id": "ff23a07c334c70637b4ccf2be8e13e3dd5237afc2f49f623e145f617aaa2d4d8",
+   "usual": 358.5,
+   "low": 10,
+   "mid": 16,
+   "high": 1202,
+   "mean": 50
+  }
+ ]
+}

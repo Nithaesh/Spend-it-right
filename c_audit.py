@@ -609,6 +609,22 @@ def validate_numbers(text: str, allowed_numbers: list[float]) -> list[str]:
     return errs
 
 
+def parse_brief(text: str, topics_dict: dict[str, list[str]] | None = None, default_budget: int = 1_000_000) -> dict[str, Any]:
+    """Parse plain-language campaign brief into structured brief.json."""
+    topics_dict = topics_dict or read_topics()
+    low = (text or "").lower()
+    m_bud = re.search(r"(?:₹|rs\.?|inr)?\s*([\d,]{5,})", low)
+    budget = int(m_bud.group(1).replace(",", "")) if m_bud else default_budget
+    matched_topics = [t for t, kws in topics_dict.items() if t.lower() in low or any(str(k).lower() in low for k in kws)]
+    if not matched_topics:
+        matched_topics = list(topics_dict.keys())[:4]
+    avoid = [k for k, kws in AVOID_EXPANSIONS.items() if k in low or any(w in low for w in kws)]
+    lines = [ln.strip() for ln in (text or "").splitlines() if ln.strip()]
+    brand = lines[0][:80] if lines else "Custom Campaign"
+    goal = lines[1][:120] if len(lines) > 1 else "Maximize verified creator reach within budget"
+    return {"brand": brand, "goal": goal, "topics": matched_topics, "avoid": avoid, "budget": budget}
+
+
 def build_decisions(audit_rows: list[dict[str, Any]], intel_obj: dict[str, Any], trend_obj: dict[str, Any], creators: pd.DataFrame, niche_map: dict[str, str]) -> dict[str, Any]:
     intel_map = {str(r["creator_id"]): r for r in intel_obj["creators"]}
     price_map = {str(r.creator_id): price(int(r.followers)) for r in creators.itertuples()}

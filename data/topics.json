@@ -1,38 +1,244 @@
 {
- "skincare": [
-  "skincare"
+ "acne_care": [
+  "acne",
+  "pimple",
+  "pimples"
  ],
- "sunscreen": [
-  "sunscreen"
+ "glass_skin": [
+  "glass skin"
  ],
- "beauty": [
-  "beauty"
+ "glowing_skin": [
+  "glowing skin",
+  "glow skin"
  ],
- "outdoor": [
-  "outdoor"
+ "skin_whitening": [
+  "skin whitening",
+  "whitening"
  ],
- "gaming": [
-  "gaming"
+ "skin_brightening": [
+  "skin brightening",
+  "brightening"
  ],
- "tech": [
-  "tech"
+ "anti_aging": [
+  "anti aging",
+  "anti-aging"
  ],
- "esports": [
-  "esports"
+ "oily_skin": [
+  "oily skin"
  ],
- "headset": [
-  "headset"
+ "dry_skin": [
+  "dry skin"
  ],
- "fitness": [
-  "fitness"
+ "dark_spots": [
+  "dark spots",
+  "dark spot"
  ],
- "cooking": [
-  "cooking"
+ "pigmentation": [
+  "pigmentation"
  ],
- "snacks": [
-  "snacks"
+ "face_pack": [
+  "face pack"
  ],
- "routine": [
-  "routine"
+ "face_wash": [
+  "face wash"
+ ],
+ "face_mask": [
+  "face mask"
+ ],
+ "vitamin_c_serum": [
+  "vitamin c",
+  "vit c"
+ ],
+ "face_serum": [
+  "serum"
+ ],
+ "retinol": [
+  "retinol"
+ ],
+ "niacinamide": [
+  "niacinamide"
+ ],
+ "moisturizer": [
+  "moisturizer",
+  "moisturiser"
+ ],
+ "mineral_sunscreen": [
+  "mineral sunscreen"
+ ],
+ "sunscreen_review": [
+  "sunscreen review"
+ ],
+ "spf_50": [
+  "spf 50",
+  "spf50"
+ ],
+ "under_eye_care": [
+  "under eye",
+  "dark circles"
+ ],
+ "lip_care": [
+  "lip care",
+  "lip balm"
+ ],
+ "body_care": [
+  "body care",
+  "body lotion"
+ ],
+ "korean_skincare": [
+  "korean skincare",
+  "korean skin care"
+ ],
+ "exfoliation": [
+  "exfoliate",
+  "exfoliation",
+  "scrub"
+ ],
+ "toner": [
+  "toner"
+ ],
+ "hair_mask": [
+  "hair mask"
+ ],
+ "hair_oil": [
+  "hair oil"
+ ],
+ "hair_growth": [
+  "hair growth"
+ ],
+ "hair_fall": [
+  "hair fall",
+  "hair loss"
+ ],
+ "hair_transplant": [
+  "hair transplant"
+ ],
+ "hair_coloring": [
+  "hair color",
+  "hair colour",
+  "hair dye"
+ ],
+ "dandruff_care": [
+  "dandruff"
+ ],
+ "frizzy_hair": [
+  "frizzy hair",
+  "frizz"
+ ],
+ "long_hair": [
+  "long hair"
+ ],
+ "conditioner": [
+  "conditioner"
+ ],
+ "hairstyle": [
+  "hairstyle",
+  "hairstyles"
+ ],
+ "bridal_makeup": [
+  "bridal makeup"
+ ],
+ "eye_makeup": [
+  "eye makeup"
+ ],
+ "makeup_tutorial": [
+  "makeup tutorial"
+ ],
+ "makeup_artist": [
+  "makeup artist"
+ ],
+ "makeup_look": [
+  "makeup look"
+ ],
+ "beginner_makeup": [
+  "makeup for beginners",
+  "beginner makeup"
+ ],
+ "kajal": [
+  "kajal"
+ ],
+ "lipstick": [
+  "lipstick"
+ ],
+ "foundation": [
+  "foundation"
+ ],
+ "concealer": [
+  "concealer"
+ ],
+ "blush": [
+  "blush"
+ ],
+ "grwm": [
+  "grwm"
+ ],
+ "camping": [
+  "camping"
+ ],
+ "hiking": [
+  "hiking"
+ ],
+ "trekking": [
+  "trekking"
+ ],
+ "national_park": [
+  "national park"
+ ],
+ "road_trip": [
+  "road trip"
+ ],
+ "travel_vlog": [
+  "travel vlog"
+ ],
+ "budget_travel": [
+  "budget travel"
+ ],
+ "solo_travel": [
+  "solo travel"
+ ],
+ "weight_loss": [
+  "weight loss"
+ ],
+ "fat_loss": [
+  "fat loss"
+ ],
+ "belly_fat": [
+  "belly fat"
+ ],
+ "home_workout": [
+  "home workout",
+  "workout at home"
+ ],
+ "abs_workout": [
+  "abs workout",
+  "six pack"
+ ],
+ "dance_workout": [
+  "dance workout"
+ ],
+ "yoga": [
+  "yoga"
+ ],
+ "meditation": [
+  "meditation"
+ ],
+ "diet_plan": [
+  "diet plan"
+ ],
+ "healthy_food": [
+  "healthy food",
+  "healthy recipe"
+ ],
+ "self_care": [
+  "self care"
+ ],
+ "stress_relief": [
+  "stress relief"
+ ],
+ "lifestyle_vlog": [
+  "lifestyle vlog"
+ ],
+ "daily_vlog": [
+  "daily vlog",
+  "minivlog"
  ]
 }

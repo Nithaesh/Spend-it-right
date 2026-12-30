@@ -1,0 +1,68 @@
+{
+ "collection_date": "2026-12-27",
+ "snapshot_time_utc": "2026-12-28T15:02:00.781565+00:00",
+ "review_mode": "automated",
+ "review_rule": "Keep explicit keep_remove=keep. For blank keep_remove, keep only suggested=keep; drop blank suggested=unsure/remove. Earlier decisions kept.",
+ "split_boundaries": {
+  "train_end_exclusive": "2026-08-07",
+  "tuning_start": "2026-08-07",
+  "final_test_start": "2026-10-02",
+  "final_test_end_exclusive": "2026-11-27",
+  "collection_date_cutoff": "2026-12-27"
+ },
+ "topics": {
+  "count": 72,
+  "window_start": "2026-06-12",
+  "window_end_exclusive": "2026-08-07",
+  "min_posts": 10,
+  "qualifying_count": 72,
+  "minimum_required": 50,
+  "selection_uses_final_test": false
+ },
+ "unseen": {
+  "seed": 42,
+  "fraction": 0.1,
+  "eligible_creators": 888,
+  "selected_creators": 89,
+  "rule": "B method on eligible example creators; channel-level holdout"
+ },
+ "counts": {
+  "review_rows": 1825,
+  "review_kept": 1332,
+  "review_dropped": 493,
+  "review_rules": {
+   "explicit_keep": 1075,
+   "blank_suggested_keep": 257,
+   "blank_suggested_unsure": 400,
+   "blank_suggested_remove": 93,
+   "explicit_remove": 0,
+   "explicit_unsure": 0
+  },
+  "creators_in_handoff": 1073,
+  "kept_without_posts": 259,
+  "posts": 159804,
+  "invalid_rows_dropped": 0,
+  "unseen_eligible_creators": 888,
+  "unseen_creators": 89,
+  "topic_count": 72,
+  "qualifying_topics": 72,
+  "split_rows": {
+   "train": 95618,
+   "tuning": 19392,
+   "final_test_known": 20092,
+   "final_test_unseen": 1967,
+   "unseen_history": 10157,
+   "outside": 12578
+  },
+  "split_creators": {
+   "train": 870,
+   "tuning": 725,
+   "final_test_known": 731,
+   "final_test_unseen": 73,
+   "unseen_history": 85,
+   "outside": 760
+  },
+  "posts_from_collection_date": 342,
+  "creators_with_posts_from_collection_date": 188
+ }
+}

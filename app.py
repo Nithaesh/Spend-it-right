@@ -2,7 +2,7 @@
 import pandas as pd
 import streamlit as st
 import d_planner
-from common import ROOT, TEST_START, read_json, write_json
+from common import ROOT, TEST_START, creator_name, read_json, write_json
 
 st.set_page_config(page_title="Spend It Right", layout="wide")
 st.title("Spend It Right")
@@ -46,18 +46,23 @@ if not all(plan["toggles"].values()):
                f"(middle {same['mid']:,})")
 
 st.subheader("Spending plan")
-table = pd.DataFrame(plan["creators"])
-names = {"creator_id": "Creator", "followers": "Followers", "posts": "Posts", "price_per_post": "₹ per post",
+names_map = {r["creator_id"]: r.get("creator_name") or creator_name(r["creator_id"]) for r in plan["creators"] + plan["rejected"]}
+name_of = lambda cid: names_map.get(cid) or creator_name(cid)
+table = pd.DataFrame(plan["creators"]).assign(creator_name=lambda d: d["creator_id"].map(name_of))
+names = {"creator_name": "Creator", "followers": "Followers", "posts": "Posts", "price_per_post": "₹ per post",
          "amount": "Cost (₹)", "expected": "Expected result", "low": "Low / post", "high": "High / post",
          "audit_risk": "Audit risk", "reason": "Reason"}
 st.dataframe(table[list(names)].rename(columns=names), hide_index=True)
 
 st.subheader("Strongest rejected candidates")
-st.dataframe(pd.DataFrame(plan["rejected"], columns=["creator_id", "followers", "price_per_post", "why"]),
+rejected = pd.DataFrame(plan["rejected"])
+if not rejected.empty:
+    rejected["creator_name"] = rejected["creator_id"].map(name_of)
+st.dataframe(rejected[["creator_name", "followers", "price_per_post", "why"]] if not rejected.empty else rejected,
              hide_index=True)
 st.subheader("Disagreements and risk notes")
 for d in plan["disagreements"]:
-    st.markdown(f"- **{', '.join(d['creators'])}**: {d['detail']}. _{d['settled']}_")
+    st.markdown(f"- **{', '.join(name_of(i) for i in d['creators'])}**: {d['detail']}. _{d['settled']}_")
 if not plan["disagreements"]:
     st.caption("No disagreements detected for these settings.")
 for note in plan["risk_notes"]:

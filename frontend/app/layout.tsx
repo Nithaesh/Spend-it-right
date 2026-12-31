@@ -1,20 +1,43 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Bricolage_Grotesque, Geist } from "next/font/google";
 import "./globals.css";
+import { MotionProvider } from "@/components/site/MotionProvider";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  variable: "--font-bricolage",
+  display: "swap",
+});
+
+const geist = Geist({
+  subsets: ["latin"],
+  variable: "--font-geist",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: "Spend It Right — Campaign Intelligence",
+  title: {
+    default: "Spend it right — plan creator budgets with your eyes open",
+    template: "%s — Spend it right",
+  },
   description:
-    "Know what your money is likely to buy. Predict better, allocate smarter, and stress-test everything.",
+    "An AI planner that checks trends, audits creator data, predicts views and decides how much of your INR budget goes to each creator.",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#08090B",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
-      <body className="min-h-full bg-[#101116] text-[#F3F3F7]">{children}</body>
+    <html lang="en" className={`${bricolage.variable} ${geist.variable}`}>
+      <body className="min-h-screen bg-bg text-ink antialiased">
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
+        <MotionProvider>{children}</MotionProvider>
+      </body>
     </html>
   );
 }

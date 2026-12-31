@@ -4,7 +4,7 @@ import json
 import numpy as np
 import pandas as pd
 import pulp
-from common import ROOT, TEST_START, history, load, price, read_json, write_json
+from common import ROOT, TEST_START, creator_name, creator_names, history, load, price, read_json, write_json
 
 DEFAULT_BUDGET = 1_000_000
 MIN_CREATORS, MAX_MEGA, MAX_POSTS, MAX_SHARE, MEGA = 4, 2, 3, 0.35, 1_000_000
@@ -86,7 +86,7 @@ def plan_score(chosen):
 def posts_of(chosen):
     return {c["creator_id"]: c["posts"] for c in chosen or []}
 
-def why_skipped(c, pool, chosen, budget):
+def why_skipped(c, pool, chosen, budget, names=None):
     """Exact reason an eligible creator was left out, found by re-solving."""
     cid, cap = c["creator_id"], MAX_SHARE * budget
     if c["price"] > cap:
@@ -101,7 +101,7 @@ def why_skipped(c, pool, chosen, budget):
     best = plan_score(chosen)
     loss = max(0, best - plan_score(forced))
     dropped = sorted(set(posts_of(chosen)) - set(posts_of(forced)))
-    extra = f" and drops {', '.join(dropped)}" if dropped else ""
+    extra = f" and drops {', '.join(creator_name(i, names) for i in dropped)}" if dropped else ""
     return "lower_return", (f"lower risk-adjusted return: forcing it in lowers the plan score "
                             f"by {loss:,.0f} ({loss / max(best, 1):.2%}){extra}")
 
@@ -120,7 +120,7 @@ def chosen_reason(c, budget, rank, n, use_trend, use_audit, use_intel):
         text.append("another post would break the 35% cap")
     return "; ".join(text)
 
-def find_disagreements(pool, excluded, picked):
+def find_disagreements(pool, excluded, picked, names=None):
     """Where the agents (or two similar estimates) point different ways, and what was done."""
     out, everyone = [], pool + excluded
     top = {c["creator_id"] for c in sorted(everyone, key=lambda c: c["mean"] / c["price"], reverse=True)[:10]}
@@ -131,6 +131,7 @@ def find_disagreements(pool, excluded, picked):
             done = "excluded" if c["action"] == "exclude" else "limited to 1 post"
             done += "" if c["action"] == "exclude" else (", chosen" if cid in picked else ", not chosen")
             out.append({"type": "audit_vs_" + ("trend" if c["trend"] >= 1.05 else "estimate"), "creators": [cid],
+                        "creator_name": creator_name(cid, names),
                         "detail": f"favoured by {' and '.join(favour)}, but audit risk is {c['risk']:.2f}",
                         "settled": f"audit rule wins: {done}"})
     width = lambda c: (c["high"] - c["low"]) / max(c["mean"], 1)
@@ -146,31 +147,33 @@ def find_disagreements(pool, excluded, picked):
             calm, wild = sorted((a, b), key=width)
             chosen_ids = [i for i in (calm["creator_id"], wild["creator_id"]) if i in picked]
             out.append({"type": "similar_mean_different_range", "creators": [calm["creator_id"], wild["creator_id"]],
+                        "creator_name": [creator_name(calm["creator_id"], names), creator_name(wild["creator_id"], names)],
                         "detail": f"means {calm['mean']:,} and {wild['mean']:,}, ranges "
                                   f"{calm['low']:,}–{calm['high']:,} and {wild['low']:,}–{wild['high']:,}",
-                        "settled": f"score penalizes wider ranges (with intel on); chosen: {', '.join(chosen_ids)}"})
+                        "settled": f"score penalizes wider ranges (with intel on); chosen: "
+                                   f"{', '.join(creator_name(i, names) for i in chosen_ids)}"})
     return out
 
-def what_would_change(pool, excluded, chosen, budget):
+def what_would_change(pool, excluded, chosen, budget, names=None):
     """Concrete triggers, each tested by re-solving."""
     def diff(new):
         if new is None:
             return "no valid plan"
         old, new = posts_of(chosen), posts_of(new)
-        moved = [f"{i}: {old.get(i, 0)}→{new.get(i, 0)} posts" for i in sorted(set(old) | set(new))
+        moved = [f"{creator_name(i, names)}: {old.get(i, 0)}→{new.get(i, 0)} posts" for i in sorted(set(old) | set(new))
                  if old.get(i, 0) != new.get(i, 0)]
         return ", ".join(moved) or "no change"
     out = []
     flagged = excluded + [c for c in pool if c["action"] == "cap1"]
     for c in sorted(flagged, key=lambda c: c["p"][0] * c["score"] / c["price"], reverse=True)[:2]:
         cleared = [p for p in pool if p["creator_id"] != c["creator_id"]] + [dict(c, action="keep")]
-        out.append({"trigger": f"{c['creator_id']} passes audit", "effect": diff(solve(cleared, budget))})
+        out.append({"trigger": f"{creator_name(c['creator_id'], names)} passes audit", "effect": diff(solve(cleared, budget))})
     for step in (1.2, 0.8):
         new = int(budget * step)
         out.append({"trigger": f"budget becomes ₹{new:,}", "effect": diff(solve(pool, new))})
     return out
 
-def flip_points(pool, chosen, budget, max_mega=MAX_MEGA, min_creators=MIN_CREATORS, max_posts=MAX_POSTS, max_share=MAX_SHARE):
+def flip_points(pool, chosen, budget, max_mega=MAX_MEGA, min_creators=MIN_CREATORS, max_posts=MAX_POSTS, max_share=MAX_SHARE, names=None):
     """For each chosen creator, find the % drop in expected score that causes it to lose posts or drop out."""
     out = []
     for c in chosen:
@@ -186,7 +189,8 @@ def flip_points(pool, chosen, budget, max_mega=MAX_MEGA, min_creators=MIN_CREATO
                 break
         if drop_pct is None:
             note = "stays unchanged even at -90% expected score"
-        out.append({"creator_id": cid, "posts": orig_posts, "flip_drop_pct": drop_pct, "note": note})
+        out.append({"creator_id": cid, "creator_name": creator_name(cid, names), "posts": orig_posts,
+                    "flip_drop_pct": drop_pct, "note": note})
     return out
 
 
@@ -338,6 +342,7 @@ def run(as_of, budget=None, use_trend=True, use_audit=True, use_intel=True, save
     topics = json.loads((ROOT / "data/topics.json").read_text())
     growth = {r["topic"]: r["growth"] for r in read_json("trend.json")["topics"]} if use_trend else {}
     by_creator = dict(tuple(posts.groupby("creator_id")))
+    names = creator_names()
     pool, excluded, decisions = [], [], []
     for cid in sorted(set(intel) & set(audit) & set(by_creator) & set(followers)):
         past = by_creator[cid][by_creator[cid].published_at < as_of]
@@ -394,8 +399,9 @@ def run(as_of, budget=None, use_trend=True, use_audit=True, use_intel=True, save
     flagged = sorted(excluded, key=value, reverse=True)[:2]
     passed = sorted((c for c in pool if c["creator_id"] not in picked), key=value, reverse=True)[:5 - len(flagged)]
     skipped = [(c, "audit_flag", f"flagged by Campaign Auditor: {c['why']} (risk {c['risk']:.2f})") for c in flagged]
-    skipped += [(c, *why_skipped(c, pool, chosen, budget)) for c in passed]
-    rows = [{"creator_id": c["creator_id"], "followers": c["followers"], "price_per_post": c["price"],
+    skipped += [(c, *why_skipped(c, pool, chosen, budget, names)) for c in passed]
+    rows = [{"creator_id": c["creator_id"], "creator_name": creator_name(c["creator_id"], names),
+             "followers": c["followers"], "price_per_post": c["price"],
              "posts": c["posts"], "amount": c["posts"] * c["price"], "low": c["low"], "mid": c["mid"],
              "high": c["high"], "expected": round(sum(c["p"][:c["posts"]]) * c["mean"]),
              "publish_chance": [round(p, 2) for p in c["p"][:c["posts"]]],
@@ -411,15 +417,16 @@ def run(as_of, budget=None, use_trend=True, use_audit=True, use_intel=True, save
             # same yardstick for every toggle setting, so plans can be compared
             "total_on_intel": total_range([dict(c, **{k: intel[c["creator_id"]][k]
                                                       for k in ("low", "high")}) for c in chosen]),
-            "rejected": [{"creator_id": c["creator_id"], "followers": c["followers"], "why": why, "code": code,
+            "rejected": [{"creator_id": c["creator_id"], "creator_name": creator_name(c["creator_id"], names),
+                          "followers": c["followers"], "why": why, "code": code,
                           "fit": c["fit"], "low": c["low"], "high": c["high"], "price_per_post": c["price"]}
                          for c, code, why in skipped],
-            "disagreements": find_disagreements(pool, excluded, picked),
-            "risk_notes": [f"{c['creator_id']}: {', '.join(c['reasons'])} (risk {c['risk']:.2f})"
+            "disagreements": find_disagreements(pool, excluded, picked, names),
+            "risk_notes": [f"{creator_name(c['creator_id'], names)}: {', '.join(c['reasons'])} (risk {c['risk']:.2f})"
                            for c in chosen if c["reasons"]]
                           + ([] if use_audit else ["Audit is off: no fraud or risk screening was applied."]),
-            "what_would_change_it": what_would_change(pool, excluded, chosen, budget) if include_sensitivity else [],
-            "flip_points": flip_points(pool, chosen, budget, max_mega=max_mega, min_creators=min_creators, max_posts=max_posts, max_share=max_share) if include_sensitivity else [],
+            "what_would_change_it": what_would_change(pool, excluded, chosen, budget, names) if include_sensitivity else [],
+            "flip_points": flip_points(pool, chosen, budget, max_mega=max_mega, min_creators=min_creators, max_posts=max_posts, max_share=max_share, names=names) if include_sensitivity else [],
             "runtime_seconds": round(time.perf_counter() - t0, 3),
             "approved": False}
     if lim == {}:

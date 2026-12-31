@@ -44,6 +44,7 @@ export interface TrendTopic {
 
 export interface PlanCreator {
   creator_id: string;
+  creator_name?: string;
   display_name?: string;
   niche?: string;
   followers: number;
@@ -63,6 +64,7 @@ export interface PlanCreator {
 
 export interface RejectedCreator {
   creator_id: string;
+  creator_name?: string;
   display_name?: string;
   niche?: string;
   followers: number;
@@ -84,6 +86,7 @@ export interface DisagreementItem {
 
 export interface FlipPoint {
   creator_id: string;
+  creator_name?: string;
   display_name?: string;
   posts: number;
   flip_drop_pct: number | null;

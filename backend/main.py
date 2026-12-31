@@ -1,8 +1,10 @@
 """FastAPI backend exposing the Spend It Right 4-agent ML pipeline and live LLM services."""
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
+import threading
 from pathlib import Path
 from typing import Any
 
@@ -18,7 +20,7 @@ import a_trend
 import c_audit
 import d_planner
 from backend import llm_service
-from common import TEST_START, load, read_json, write_json
+from common import TEST_START, creator_name, creator_names, load, read_json, write_json
 
 app = FastAPI(title="Spend It Right API", version="1.0.0")
 app.add_middleware(
@@ -120,6 +122,11 @@ def _creator_niche_labels() -> dict[str, str]:
 
 
 def _human_label(cid: str, niche_map: dict[str, str], rank_idx: int | None = None) -> str:
+    """Real channel name when lookup.csv has it, otherwise a niche label."""
+    cid = str(cid)
+    name = creator_names().get(cid)
+    if name:
+        return name if rank_idx is None else f"{name} #{rank_idx}"
     niche = niche_map.get(cid, "Creator")
     tag = cid[:4].upper() if len(cid) > 8 else cid.upper()
     return f"{niche} · {tag}" if rank_idx is None else f"{niche} #{rank_idx}"
@@ -127,20 +134,23 @@ def _human_label(cid: str, niche_map: dict[str, str], rank_idx: int | None = Non
 
 def _enrich_plan(plan: dict[str, Any]) -> dict[str, Any]:
     niche_map = _creator_niche_labels()
+    names = creator_names()
     label_by_id: dict[str, str] = {}
     for idx, c in enumerate(plan.get("creators", []), start=1):
         cid = str(c["creator_id"])
         niche = niche_map.get(cid, "General")
-        lbl = f"{niche} Creator #{idx}"
+        lbl = _human_label(cid, niche_map, rank_idx=idx)
         label_by_id[cid] = lbl
         c["display_name"] = lbl
+        c["creator_name"] = names.get(cid, cid[:8].upper())
         c["niche"] = niche
     for r in plan.get("rejected", []):
         cid = str(r["creator_id"])
         niche = niche_map.get(cid, "General")
-        lbl = f"{niche} · {cid[:4].upper()}"
+        lbl = _human_label(cid, niche_map)
         label_by_id[cid] = lbl
         r["display_name"] = lbl
+        r["creator_name"] = names.get(cid, cid[:8].upper())
         r["niche"] = niche
     for f in plan.get("flip_points", []):
         cid = str(f["creator_id"])
@@ -211,10 +221,11 @@ def stress_test(req: StressTestRequest) -> dict[str, Any]:
     before = _enrich_plan(before)
     after = _enrich_plan(after)
     niche_map = _creator_niche_labels()
+    names = creator_names()
     changes = [
         {
             "creator_id": cid,
-            "display_name": _human_label(cid, niche_map),
+            "display_name": names.get(cid) or _human_label(cid, niche_map),
             "before_posts": b_ids.get(cid, 0),
             "after_posts": a_ids.get(cid, 0),
         }
@@ -238,8 +249,71 @@ def approve_plan(req: ApproveRequest) -> dict[str, Any]:
     return {"approved": True, "plan": plan}
 
 
+# Scoreboards re-run the walk-forward backtests on every call, which takes over 45s.
+# Cache the result by source-file timestamps: first call is slow, later calls are instant.
+# No model or planner logic changes.
+_SCOREBOARD_LOCK = threading.Lock()
+_SCOREBOARD_MEMO: dict[str, dict[str, Any]] = {}
+_SCOREBOARD_CACHE_FILE = ROOT / "outputs" / "scoreboards_cache.json"
+_SCOREBOARD_SOURCES = [
+    "data/creators.csv",
+    "data/posts.csv",
+    "data/topics.json",
+    "outputs/audit.json",
+    "outputs/intel.json",
+    "outputs/trend.json",
+    "outputs/decisions.json",
+    "ML/evaluation_and_config.json",
+    "AUDIT/evaluation_and_config.json",
+]
+
+
+def _scoreboard_key() -> str:
+    parts = []
+    for rel in _SCOREBOARD_SOURCES:
+        path = ROOT / rel
+        stamp = path.stat().st_mtime_ns if path.exists() else 0
+        parts.append(f"{rel}:{stamp}")
+    return hashlib.sha256("|".join(parts).encode("utf-8")).hexdigest()[:20]
+
+
+def _read_scoreboard_cache() -> dict[str, Any]:
+    try:
+        if _SCOREBOARD_CACHE_FILE.exists():
+            return json.loads(_SCOREBOARD_CACHE_FILE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        pass
+    return {}
+
+
+def _write_scoreboard_cache(payload: dict[str, Any]) -> None:
+    try:
+        _SCOREBOARD_CACHE_FILE.parent.mkdir(parents=True, exist_ok=True)
+        tmp = _SCOREBOARD_CACHE_FILE.with_suffix(".tmp")
+        tmp.write_text(json.dumps(payload), encoding="utf-8")
+        tmp.replace(_SCOREBOARD_CACHE_FILE)
+    except OSError:
+        pass
+
+
 @app.get("/api/analytics/scoreboards")
 def get_scoreboards() -> dict[str, Any]:
+    key = _scoreboard_key()
+    with _SCOREBOARD_LOCK:
+        if key in _SCOREBOARD_MEMO:
+            return _SCOREBOARD_MEMO[key]
+        disk = _read_scoreboard_cache()
+        if disk.get("key") == key and isinstance(disk.get("data"), dict):
+            _SCOREBOARD_MEMO[key] = disk["data"]
+            return disk["data"]
+        data = _compute_scoreboards()
+        _SCOREBOARD_MEMO.clear()
+        _SCOREBOARD_MEMO[key] = data
+        _write_scoreboard_cache({"key": key, "data": data})
+        return data
+
+
+def _compute_scoreboards() -> dict[str, Any]:
     _, posts = load()
     topics = json.loads((ROOT / "data/topics.json").read_text(encoding="utf-8"))
     trend_bt = a_trend.backtest_5_dates(posts, topics, TEST_START)

@@ -1,62 +1,530 @@
 @import "tailwindcss";
 
+/* ---------------------------------------------------------------------------
+   Spend it right — design tokens ("The Ledger")
+   Brief palette is fixed. Everything else derives from it.
+--------------------------------------------------------------------------- */
 :root {
-  --bg-page: #101116;
-  --bg-sidebar: #090A0E;
-  --bg-card: #191A22;
-  --bg-secondary: #20212B;
-  --bg-elevated: #252631;
-  --accent-violet: #9885FF;
-  --accent-purple: #B99AFB;
-  --accent-blue: #829EFF;
-  --status-success: #4BCBA5;
-  --status-warning: #F1B866;
-  --status-danger: #F16F7E;
-  --text-primary: #F3F3F7;
-  --text-secondary: #A1A2B0;
-  --text-muted: #737585;
-  --border-subtle: rgba(255, 255, 255, 0.08);
+  --bg: #08090b;
+  --panel: #111318;
+  --panel-2: #171a21;
+  --line: #23262f;
+  --line-strong: #323744;
+  --ink: #f2f4f8;
+  --muted: #8c93a3;
+  --muted-2: #7c8496;
+  --accent: #4c7dff;
+  --accent-soft: rgba(76, 125, 255, 0.12);
+  --risk: #f2b544;
+  --risk-soft: rgba(242, 181, 68, 0.12);
+  --excluded: #ff5c6c;
+  --excluded-soft: rgba(255, 92, 108, 0.12);
+  --ok: #3ddc97;
+
+  /* Money bar segments: one accent hue, four lightness steps (same values as lib/money.ts). */
+  --seg-1: #9ab2ff;
+  --seg-2: #6e93ff;
+  --seg-3: #4c7dff;
+  --seg-4: #3559c9;
+
+  /* Motion tokens (keep in sync with lib/motion.ts). */
+  --dur-micro: 150ms;
+  --dur-small: 250ms;
+  --dur-medium: 400ms;
+  --dur-large: 600ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+
+  /* Older token names, kept so not-yet-redesigned pages keep working. */
+  --paper: var(--bg);
+  --surface: var(--panel);
+  --surface-2: #1a1d25;
+  --ink-2: var(--muted);
+  --ink-3: #7c8496;
+  --warn: var(--risk);
+  --bad: var(--excluded);
+  --ok-compat: #3ddc97;
 }
 
 @theme inline {
-  --color-background: var(--bg-page);
-  --color-foreground: var(--text-primary);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-panel-2: var(--panel-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-muted-2: var(--muted-2);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-risk: var(--risk);
+  --color-risk-soft: var(--risk-soft);
+  --color-excluded: var(--excluded);
+  --color-excluded-soft: var(--excluded-soft);
+  --color-ok: var(--ok);
+  --color-seg-1: var(--seg-1);
+  --color-seg-2: var(--seg-2);
+  --color-seg-3: var(--seg-3);
+  --color-seg-4: var(--seg-4);
+
+  /* compat aliases for pages not yet redesigned */
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
 }
 
-html,
+html {
+  background-color: var(--bg);
+  color-scheme: dark;
+}
+
 body {
-  background-color: var(--bg-page);
-  color: var(--text-primary);
-  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.55;
+  letter-spacing: -0.005em;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-.tabular-nums {
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Utility layer ------------------------------------------------------------ */
+
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
+.num {
   font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
 }
 
-/* Subtle custom scrollbars for dark SaaS tables */
+.display-xl {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: clamp(2.65rem, 7.2vw, 6.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.display-lg {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: clamp(1.95rem, 4.2vw, 3.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.display-md {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: clamp(1.45rem, 2.3vw, 2.05rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.lead {
+  font-size: clamp(1.0625rem, 1.3vw, 1.3rem);
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+
+.body-text {
+  font-size: 1rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.label {
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.shell {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 56px);
+}
+
+.hairline {
+  border-color: var(--line);
+}
+
+/* Skip link ---------------------------------------------------------------- */
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transform: translateY(-200%);
+  transition: transform var(--dur-small) var(--ease-out);
+}
+.skip-link:focus-visible {
+  transform: none;
+}
+
+/* Unspent budget hatch ------------------------------------------------------ */
+.hatch {
+  background-color: transparent;
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(242, 244, 248, 0.16) 0,
+    rgba(242, 244, 248, 0.16) 1px,
+    transparent 1px,
+    transparent 7px
+  );
+}
+
+/* Press feedback ------------------------------------------------------------ */
+.press {
+  transition:
+    transform var(--dur-micro) var(--ease-out),
+    background-color var(--dur-small) var(--ease-out),
+    border-color var(--dur-small) var(--ease-out),
+    color var(--dur-small) var(--ease-out);
+}
+.press:active {
+  transform: scale(0.975);
+}
+
+/* Skeleton shimmer (it explains that content is loading) -------------------- */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--panel);
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(242, 244, 248, 0.05), transparent);
+  animation: skeleton-sweep 1.4s var(--ease-out) infinite;
+}
+@keyframes skeleton-sweep {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Chart draw-once helpers --------------------------------------------------- */
+@keyframes bar-rise {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+.bar-rise {
+  transform-origin: bottom;
+  animation: bar-rise var(--dur-large) var(--ease-out) both;
+}
+
+@keyframes line-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Hero entrance: CSS-first, so the headline paints without waiting for JS ---- */
+@keyframes hero-line {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.hero-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+.hero-line > span {
+  display: block;
+  animation: hero-line 0.85s var(--ease-out) both;
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.hero-rise {
+  animation: hero-rise 0.7s var(--ease-out) 0.2s both;
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hero-fade {
+  animation: hero-fade 0.6s var(--ease-out) 0.12s both;
+}
+
+/* Budget slider: 44px touch height, native keyboard steps -------------------- */
+.budget-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  background: transparent;
+  cursor: pointer;
+}
+.budget-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--line-strong);
+}
+.budget-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  margin-top: -10px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 4px solid var(--accent);
+  box-shadow: 0 0 0 5px rgba(76, 125, 255, 0.16);
+  transition: transform var(--dur-micro) var(--ease-out);
+}
+.budget-slider:active::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+.budget-slider::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--line-strong);
+}
+.budget-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 4px solid var(--accent);
+  box-shadow: 0 0 0 5px rgba(76, 125, 255, 0.16);
+}
+
+/* Scrollbar ---------------------------------------------------------------- */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 10px;
+  height: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #090A0E;
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #252631;
-  border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #363848;
+  background: var(--line-strong);
+  border-radius: 999px;
+  border: 3px solid var(--bg);
 }
 
+/* Colour on text ----------------------------------------------------------- */
+.text-grad-accent {
+  background-image: linear-gradient(95deg, #9ab2ff 0%, #4c7dff 38%, #7dd3fc 62%, #4c7dff 100%);
+  background-size: 220% 100%;
+  background-position: 0% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.text-grad-ok {
+  background-image: linear-gradient(95deg, #3ddc97 0%, #9ab2ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.text-grad-warm {
+  background-image: linear-gradient(95deg, #f2b544 0%, #ff8f6b 60%, #ff5c6c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.text-grad-shine {
+  animation: grad-pan 7s linear infinite;
+}
+@keyframes grad-pan {
+  to {
+    background-position: 220% 0;
+  }
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* Soft glow behind key blocks (decorative, never behind body text) ---------- */
+.ambient {
+  position: relative;
+  isolation: isolate;
+  /* The glow may reach past the right edge; clip it so the page never scrolls sideways. */
+  overflow-x: clip;
+}
+.ambient::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -160px;
+  right: -120px;
+  width: 620px;
+  height: 520px;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, rgba(76, 125, 255, 0.22), transparent 72%),
+    radial-gradient(closest-side at 70% 70%, rgba(61, 220, 151, 0.1), transparent 70%);
+  filter: blur(30px);
+  pointer-events: none;
+  animation: ambient-drift 14s ease-in-out infinite alternate;
+}
+@keyframes ambient-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-40px, 30px, 0) scale(1.08);
+  }
+}
+
+/* Small pulsing dot for live state ----------------------------------------- */
+.dot-live {
+  animation: dot-pulse 2.2s ease-in-out infinite;
+}
+@keyframes dot-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 currentColor;
+    opacity: 1;
+  }
+  50% {
+    box-shadow: 0 0 0 5px transparent;
+    opacity: 0.75;
+  }
+}
+
+/* Primary button with an accent glow --------------------------------------- */
+.btn-accent {
+  background-image: linear-gradient(180deg, #6e93ff 0%, #4c7dff 100%);
+  color: #fff;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.18) inset,
+    0 8px 24px rgba(76, 125, 255, 0.28);
+  transition:
+    transform var(--dur-micro) var(--ease-out),
+    filter var(--dur-small) var(--ease-out),
+    box-shadow var(--dur-small) var(--ease-out);
+}
+.btn-accent:hover {
+  filter: brightness(1.08);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.22) inset,
+    0 10px 30px rgba(76, 125, 255, 0.4);
+}
+.btn-accent:active {
+  transform: scale(0.975);
+}
+
+/* Unplanned changes: a slow amber pulse tells the user to press the button -- */
+.dirty-ring {
+  animation: dirty-pulse 1.8s ease-in-out infinite;
+}
+@keyframes dirty-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(242, 181, 68, 0.32);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(242, 181, 68, 0);
+  }
+}
+
+/* Text link that underlines on hover --------------------------------------- */
+.link-sweep {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  transition: background-size var(--dur-small) var(--ease-out), color var(--dur-small) var(--ease-out);
+}
+.link-sweep:hover,
+.link-sweep:focus-visible {
+  background-size: 100% 1px;
+}
+
+/* Reduced motion: static states, no decorative loops ------------------------ */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    animation-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+  .skeleton::after {
+    display: none;
+  }
+  .ambient::before,
+  .dot-live,
+  .dirty-ring,
+  .text-grad-shine {
+    animation: none !important;
   }
 }

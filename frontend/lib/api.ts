@@ -18,90 +18,146 @@ export const API_BASE =
 
 const DEFAULT_TIMEOUT_MS = 30_000;
 
-async function requestJson<T>(
-  path: string,
-  init: RequestInit = {},
-  timeoutMs = DEFAULT_TIMEOUT_MS
-): Promise<T> {
+/** The caller cancelled the request on purpose (for example, a newer keystroke). */
+export class RequestCancelledError extends Error {
+  constructor() {
+    super("Request cancelled.");
+    this.name = "RequestCancelledError";
+  }
+}
+
+/** The backend could not be reached, answered with an error, or took too long. */
+export class ApiError extends Error {
+  status?: number;
+  constructor(message: string, status?: number) {
+    super(message);
+    this.name = "ApiError";
+    this.status = status;
+  }
+}
+
+type JsonInit = RequestInit & { timeoutMs?: number };
+
+async function requestJson<T>(path: string, init: JsonInit = {}): Promise<T> {
+  const { timeoutMs = DEFAULT_TIMEOUT_MS, signal: outerSignal, ...rest } = init;
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  let timedOut = false;
+  const timer = setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, timeoutMs);
+  const onOuterAbort = () => controller.abort();
+  if (outerSignal) {
+    if (outerSignal.aborted) {
+      clearTimeout(timer);
+      throw new RequestCancelledError();
+    }
+    outerSignal.addEventListener("abort", onOuterAbort, { once: true });
+  }
+
   try {
     const res = await fetch(`${API_BASE}${path}`, {
-      ...init,
+      ...rest,
       signal: controller.signal,
       headers: {
         "Content-Type": "application/json",
-        ...(init.headers || {}),
+        ...(rest.headers || {}),
       },
     });
     if (!res.ok) {
-      const errBody = await res.json().catch(() => ({ detail: res.statusText }));
-      throw new Error(errBody.detail || `Request failed (${res.status})`);
+      const body = (await res.json().catch(() => null)) as { detail?: string } | null;
+      throw new ApiError(
+        body?.detail || `The server answered with an error (${res.status}).`,
+        res.status
+      );
     }
     return (await res.json()) as T;
   } catch (err) {
-    if (err instanceof DOMException && err.name === "AbortError") {
-      throw new Error("Request timed out while waiting for backend.");
+    if (err instanceof ApiError) throw err;
+    if (outerSignal?.aborted) throw new RequestCancelledError();
+    if (timedOut) {
+      throw new ApiError(
+        "The backend took too long to answer. Check that it is running, then try again."
+      );
+    }
+    if (err instanceof TypeError || (err instanceof DOMException && err.name === "AbortError")) {
+      throw new ApiError(
+        `Cannot reach the backend at ${API_BASE}. Start it with: uvicorn backend.main:app --reload --port 8000`
+      );
     }
     throw err;
   } finally {
     clearTimeout(timer);
+    outerSignal?.removeEventListener("abort", onOuterAbort);
   }
 }
 
-export const fetchHealth = () => requestJson<HealthResponse>("/api/health", {}, 8_000);
+export const fetchHealth = (signal?: AbortSignal) =>
+  requestJson<HealthResponse>("/api/health", { signal, timeoutMs: 8_000 });
 
-export const fetchDefaultBrief = () =>
+export const fetchDefaultBrief = (signal?: AbortSignal) =>
   requestJson<{ brief: BriefData; topics: string[]; trend_topics: TrendTopic[] }>(
     "/api/brief/default",
-    {},
-    10_000
+    { signal, timeoutMs: 10_000 }
   );
 
-export const parseBrief = (text: string, default_budget: number) =>
+export const parseBrief = (text: string, default_budget: number, signal?: AbortSignal) =>
   requestJson<{ brief: BriefData; telemetry: LlmTelemetry }>("/api/brief/parse", {
     method: "POST",
     body: JSON.stringify({ text, default_budget }),
+    signal,
+    timeoutMs: 45_000,
   });
 
-export const generatePlan = (payload: {
-  budget: number;
-  brief?: BriefData;
-  toggles: Toggles;
-  limits: Limits;
-}) =>
+export const generatePlan = (
+  payload: {
+    budget: number;
+    brief?: BriefData;
+    toggles: Toggles;
+    limits: Limits;
+  },
+  signal?: AbortSignal
+) =>
   requestJson<GeneratePlanResponse>(
     "/api/plan/generate",
     {
       method: "POST",
       body: JSON.stringify(payload),
-    },
-    60_000
+      signal,
+      timeoutMs: 90_000,
+    }
   );
 
-export const runStressTest = (payload: {
-  budget: number;
-  brief?: BriefData;
-  toggles: Toggles;
-  limits: Limits;
-  fault_creator_id: string;
-  fault_type: string;
-}) =>
+export const runStressTest = (
+  payload: {
+    budget: number;
+    brief?: BriefData;
+    toggles: Toggles;
+    limits: Limits;
+    fault_creator_id: string;
+    fault_type: string;
+  },
+  signal?: AbortSignal
+) =>
   requestJson<StressTestResponse>(
     "/api/plan/stress-test",
     {
       method: "POST",
       body: JSON.stringify(payload),
-    },
-    60_000
+      signal,
+      timeoutMs: 120_000,
+    }
   );
 
-export const askCopilot = (payload: {
-  question: string;
-  plan: PlanResponse;
-  toggles: Toggles;
-  limits: Limits;
-}) =>
+export const askCopilot = (
+  payload: {
+    question: string;
+    plan: PlanResponse;
+    toggles: Toggles;
+    limits: Limits;
+  },
+  signal?: AbortSignal
+) =>
   requestJson<{
     answer: string;
     suggested_budget?: number;
@@ -110,13 +166,20 @@ export const askCopilot = (payload: {
   }>("/api/plan/ask", {
     method: "POST",
     body: JSON.stringify(payload),
+    signal,
+    timeoutMs: 45_000,
   });
 
 export const approvePlan = (plan: PlanResponse) =>
   requestJson<{ approved: boolean; plan: PlanResponse }>("/api/plan/approve", {
     method: "POST",
     body: JSON.stringify({ plan }),
+    timeoutMs: 15_000,
   });
 
-export const fetchScoreboards = () =>
-  requestJson<ScoreboardsResponse>("/api/analytics/scoreboards", {}, 120_000);
+/** Walk-forward backtests. The first call is slow (over 45s); later calls use the backend cache. */
+export const fetchScoreboards = (signal?: AbortSignal) =>
+  requestJson<ScoreboardsResponse>("/api/analytics/scoreboards", {
+    signal,
+    timeoutMs: 240_000,
+  });

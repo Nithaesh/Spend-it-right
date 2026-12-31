@@ -48,119 +48,121 @@ export function CreatorAllocationTable({ creators }: { creators: PlanCreator[] }
   return (
     <SectionCard
       id="results"
-      title="Optimized Creator Allocation"
-      subtitle="Every backed creator, post count, 80% prediction interval, 28-day publish probability, and audit risk."
+      title="Optimized creator allocation"
+      subtitle="Every backed creator, post count, 80% prediction range, 28-day publish chance, and audit risk."
       action={
         <div className="flex flex-wrap items-center gap-2">
           <div className="relative">
-            <Search className="w-3.5 h-3.5 text-[#737585] absolute left-2.5 top-2.5" />
+            <Search className="w-3.5 h-3.5 text-ink-3 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search creator or reason…"
-              className="pl-8 pr-3 py-1.5 rounded-lg bg-[#101116] border border-white/[0.08] text-xs text-[#F3F3F7] placeholder:text-[#737585] focus:outline-none focus:border-[#9885FF]"
+              aria-label="Search creators"
+              className="pl-8 pr-3.5 py-1.5 rounded-full bg-paper border border-line text-xs text-ink placeholder:text-ink-3 focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/15"
             />
           </div>
           <select
             value={riskFilter}
             onChange={(e) => setRiskFilter(e.target.value as typeof riskFilter)}
             aria-label="Filter by risk"
-            className="px-2.5 py-1.5 rounded-lg bg-[#101116] border border-white/[0.08] text-xs text-[#A1A2B0] focus:outline-none focus:border-[#9885FF]"
+            className="px-3 py-1.5 rounded-full bg-paper border border-line text-xs text-ink-2 focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/15"
           >
             <option value="all">All risk levels</option>
             <option value="healthy">Healthy (&lt; 0.35)</option>
             <option value="caution">Caution (0.35–0.65)</option>
-            <option value="high">High Risk (&ge; 0.65)</option>
+            <option value="high">High risk (&ge; 0.65)</option>
           </select>
         </div>
       }
     >
-      <div className="overflow-x-auto -mx-5 sm:-mx-6 px-5 sm:px-6">
-        <table className="w-full text-left border-collapse min-w-[860px]">
+      <div className="overflow-x-auto -mx-5 sm:-mx-7 px-5 sm:px-7">
+        <table className="w-full text-left border-collapse min-w-[920px]">
           <thead>
-            <tr className="border-b border-white/[0.08] text-[11px] font-medium text-[#737585]">
-              <th className="py-3 pr-3">Creator</th>
-              <th className="py-3 px-3">
-                <button onClick={() => toggleSort("followers")} className="inline-flex items-center gap-1 hover:text-[#F3F3F7]">
+            <tr className="border-b border-line text-[11px] font-medium text-ink-3">
+              <th className="py-3 pr-3 font-medium">Creator</th>
+              <th className="py-3 px-3 font-medium">
+                <button onClick={() => toggleSort("followers")} className="inline-flex items-center gap-1 hover:text-ink transition-colors">
                   Followers <ArrowUpDown className="w-3 h-3" />
                 </button>
               </th>
-              <th className="py-3 px-3">
-                <button onClick={() => toggleSort("posts")} className="inline-flex items-center gap-1 hover:text-[#F3F3F7]">
+              <th className="py-3 px-3 font-medium">
+                <button onClick={() => toggleSort("posts")} className="inline-flex items-center gap-1 hover:text-ink transition-colors">
                   Posts <ArrowUpDown className="w-3 h-3" />
                 </button>
               </th>
-              <th className="py-3 px-3">
-                <button onClick={() => toggleSort("amount")} className="inline-flex items-center gap-1 hover:text-[#F3F3F7]">
-                  Total Cost <ArrowUpDown className="w-3 h-3" />
+              <th className="py-3 px-3 font-medium">
+                <button onClick={() => toggleSort("amount")} className="inline-flex items-center gap-1 hover:text-ink transition-colors">
+                  Total cost <ArrowUpDown className="w-3 h-3" />
                 </button>
               </th>
-              <th className="py-3 px-3">
-                <button onClick={() => toggleSort("expected")} className="inline-flex items-center gap-1 hover:text-[#F3F3F7]">
+              <th className="py-3 px-3 font-medium">
+                <button onClick={() => toggleSort("expected")} className="inline-flex items-center gap-1 hover:text-ink transition-colors">
                   Expected <ArrowUpDown className="w-3 h-3" />
                 </button>
               </th>
-              <th className="py-3 px-3">80% Range / Post</th>
-              <th className="py-3 px-3">28d Publish Chance</th>
-              <th className="py-3 px-3">
-                <button onClick={() => toggleSort("audit_risk")} className="inline-flex items-center gap-1 hover:text-[#F3F3F7]">
-                  Audit Risk <ArrowUpDown className="w-3 h-3" />
+              <th className="py-3 px-3 font-medium">80% range / post</th>
+              <th className="py-3 px-3 font-medium">28d publish chance</th>
+              <th className="py-3 px-3 font-medium">
+                <button onClick={() => toggleSort("audit_risk")} className="inline-flex items-center gap-1 hover:text-ink transition-colors">
+                  Audit risk <ArrowUpDown className="w-3 h-3" />
                 </button>
               </th>
-              <th className="py-3 pl-3 text-right">Details</th>
+              <th className="py-3 pl-3 text-right font-medium">Details</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/[0.06] text-xs">
+          <tbody className="divide-y divide-line text-xs">
             {filtered.map((c) => {
               const rm = riskMeta(c.audit_risk);
               const isOpen = !!expanded[c.creator_id];
               return (
                 <React.Fragment key={c.creator_id}>
-                  <tr className="hover:bg-[#20212B]/60 transition">
-                    <td className="py-3 pr-3">
-                      <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#5D497A]/50 to-[#252631] border border-white/[0.10] flex items-center justify-center font-mono text-[10px] text-[#D6BAFF] uppercase">
-                          {(c.niche || c.creator_id).slice(0, 2)}
+                  <tr className="hover:bg-paper/70 transition-colors">
+                    <td className="py-3.5 pr-3">
+                      <div className="flex items-center gap-3">
+                        <div className="w-8 h-8 rounded-full bg-paper border border-line flex items-center justify-center font-mono text-[10px] text-ink-2 uppercase shrink-0">
+                          {(c.display_name || c.niche || c.creator_id).slice(0, 2)}
                         </div>
-                        <div>
-                          <div className="font-medium text-[#F5F2FA]">
+                        <div className="min-w-0">
+                          <div className="font-medium text-ink truncate max-w-[200px]">
                             {c.display_name || shortCreatorId(c.creator_id)}
                           </div>
-                          <div className="text-[11px] text-[#9E97AC] tabular-nums">
+                          <div className="text-[11px] text-ink-3 tabular-nums">
                             {c.niche || "Creator"} · {formatINR(c.price_per_post)}/post
                           </div>
                         </div>
                       </div>
                     </td>
-                    <td className="py-3 px-3 tabular-nums text-[#A1A2B0]">{formatCompact(c.followers)}</td>
-                    <td className="py-3 px-3 tabular-nums font-medium text-[#F3F3F7]">{c.posts}</td>
-                    <td className="py-3 px-3 tabular-nums font-semibold text-[#F3F3F7]">{formatINR(c.amount)}</td>
-                    <td className="py-3 px-3 tabular-nums font-medium text-[#829EFF]">{formatNumber(c.expected)}</td>
-                    <td className="py-3 px-3 tabular-nums text-[#A1A2B0]">
+                    <td className="py-3.5 px-3 tabular-nums text-ink-2">{formatCompact(c.followers)}</td>
+                    <td className="py-3.5 px-3 tabular-nums font-medium text-ink">{c.posts}</td>
+                    <td className="py-3.5 px-3 tabular-nums font-medium text-ink">{formatINR(c.amount)}</td>
+                    <td className="py-3.5 px-3 tabular-nums font-medium text-accent">{formatNumber(c.expected)}</td>
+                    <td className="py-3.5 px-3 tabular-nums text-ink-2">
                       {formatNumber(c.low)} – {formatNumber(c.high)}
                     </td>
-                    <td className="py-3 px-3">
+                    <td className="py-3.5 px-3">
                       <div className="flex flex-wrap gap-1">
                         {c.publish_chance.map((p, idx) => (
                           <span
                             key={idx}
-                            className="px-1.5 py-0.5 rounded bg-[#252631] text-[#F3F3F7] font-mono text-[11px] tabular-nums"
+                            className="px-1.5 py-0.5 rounded-md bg-paper border border-line text-ink-2 font-mono text-[11px] tabular-nums"
                           >
                             {Math.round(p * 100)}%
                           </span>
                         ))}
                       </div>
                     </td>
-                    <td className="py-3 px-3">
+                    <td className="py-3.5 px-3">
                       <span className={`inline-flex px-2 py-0.5 rounded-full text-[11px] font-medium ${rm.classes}`}>
                         {rm.label}
                       </span>
                     </td>
-                    <td className="py-3 pl-3 text-right">
+                    <td className="py-3.5 pl-3 text-right">
                       <button
                         type="button"
                         onClick={() => setExpanded((prev) => ({ ...prev, [c.creator_id]: !prev[c.creator_id] }))}
-                        className="inline-flex items-center gap-1 text-[11px] text-[#9885FF] hover:text-[#B99AFB]"
+                        aria-expanded={isOpen}
+                        className="inline-flex items-center gap-1 text-[11px] font-medium text-accent hover:underline"
                       >
                         {isOpen ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
                         Why
@@ -168,14 +170,14 @@ export function CreatorAllocationTable({ creators }: { creators: PlanCreator[] }
                     </td>
                   </tr>
                   {isOpen && (
-                    <tr className="bg-[#101116]/60">
-                      <td colSpan={9} className="px-4 py-3 text-xs text-[#A1A2B0] space-y-1.5">
-                        <div>
-                          <span className="text-[#F3F3F7] font-medium">Selection rationale: </span>
+                    <tr className="bg-paper/60">
+                      <td colSpan={9} className="px-4 py-4 text-xs text-ink-2 space-y-1.5">
+                        <div className="leading-relaxed">
+                          <span className="text-ink font-medium">Selection rationale: </span>
                           {c.reason}
                         </div>
                         {c.reasons?.length > 0 && (
-                          <div className="text-[11px] text-[#737585]">
+                          <div className="text-[11px] text-ink-3 leading-relaxed">
                             Audit signals: {c.reasons.join(" · ")}
                           </div>
                         )}
@@ -189,7 +191,7 @@ export function CreatorAllocationTable({ creators }: { creators: PlanCreator[] }
         </table>
       </div>
       {filtered.length === 0 && (
-        <div className="py-8 text-center text-xs text-[#737585]">
+        <div className="py-10 text-center text-xs text-ink-3">
           No creators match the current search or risk filter.
         </div>
       )}

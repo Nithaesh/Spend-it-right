@@ -1,0 +1,149 @@
+{
+ "summary": {
+  "n_dates": 9,
+  "start": "2026-10-02",
+  "end": "2026-11-27",
+  "budget": 1000000,
+  "artifacts": "recomputed per plan date from pre-plan data (no static snapshot)",
+  "totals": {
+   "full": 7021169,
+   "most_followed": 4442742,
+   "planner_baseline": 7025752,
+   "no_trend": 7021169,
+   "no_audit": 7056369,
+   "no_intel": 7033380,
+   "trend_intel": 7056369,
+   "trend_audit": 7033380,
+   "intel_audit": 7021169
+  },
+  "full_vs_planner_baseline": -4583,
+  "full_vs_planner_baseline_pct": -0.0652,
+  "full_vs_most_followed": 2578427,
+  "dates_full_beats_planner_baseline": 3,
+  "dates_full_equals_planner_baseline": 1,
+  "first5_totals": {
+   "full": 4632052,
+   "most_followed": 3052470,
+   "planner_baseline": 4640304,
+   "no_trend": 4632052,
+   "no_audit": 4660856,
+   "no_intel": 4647205,
+   "trend_intel": 4660856,
+   "trend_audit": 4647205,
+   "intel_audit": 4632052
+  },
+  "first5_full_vs_planner_baseline": -8252,
+  "first5_full_vs_planner_baseline_pct": -0.1778,
+  "seconds": 807.5
+ },
+ "rows": [
+  {
+   "date": "2026-10-02",
+   "full": 2582790,
+   "most_followed": 2100254,
+   "planner_baseline": 2582790,
+   "no_trend": 2582790,
+   "no_audit": 2582790,
+   "no_intel": 2582790,
+   "trend_intel": 2582790,
+   "trend_audit": 2582790,
+   "intel_audit": 2582790
+  },
+  {
+   "date": "2026-10-09",
+   "full": 807515,
+   "most_followed": 445847,
+   "planner_baseline": 818194,
+   "no_trend": 807515,
+   "no_audit": 825665,
+   "no_intel": 818251,
+   "trend_intel": 825665,
+   "trend_audit": 818251,
+   "intel_audit": 807515
+  },
+  {
+   "date": "2026-10-16",
+   "full": 323692,
+   "most_followed": 100631,
+   "planner_baseline": 310221,
+   "no_trend": 323692,
+   "no_audit": 328091,
+   "no_intel": 323692,
+   "trend_intel": 328091,
+   "trend_audit": 323692,
+   "intel_audit": 323692
+  },
+  {
+   "date": "2026-10-23",
+   "full": 330359,
+   "most_followed": 98531,
+   "planner_baseline": 336426,
+   "no_trend": 330359,
+   "no_audit": 336426,
+   "no_intel": 330359,
+   "trend_intel": 336426,
+   "trend_audit": 330359,
+   "intel_audit": 330359
+  },
+  {
+   "date": "2026-10-30",
+   "full": 587696,
+   "most_followed": 307207,
+   "planner_baseline": 592673,
+   "no_trend": 587696,
+   "no_audit": 587884,
+   "no_intel": 592113,
+   "trend_intel": 587884,
+   "trend_audit": 592113,
+   "intel_audit": 587696
+  },
+  {
+   "date": "2026-11-06",
+   "full": 382481,
+   "most_followed": 270397,
+   "planner_baseline": 382351,
+   "no_trend": 382481,
+   "no_audit": 381851,
+   "no_intel": 382351,
+   "trend_intel": 381851,
+   "trend_audit": 382351,
+   "intel_audit": 382481
+  },
+  {
+   "date": "2026-11-13",
+   "full": 417832,
+   "most_followed": 198824,
+   "planner_baseline": 422641,
+   "no_trend": 417832,
+   "no_audit": 417832,
+   "no_intel": 423368,
+   "trend_intel": 417832,
+   "trend_audit": 423368,
+   "intel_audit": 417832
+  },
+  {
+   "date": "2026-11-20",
+   "full": 313865,
+   "most_followed": 251442,
+   "planner_baseline": 315067,
+   "no_trend": 313865,
+   "no_audit": 324128,
+   "no_intel": 315067,
+   "trend_intel": 324128,
+   "trend_audit": 315067,
+   "intel_audit": 313865
+  },
+  {
+   "date": "2026-11-27",
+   "full": 1274939,
+   "most_followed": 669609,
+   "planner_baseline": 1265389,
+   "no_trend": 1274939,
+   "no_audit": 1271702,
+   "no_intel": 1265389,
+   "trend_intel": 1271702,
+   "trend_audit": 1265389,
+   "intel_audit": 1274939
+  }
+ ]
+}

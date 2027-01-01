@@ -110,9 +110,9 @@ def forecast(posts, topics, as_of):
     return [dict(r, rank=i + 1) for i, r in enumerate(rows)]
 
 
-def backtest_5_dates(posts, topics, start=TEST_START):
-    """Evaluate Trend Scout on the 5 weekly plan dates (C-86, -79, -72, -65, -58)."""
-    dates = [start + WEEK * i for i in range(5)]
+def backtest_dates(posts, topics, start=TEST_START, n_dates=5):
+    """Evaluate Trend Scout on n_dates weekly plan dates from start."""
+    dates = [start + WEEK * i for i in range(n_dates)]
     out = []
     for d_as_of in dates:
         rows = forecast(posts, topics, d_as_of)
@@ -136,6 +136,11 @@ def backtest_5_dates(posts, topics, start=TEST_START):
             "random_expected": round(k_pick * (top_n / max(1, len(elig))), 2),
         })
     return out
+
+
+def backtest_5_dates(posts, topics, start=TEST_START):
+    """Evaluate Trend Scout on the 5 official weekly plan dates."""
+    return backtest_dates(posts, topics, start, 5)
 
 
 def run(as_of):

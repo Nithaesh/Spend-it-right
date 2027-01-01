@@ -600,6 +600,7 @@ export default function PlanPage() {
                 onOpenApprove={() => setConfirmOpen(true)}
                 toggles={toggles}
                 limits={LIMITS}
+                brief={brief}
                 onApplyBudget={(n) => setBudget(n)}
                 askSignal={askSignal}
               />

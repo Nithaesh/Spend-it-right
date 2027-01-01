@@ -319,9 +319,33 @@
     }
   },
   "llm_baseline_status": {
-    "mode": "tuning_dry_run_only",
-    "model": "offline_no_key",
-    "final_200_post_run": "BLOCKED_UNTIL_FREEZE"
+    "mode": "frozen_prompt_200_post",
+    "model": "gemini-2.5-flash",
+    "final_200_post_run": "DONE",
+    "n_scored": 200,
+    "baseline_usual_mae": 0.8298689871426111,
+    "intel_planning_mae": 0.8104843386538131,
+    "llm_mae": 0.8945796804898037,
+    "intel_beats_llm": true,
+    "n_prompts": 2,
+    "prompt_variants": [
+      {
+        "label": "A_base",
+        "llm_mae": 0.8945796804898037,
+        "llm_coverage": 0.58,
+        "intel_beats_llm": true,
+        "cost_usd": 0.012307
+      },
+      {
+        "label": "B_analyst",
+        "llm_mae": 0.9343890305182395,
+        "llm_coverage": 0.745,
+        "intel_beats_llm": true,
+        "cost_usd": 0.013796
+      }
+    ],
+    "cost_usd": 0.012307,
+    "artifact": "outputs/llm_baseline.json"
   },
   "reproducibility": {
     "seed": 42,

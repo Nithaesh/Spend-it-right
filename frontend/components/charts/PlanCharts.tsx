@@ -58,13 +58,13 @@ export function PlanCharts({ plan }: { plan: PlanResponse }) {
             <CartesianGrid stroke="rgba(255,255,255,0.06)" vertical={false} />
             <XAxis
               dataKey="name"
-              tick={{ fill: "#6E7378", fontSize: 11 }}
+              tick={{ fill: "#6E7378", fontSize: 11, fontFamily: "var(--font-mono)" }}
               tickFormatter={(v: string) => (v.length > 14 ? `${v.slice(0, 13)}…` : v)}
               axisLine={{ stroke: "rgba(255,255,255,0.10)" }}
               tickLine={false}
             />
             <YAxis
-              tick={{ fill: "#6E7378", fontSize: 11 }}
+              tick={{ fill: "#6E7378", fontSize: 11, fontFamily: "var(--font-mono)" }}
               axisLine={false}
               tickLine={false}
               tickFormatter={(v) => (v >= 1000 ? `${Math.round(v / 1000)}k` : String(v))}

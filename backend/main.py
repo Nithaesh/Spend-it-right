@@ -72,6 +72,7 @@ class AskRequest(BaseModel):
     plan: dict[str, Any]
     toggles: TogglesModel = Field(default_factory=TogglesModel)
     limits: LimitsModel = Field(default_factory=LimitsModel)
+    brief: dict[str, Any] | None = None
 
 
 class ApproveRequest(BaseModel):
@@ -238,7 +239,9 @@ def stress_test(req: StressTestRequest) -> dict[str, Any]:
 @app.post("/api/plan/ask")
 def ask_copilot(req: AskRequest) -> dict[str, Any]:
     toggles = {"use_trend": req.toggles.use_trend, "use_audit": req.toggles.use_audit, "use_intel": req.toggles.use_intel}
-    return llm_service.answer_plan_question(req.question, req.plan, toggles, req.limits.model_dump())
+    return llm_service.answer_plan_question(
+        req.question, req.plan, toggles, req.limits.model_dump(), brief=req.brief
+    )
 
 
 @app.post("/api/plan/approve")
@@ -265,6 +268,13 @@ _SCOREBOARD_SOURCES = [
     "outputs/decisions.json",
     "ML/evaluation_and_config.json",
     "AUDIT/evaluation_and_config.json",
+    # Code inputs: the walk-forward scoreboards rebuild agent outputs per date,
+    # so a change to the backtest or artefact code must invalidate the cache.
+    "d_planner.py",
+    "walkforward.py",
+    "a_trend.py",
+    "b_intel.py",
+    "c_audit.py",
 ]
 
 

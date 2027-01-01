@@ -1,0 +1,158 @@
+[
+ {
+  "label": "full default (mean, ra=0.10, tw=1.0, ap=0.15)",
+  "total": 4282725,
+  "rows": [
+   2086965,
+   679231,
+   526879,
+   479184,
+   510466
+  ],
+  "expected_mid": 4252689,
+  "seconds": 13.0
+ },
+ {
+  "label": "point=mid",
+  "total": 4940046,
+  "rows": [
+   2419245,
+   904089,
+   530713,
+   479585,
+   606414
+  ],
+  "expected_mid": 2329069,
+  "seconds": 12.8
+ },
+ {
+  "label": "risk_aversion=0.25",
+  "total": 4940046,
+  "rows": [
+   2419245,
+   904089,
+   530713,
+   479585,
+   606414
+  ],
+  "expected_mid": 4372684,
+  "seconds": 12.6
+ },
+ {
+  "label": "risk_aversion=0.50",
+  "total": 3750900,
+  "rows": [
+   1870021,
+   544945,
+   464113,
+   430350,
+   441471
+  ],
+  "expected_mid": 1381522,
+  "seconds": 13.0
+ },
+ {
+  "label": "risk_aversion=1.00",
+  "total": 190349,
+  "rows": [
+   66948,
+   35615,
+   43921,
+   28110,
+   15755
+  ],
+  "expected_mid": 111322,
+  "seconds": 13.1
+ },
+ {
+  "label": "risk_aversion=2.00",
+  "total": 237120,
+  "rows": [
+   46220,
+   68196,
+   30643,
+   15517,
+   76544
+  ],
+  "expected_mid": 112853,
+  "seconds": 13.0
+ },
+ {
+  "label": "audit_penalty=0.50",
+  "total": 4282725,
+  "rows": [
+   2086965,
+   679231,
+   526879,
+   479184,
+   510466
+  ],
+  "expected_mid": 4252689,
+  "seconds": 13.7
+ },
+ {
+  "label": "audit_penalty=1.00",
+  "total": 4282725,
+  "rows": [
+   2086965,
+   679231,
+   526879,
+   479184,
+   510466
+  ],
+  "expected_mid": 4252689,
+  "seconds": 13.1
+ },
+ {
+  "label": "trend_weight=0.0",
+  "total": 4282725,
+  "rows": [
+   2086965,
+   679231,
+   526879,
+   479184,
+   510466
+  ],
+  "expected_mid": 4252689,
+  "seconds": 13.0
+ },
+ {
+  "label": "trend_weight=2.0",
+  "total": 4282725,
+  "rows": [
+   2086965,
+   679231,
+   526879,
+   479184,
+   510466
+  ],
+  "expected_mid": 4252689,
+  "seconds": 14.9
+ },
+ {
+  "label": "point=mid + ra=0.25",
+  "total": 3134685,
+  "rows": [
+   1821176,
+   434271,
+   355922,
+   248836,
+   274480
+  ],
+  "expected_mid": 1186456,
+  "seconds": 13.1
+ },
+ {
+  "label": "point=mid + ra=0.5 + ap=0.5",
+  "total": 237120,
+  "rows": [
+   46220,
+   68196,
+   30643,
+   15517,
+   76544
+  ],
+  "expected_mid": 112853,
+  "seconds": 13.8
+ }
+]

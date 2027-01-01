@@ -8,6 +8,14 @@ from common import ROOT, TEST_START, creator_name, creator_names, history, load,
 
 DEFAULT_BUDGET = 1_000_000
 MIN_CREATORS, MAX_MEGA, MAX_POSTS, MAX_SHARE, MEGA = 4, 2, 3, 0.35, 1_000_000
+# Explicit planner weights. Every agent contribution is controlled by one of these values.
+SCORE_DEFAULTS = {
+    "point": "mean",          # Intel point estimate: "mean" (smearing) or "mid" (median)
+    "risk_aversion": 0.05,     # Intel uncertainty penalty: mean - risk_aversion * (high - low)
+    "trend_weight": 1.0,       # Weight of Trend Scout momentum signal
+    "audit_penalty": 0.15,     # Audit risk penalty: max(audit_floor, 1 - audit_penalty * risk)
+    "audit_floor": 0.5,
+}
 
 def delivery_probs(dates, as_of):
     """Chance the creator publishes at least 1, 2, 3 posts in a 28-day window."""
@@ -20,6 +28,9 @@ def delivery_probs(dates, as_of):
         counts.append(int(((dates >= start) & (dates < end)).sum()))
     return [(sum(n >= k for n in counts) + 1) / (len(counts) + 2) for k in (1, 2, 3)]
 
+ACTION_SEVERITY = {"keep": 0, "discount": 1, "cap1": 2, "exclude": 3}
+
+
 def decide(c):
     """Calibrated risk rule: exclude only high-confidence faults (>=0.85), cap medium-high (>=0.65)."""
     if c["risk"] >= 0.85:
@@ -28,12 +39,53 @@ def decide(c):
         return "cap1", "medium audit risk: " + ", ".join(c["reasons"])
     return "keep", ""
 
-def trend_factor(captions, growth, topics):
-    """Mean topic growth over a creator's recent posts, limited to 0.8-1.25."""
+
+def stricter_action(rule_action, stored_action):
+    """The stored decision can add a stricter action, never loosen the risk rule."""
+    if ACTION_SEVERITY.get(stored_action, 0) > ACTION_SEVERITY.get(rule_action, 0):
+        return stored_action
+    return rule_action
+
+def trend_factor(past, growth, topics, weight=1.0, clip=(0.7, 1.35)):
+    """Trend Scout contribution: weighted topic momentum for one creator.
+
+    Uses the creator's topic mix from pre-plan history (topic labels when the
+    dataset has them, otherwise caption keyword matches). Returns 1.0 when the
+    creator has no forecast topic (no relevant evidence, no bonus).
+    """
+    if past is None or len(past) == 0 or not growth:
+        return 1.0
+    if "topic" in past.columns:
+        counts = past["topic"].astype(str).value_counts()
+        known = {t: float(n) for t, n in counts.items() if t in growth}
+        total = sum(known.values())
+        if total > 0:
+            expected = sum(n * float(growth[t]) for t, n in known.items()) / total
+            return float(np.clip(1.0 + weight * (expected - 1.0), clip[0], clip[1]))
+    if "caption" not in past.columns:
+        return 1.0
+    captions = past["caption"].fillna("").astype(str).tail(30)
     per_post = [max((growth[t] for t, words in topics.items()
                      if t in growth and any(w.lower() in text.lower() for w in words)), default=1.0)
                 for text in captions]
-    return float(np.clip(np.mean(per_post), 0.8, 1.25)) if per_post else 1.0
+    mean_growth = float(np.mean(per_post)) if per_post else 1.0
+    return float(np.clip(1.0 + weight * (mean_growth - 1.0), clip[0], clip[1]))
+
+
+def creator_score(c, use_trend=True, use_audit=True, use_intel=True, score_params=None):
+    """Score one eligible creator. All three agent contributions are explicit here."""
+    p = {**SCORE_DEFAULTS, **(score_params or {})}
+    if use_intel:
+        point = float(c.get(p.get("point", "mean"), c["mean"]))
+        base = point - float(p["risk_aversion"]) * (float(c["high"]) - float(c["low"]))
+    else:
+        base = float(c["mean"])
+    base = max(base, 0.0)
+    if use_trend:
+        base *= float(c.get("trend", 1.0))
+    if use_audit and c.get("risk") is not None:
+        base *= max(float(p["audit_floor"]), 1.0 - float(p["audit_penalty"]) * float(c["risk"]))
+    return float(base)
 
 class PlanError(SystemExit):
     """No valid plan. A SystemExit, so the CLI prints the message without a traceback."""
@@ -233,20 +285,36 @@ def actual_28d_result(chosen, posts_df, as_of, altered_ids=None):
     return total
 
 
-def backtest_5_dates(budget=DEFAULT_BUDGET):
-    """Evaluate actual 28-day results across the 5 plan dates (C-86, -79, -72, -65, -58)."""
+def backtest_dates(n_dates=5, budget=DEFAULT_BUDGET, artifact_fn=None):
+    """Evaluate actual 28-day results across n_dates weekly plan dates from TEST_START.
+
+    By default every plan date rebuilds the three agent outputs from pre-plan
+    data (walkforward.make_artifact_fn). Pass artifact_fn to supply other
+    artefacts; artifact_fn=lambda d: {} reproduces the old static-snapshot test
+    that reused the 2026-10-02 outputs for all dates.
+    """
+    if artifact_fn is None:
+        from walkforward import make_artifact_fn
+        artifact_fn = make_artifact_fn()
     creators_df, posts = load()
     followers = dict(zip(creators_df.creator_id, creators_df.followers))
-    audit = {r["creator_id"]: r for r in read_json("audit.json")["creators"]}
+    default_audit = {r["creator_id"]: r for r in read_json("audit.json")["creators"]}
     by_c = dict(tuple(posts.groupby("creator_id")))
-    dates = [TEST_START + pd.Timedelta(days=7 * i) for i in range(5)]
+    dates = [TEST_START + pd.Timedelta(days=7 * i) for i in range(n_dates)]
     rows = []
     for d_as_of in dates:
-        p_full = run(d_as_of, budget, save=False, include_sensitivity=False)
-        p_base = run(d_as_of, budget, use_trend=False, use_audit=False, use_intel=False, save=False, include_sensitivity=False)
-        p_no_tr = run(d_as_of, budget, use_trend=False, save=False, include_sensitivity=False)
-        p_no_au = run(d_as_of, budget, use_audit=False, save=False, include_sensitivity=False)
-        p_no_in = run(d_as_of, budget, use_intel=False, save=False, include_sensitivity=False)
+        common = dict(save=False, include_sensitivity=False)
+        overrides = artifact_fn(d_as_of) if artifact_fn else {}
+        audit = ({r["creator_id"]: r for r in overrides["audit_obj"]["creators"]}
+                 if "audit_obj" in overrides else default_audit)
+        p_full = run(d_as_of, budget, **common, **overrides)
+        p_base = run(d_as_of, budget, use_trend=False, use_audit=False, use_intel=False, **common, **overrides)
+        p_no_tr = run(d_as_of, budget, use_trend=False, **common, **overrides)
+        p_no_au = run(d_as_of, budget, use_audit=False, **common, **overrides)
+        p_no_in = run(d_as_of, budget, use_intel=False, **common, **overrides)
+        p_tr_in = run(d_as_of, budget, use_audit=False, **common, **overrides)
+        p_tr_au = run(d_as_of, budget, use_intel=False, **common, **overrides)
+        p_in_au = run(d_as_of, budget, use_trend=False, **common, **overrides)
         mf_pool = [
             {"creator_id": cid, "followers": int(followers[cid]), "price": price(int(followers[cid]))}
             for cid in sorted(set(audit) & set(by_c) & set(followers))
@@ -261,8 +329,16 @@ def backtest_5_dates(budget=DEFAULT_BUDGET):
             "no_trend": actual_28d_result(p_no_tr["creators"], posts, d_as_of),
             "no_audit": actual_28d_result(p_no_au["creators"], posts, d_as_of),
             "no_intel": actual_28d_result(p_no_in["creators"], posts, d_as_of),
+            "trend_intel": actual_28d_result(p_tr_in["creators"], posts, d_as_of),
+            "trend_audit": actual_28d_result(p_tr_au["creators"], posts, d_as_of),
+            "intel_audit": actual_28d_result(p_in_au["creators"], posts, d_as_of),
         })
     return rows
+
+
+def backtest_5_dates(budget=DEFAULT_BUDGET):
+    """Evaluate actual 28-day results across the 5 official plan dates."""
+    return backtest_dates(5, budget)
 
 
 def auditor_removal_test(budget=DEFAULT_BUDGET, seed=42):
@@ -321,9 +397,11 @@ def validate(plan):
         raise SystemExit("Plan breaks rules: " + "; ".join(broken))
 
 def run(as_of, budget=None, use_trend=True, use_audit=True, use_intel=True, save=True,
-        brief_override=None, extra_faults=None, limits=None, include_sensitivity=True):
+        brief_override=None, extra_faults=None, limits=None, include_sensitivity=True,
+        score_params=None, intel_obj=None, audit_obj=None, trend_obj=None, decisions_obj=None):
     import time
     t0 = time.perf_counter()
+    sp = {**SCORE_DEFAULTS, **(score_params or {})}
     creators, posts = load()
     brief = brief_override or json.loads((ROOT / "data/brief.json").read_text())
     budget = int(budget if budget is not None else brief.get("budget", DEFAULT_BUDGET))
@@ -336,11 +414,13 @@ def run(as_of, budget=None, use_trend=True, use_audit=True, use_intel=True, save
     max_share = float(lim.get("max_share", MAX_SHARE))
 
     followers = dict(zip(creators.creator_id, creators.followers))
-    intel = {r["creator_id"]: r for r in read_json("intel.json")["creators"]}
-    audit = {r["creator_id"]: r for r in read_json("audit.json")["creators"]}
-    c_decisions = {d["creator_id"]: d for d in read_json("decisions.json").get("decisions", [])} if use_audit else {}
+    intel = {r["creator_id"]: r for r in (intel_obj if intel_obj is not None else read_json("intel.json"))["creators"]}
+    audit = {r["creator_id"]: r for r in (audit_obj if audit_obj is not None else read_json("audit.json"))["creators"]}
+    c_decisions = ({d["creator_id"]: d for d in (decisions_obj if decisions_obj is not None else read_json("decisions.json")).get("decisions", [])}
+                   if use_audit else {})
     topics = json.loads((ROOT / "data/topics.json").read_text())
-    growth = {r["topic"]: r["growth"] for r in read_json("trend.json")["topics"]} if use_trend else {}
+    growth = ({r["topic"]: r["growth"] for r in (trend_obj if trend_obj is not None else read_json("trend.json"))["topics"]}
+              if use_trend else {})
     by_creator = dict(tuple(posts.groupby("creator_id")))
     names = creator_names()
     pool, excluded, decisions = [], [], []
@@ -350,7 +430,10 @@ def run(as_of, budget=None, use_trend=True, use_audit=True, use_intel=True, save
         fit_val = audit[cid]["fit"]
         if brief_override is not None:
             import c_audit as _ca
-            fit_val = _ca.fit_to(by_creator[cid], brief["topics"], as_of, avoid=brief.get("avoid", []))
+            # Same leakage guard and vectorizer as the auditor, so the brief
+            # override matches audit.json when the brief is the default one.
+            fit_val = _ca.fit_to(history(by_creator[cid], as_of), brief["topics"], as_of,
+                                 avoid=brief.get("avoid", []))
         if fit_val < 0.5 or len(recent) < 3:
             continue
         size = int(followers[cid])
@@ -365,23 +448,28 @@ def run(as_of, budget=None, use_trend=True, use_audit=True, use_intel=True, save
         c = dict(est, creator_id=cid, followers=size, price=price(size),
                  p=delivery_probs(past.published_at, as_of), fit=fit_val,
                  risk=risk_val, reasons=reasons_val)
-        c["trend"] = trend_factor(recent.caption.fillna(""), growth, topics) if use_trend else 1.0
-        c["score"] = (c["mean"] - (0.1 if use_intel else 0) * (c["high"] - c["low"])) * c["trend"]
-        if use_audit and risk_val is not None:
-            c["score"] *= max(0.5, 1.0 - 0.15 * float(risk_val))
+        # Topic momentum applies to the creator's current content mix (last 28 days).
+        c["trend"] = (trend_factor(recent if len(recent) else past, growth, topics,
+                                    weight=float(sp["trend_weight"]))
+                       if use_trend else 1.0)
+        c["score"] = creator_score(c, use_trend=use_trend, use_audit=use_audit,
+                                   use_intel=use_intel, score_params=sp)
         if use_audit and extra_faults and cid in extra_faults:
             c["action"], why = decide(c)
-        elif use_audit and cid in c_decisions:
-            d_entry = c_decisions[cid]
-            c["action"], why = d_entry["action"], d_entry["reason"]
-            if c["action"] == "discount":
-                c["score"] *= 0.75
-            if c["action"] != "keep":
-                decisions.append(d_entry)
         else:
-            c["action"], why = decide(c) if use_audit else ("keep", "")
-            if c["action"] != "keep":
-                decisions.append({"creator_id": cid, "action": c["action"], "reason": why, "by": "placeholder-rule"})
+            rule_action, rule_why = decide(c) if use_audit else ("keep", "")
+            source = "placeholder-rule"
+            if use_audit and cid in c_decisions:
+                d_entry = c_decisions[cid]
+                c["action"] = stricter_action(rule_action, d_entry["action"])
+                why = d_entry["reason"] if c["action"] == d_entry["action"] else rule_why
+                source = d_entry.get("by", "placeholder-rule")
+            else:
+                c["action"], why = rule_action, rule_why
+            if use_audit and c["action"] == "discount":
+                c["score"] *= 0.75
+            if use_audit and c["action"] != "keep":
+                decisions.append({"creator_id": cid, "action": c["action"], "reason": why, "by": source})
         if c["action"] == "exclude":
             excluded.append(dict(c, why=why))
         else:

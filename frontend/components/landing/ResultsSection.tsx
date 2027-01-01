@@ -7,17 +7,18 @@ import { formatNumber } from "@/lib/format";
 
 /**
  * Every number here is copied from the saved evaluation files:
- * - planner backtest: d_planner.backtest_5_dates(1000000) (5 dates, ₹10,00,000)
+ * - planner backtest: d_planner.backtest_5_dates(1000000) (5 dates, ₹10,00,000;
+ *   agent outputs rebuilt at each date, see walkforward.py)
  * - auditor: AUDIT/evaluation_and_config.json final_eval_20_draws (20 draws x 10 faults)
  * - view model: ML/evaluation_and_config.json final_test + bootstrap_main
  * - trend: a_trend.backtest_5_dates (top 10 of each date)
  */
 const GAINS = [
   {
-    stat: "+17.9%",
+    stat: "+51.7%",
     tone: "text-grad-ok",
     title: "More actual views than picking the most-followed creators",
-    body: "Across five monthly plan dates at ₹10,00,000, the planner's picks brought 42,82,725 actual views. The most-followed pick brought 36,33,886.",
+    body: "Across five weekly plan dates at ₹10,00,000, the planner's picks brought 46,32,052 actual views. The most-followed pick brought 30,52,470. Agent outputs are rebuilt at each plan date from older data only.",
   },
   {
     stat: "7.95 / 10",
@@ -41,12 +42,12 @@ const GAINS = [
 
 const WEAK = [
   {
-    title: "A simpler planner did better on actual views",
-    body: `With all four agents off, the same planner brought ${formatNumber(
-      5_549_007
+    title: "The extra agents did not beat a simpler planner",
+    body: `With all three agents off, the same planner brought ${formatNumber(
+      4_640_304
     )} actual views over the five dates, against ${formatNumber(
-      4_282_725
-    )} with every agent on. The view model chose creators that looked strong and delivered less.`,
+      4_632_052
+    )} with every agent on. Over nine weekly dates the two totals also stay within 0.07% of each other.`,
   },
   {
     title: "New creators are harder to predict",

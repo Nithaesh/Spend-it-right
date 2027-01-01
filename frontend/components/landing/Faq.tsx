@@ -8,7 +8,7 @@ import { DUR, EASE } from "@/lib/motion";
 const ITEMS = [
   {
     q: "Where does the data come from?",
-    a: "We collected public YouTube channel and post data with our own script. The dataset holds 1,073 channels and 159,804 posts, collected on 27 December 2026. On any plan date, the planner only sees posts published at least seven days earlier.",
+    a: "We collected public Bluesky posts with our own script. The dataset holds 1,073 creators and 159,804 posts, collected on 27 December 2026. The result column is the public like count. On any plan date, the planner only sees posts published at least seven days earlier.",
   },
   {
     q: "How does the planner split my budget?",
@@ -25,6 +25,10 @@ const ITEMS = [
   {
     q: "Can the system be fooled?",
     a: "Sometimes. In 20 test draws, the auditor caught 7.95 of 10 planted faults, against 2.00–2.70 for a simple jump check. Spikes are its weak spot: 1.55 of 3 caught. It caught 3.8 of 4 topic swaps.",
+  },
+  {
+    q: "Does the full system beat a simpler planner?",
+    a: "Not clearly. Over five weekly plan dates at ₹10,00,000, the full system brought 46,32,052 actual views. The same planner with all three agents off brought 46,40,304, which is 0.18% more. Both beat the most-followed pick (30,52,470) by about 52%. Agent outputs are rebuilt at each date from older data only.",
   },
   {
     q: "Will it spend my whole budget?",

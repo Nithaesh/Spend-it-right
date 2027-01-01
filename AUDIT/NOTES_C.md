@@ -51,5 +51,5 @@ Because clean real creators produce natural 4x–12x fortnight surges and 3-mont
 ## Open Items & Limits
 1. **`decisions.json` currently empty (`0` decisions)**: waiting for Person B to push real SHA-256 creator IDs in `ML/intel.json` (currently `ML/intel.json` holds short fake IDs like `c000`, which `c_audit.py` skips cleanly). Re-run `python c_audit.py` once real-ID `ML/intel.json` arrives.
 2. **Manual brief-fit labels**: `AUDIT/fit_labeling_sheet_build.csv` (100 real build-pool creators) is ready for manual labeling to calibrate the `fit` threshold.
-3. **LLM baseline & live embeddings**: `LLM_BASELINE` 200-post final test remains `BLOCKED_UNTIL_FREEZE`; `USE_SENTENCE_TRANSFORMERS=1` enables `paraphrase-multilingual-MiniLM-L12-v2` (default offline mode uses cached sparse CSR TF-IDF).
+3. **LLM baseline & live embeddings**: the 200-post LLM baseline is done (`experiments/llm_baseline.py`, `outputs/llm_baseline.json`; usual 0.8299, Intel 0.8105, LLM 0.8946); `USE_SENTENCE_TRANSFORMERS=1` enables `paraphrase-multilingual-MiniLM-L12-v2` (default offline mode uses cached sparse CSR TF-IDF).
 4. **Limits**: Injected faults are not real fraud; a risk score is not a probability of fraud and must never accuse a creator of fraud; audience age/demographics are not in the dataset.

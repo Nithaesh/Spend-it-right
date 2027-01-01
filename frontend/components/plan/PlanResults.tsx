@@ -16,7 +16,7 @@ import {
   rejectedWhy,
   sentenceCase,
 } from "@/lib/planText";
-import type { LedgerSummary, Limits, LlmTelemetry, PlanResponse, Toggles } from "@/types/campaign";
+import type { BriefData, LedgerSummary, Limits, LlmTelemetry, PlanResponse, Toggles } from "@/types/campaign";
 
 function SectionTick() {
   return <span className="h-5 w-[3px] shrink-0 self-center rounded-full bg-accent" aria-hidden="true" />;
@@ -124,6 +124,7 @@ export function PlanResults({
   onOpenApprove,
   toggles,
   limits,
+  brief,
   onApplyBudget,
   askSignal,
 }: {
@@ -135,6 +136,7 @@ export function PlanResults({
   onOpenApprove: () => void;
   toggles: Toggles;
   limits: Limits;
+  brief?: BriefData;
   onApplyBudget: (budget: number) => void;
   askSignal: number;
 }) {
@@ -436,6 +438,7 @@ export function PlanResults({
         plan={plan}
         toggles={toggles}
         limits={limits}
+        brief={brief}
         onApplyBudget={onApplyBudget}
         openSignal={askSignal}
       />

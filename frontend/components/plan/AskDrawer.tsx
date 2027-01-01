@@ -6,7 +6,7 @@ import { MessageCircle, Send, X } from "lucide-react";
 import { ApiError, RequestCancelledError, askCopilot } from "@/lib/api";
 import { formatINR, formatNumber } from "@/lib/format";
 import { DUR, EASE, SPRING, springOrNone } from "@/lib/motion";
-import type { Limits, PlanResponse, Toggles } from "@/types/campaign";
+import type { BriefData, Limits, PlanResponse, Toggles } from "@/types/campaign";
 
 interface ChatMessage {
   role: "user" | "assistant";
@@ -19,20 +19,22 @@ interface ChatMessage {
 const SUGGESTED = [
   "What happens if we cut the budget to 600000?",
   "Which creator has the highest risk?",
-  "How reliable are these predictions?",
-  "Why is this split the best one?",
+  "Exclude the topic skincare",
+  "Set risk tolerance to low",
 ];
 
 export function AskDrawer({
   plan,
   toggles,
   limits,
+  brief,
   onApplyBudget,
   openSignal = 0,
 }: {
   plan: PlanResponse | null;
   toggles: Toggles;
   limits: Limits;
+  brief?: BriefData;
   onApplyBudget: (budget: number) => void;
   /** Change this number to open the drawer from outside (for example, the command palette). */
   openSignal?: number;
@@ -86,7 +88,7 @@ export function AskDrawer({
     const ctrl = new AbortController();
     abortRef.current = ctrl;
     try {
-      const res = await askCopilot({ question: q, plan, toggles, limits }, ctrl.signal);
+      const res = await askCopilot({ question: q, plan, toggles, limits, brief }, ctrl.signal);
       const preview = res.preview_plan;
       setMessages((prev) => [
         ...prev,
@@ -250,7 +252,7 @@ export function AskDrawer({
                   ref={inputRef}
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  placeholder="Ask about a creator or a budget…"
+                  placeholder="Ask about a creator, a topic, risk or a budget…"
                   aria-label="Your question"
                   className="min-h-[48px] flex-1 rounded-full border border-line bg-bg px-4 text-[14px] text-ink placeholder:text-muted-2 focus:border-accent focus:outline-none"
                 />

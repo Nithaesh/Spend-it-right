@@ -1,0 +1,202 @@
+<!doctype html><html><head><meta charset='utf-8'><title>Spend It Right Report</title><style>
+@page { size: A4; margin: 11mm 11mm; }
+body { font-family: Georgia, 'Times New Roman', serif; color: #111; font-size: 9.4pt; line-height: 1.30; }
+h1 { font-size: 17pt; margin: 0 0 5pt; }
+h2 { font-size: 12pt; margin: 9pt 0 3pt; border-bottom: 1px solid #bbb; padding-bottom: 2pt; }
+h3 { font-size: 10.5pt; margin: 7pt 0 2pt; }
+p { margin: 2pt 0; }
+table { border-collapse: collapse; width: 100%; margin: 3pt 0; font-size: 8.2pt; }
+th, td { border: 1px solid #999; padding: 2pt 4pt; text-align: left; vertical-align: top; }
+th { background: #eee; }
+code, pre { font-family: Consolas, monospace; font-size: 8.2pt; background: #f4f4f4; }
+pre { padding: 4pt; white-space: pre-wrap; }
+li { margin: 1pt 0; }
+</style></head><body><h1>Spend It Right — Technical Report</h1>
+<h2>1. Problem and architecture</h2>
+<p>Spend It Right answers three questions for a brand manager: which creators to</p>
+<p>back, how much to give each, and what result to expect. The brief is a daily-use</p>
+<p>sunscreen brand with ₹10,00,000 to reach first-time buyers.</p>
+<p>Three agents feed one deterministic planner:</p>
+<ul><li><strong>Trend Scout</strong> forecasts four-week growth for 72 fixed topics.</li><li><strong>Influencer Intel</strong> predicts each next post relative to the creator&#x27;s usual</li></ul>
+<p>  result, with an 80% interval.</p>
+<ul><li><strong>Campaign Auditor</strong> scores planted-style anomalies (spike, gap, replacement)</li></ul>
+<p>  and brief fit, then rules exclude, cap or discount risky creators.</p>
+<p>The LLM handles brief parsing, disagreement wording and manager questions. It</p>
+<p>never produces numbers: every number comes from model predictions, stored data</p>
+<p>or the planner, and LLM reasons pass a numeric guardrail.</p>
+<p>Flow: brief → three agent artefacts → eligible pool (fit ≥ 0.50 and ≥ 3 posts in</p>
+<p>28 days) → creator score → PuLP solve → validation → enrichment → optional LLM</p>
+<p>review → plan. Details are in ARCHITECTURE.md.</p>
+<h2>2. Dataset and provenance</h2>
+<ul><li>Source: public Bluesky AppView XRPC (<code>api.bsky.app</code>). The older YouTube</li></ul>
+<p>  collector in <code>DATA/collect.py</code> did not produce the final data.</p>
+<ul><li>1,073 creators, 159,804 posts, 451 days (2025-10-03 to 2026-12-28).</li><li>72 qualifying topics (minimum 50), selected before the final-test period.</li><li>Splits: train 95,618, tuning 19,392, final-test known 20,092, unseen 1,967;</li></ul>
+<p>  89 unseen creators (seed 42).</p>
+<ul><li>Engagement is the public like count exported in the <code>result</code> column as</li></ul>
+<p>  &quot;views&quot;. Creator IDs are salted hashes. See DATA_NOTE.md.</p>
+<ul><li>Leakage guards: 7 days between <code>as_of</code> and any usable post; the final test is</li></ul>
+<p>  never used for training or calibration.</p>
+<h2>3. Models</h2>
+<p><strong>Trend Scout</strong>: 8 weekly counts, ratio, acceleration, volatility and active</p>
+<p>weeks; 0.65 LightGBM L1 + 0.35 Ridge, walk-forward retrained at each plan date.</p>
+<p><strong>Influencer Intel</strong>: 28 historical features without identity or followers;</p>
+<p>LightGBM L1 and quantile models, CQR tuned on the tuning slice, Duan smearing,</p>
+<p>cold-start margin for short histories.</p>
+<p><strong>Campaign Auditor</strong>: 55 features across spike (28), gap (16) and replacement</p>
+<p>(11); per-fault calibrated blends; noisy-OR risk; reason sentences from the</p>
+<p>top evidence. Brief fit is 75% keyword match + 25% TF-IDF cosine minus avoid</p>
+<p>penalty.</p>
+<h2>4. Agent integration and disagreement resolution</h2>
+<p>Each creator&#x27;s expected views score is:</p>
+<pre>base = mean − 0.05 × (high − low)
+score = base × trend factor × max(0.5, 1 − 0.15 × audit risk)</pre>
+<ul><li><strong>Trend Scout</strong>: the factor is the growth weighted by the creator&#x27;s topic mix</li></ul>
+<p>  in the last 28 days, clipped to 0.70–1.35, with weight 1.0. A creator with</p>
+<p>  no forecast topic gets exactly 1.0 (no evidence, no bonus).</p>
+<ul><li><strong>Influencer Intel</strong>: <code>mean, low, high</code> per post; the planner uses the mean</li></ul>
+<p>  minus an uncertainty penalty. Expected totals are per-post values × posts.</p>
+<ul><li><strong>Campaign Auditor</strong>: risk ≥ 0.85 excludes; risk ≥ 0.65 caps at one post;</li></ul>
+<p>  stored decisions can only make the rule stricter, never looser. A missing or</p>
+<p>  unusable audit does not pass: the rule still applies when the audit is on.</p>
+<ul><li><strong>Disagreements</strong>: <code>find_disagreements</code> records audit-versus-trend and</li></ul>
+<p>  similar-mean-different-range cases, with the settled action. The ledger</p>
+<p>  compares actual views with and without the audit decisions. The optional LLM</p>
+<p>  review may rewrite a reason only if every number is grounded.</p>
+<p><strong>Walk-forward evaluation.</strong> At each weekly plan date <code>d</code>, <code>walkforward.py</code></p>
+<p>rebuilds all three agent outputs from pre-plan data only: Trend retrains on</p>
+<p>posts before <code>d</code>; Intel predicts with the 7-day guard from the stored</p>
+<p><code>ML/models.pkl</code>; the Auditor scores features from posts published on or before</p>
+<p><code>d − 7 days</code> with the stored <code>AUDIT/models.pkl</code>. Both bundles were trained</p>
+<p>before the test start, so a plan date never changes a fitted model. No forecast</p>
+<p>is reused from an earlier date.</p>
+<h2>5. Evaluation results and baselines</h2>
+<p>Method: the five weekly plan dates 2026-10-02 to 2026-10-30, ₹10,00,000,</p>
+<p>identical eligible pool for all baselines, actual 28-day results, agent outputs</p>
+<p>rebuilt at each date. Source: <code>outputs/ablation_5date.json</code>.</p>
+<table><thead><tr><th>Date</th><th>Full</th><th>Most-followed</th><th>Planner baseline</th><th>No trend</th><th>No audit</th><th>No intel</th></tr></thead><tbody><tr><td>2026-10-02</td><td>25,82,790</td><td>21,00,254</td><td>25,82,790</td><td>25,82,790</td><td>25,82,790</td><td>25,82,790</td></tr><tr><td>2026-10-09</td><td>8,07,515</td><td>4,45,847</td><td>8,18,194</td><td>8,07,515</td><td>8,25,665</td><td>8,18,251</td></tr><tr><td>2026-10-16</td><td>3,23,692</td><td>1,00,631</td><td>3,10,221</td><td>3,23,692</td><td>3,28,091</td><td>3,23,692</td></tr><tr><td>2026-10-23</td><td>3,30,359</td><td>98,531</td><td>3,36,426</td><td>3,30,359</td><td>3,36,426</td><td>3,30,359</td></tr><tr><td>2026-10-30</td><td>5,87,696</td><td>3,07,207</td><td>5,92,673</td><td>5,87,696</td><td>5,87,884</td><td>5,92,113</td></tr><tr><td><strong>Total</strong></td><td><strong>46,32,052</strong></td><td><strong>30,52,470</strong></td><td><strong>46,40,304</strong></td><td><strong>46,32,052</strong></td><td><strong>46,60,856</strong></td><td><strong>46,47,205</strong></td></tr></tbody></table>
+<p>Pair configurations: trend+intel 46,60,856; trend+audit 46,47,205;</p>
+<p>intel+audit 46,32,052.</p>
+<p>The full system beats the most-followed pick by ₹15,79,582 (+51.7%). The full</p>
+<p>system is ₹8,252 (−0.18%) below the same planner with all three agents off</p>
+<p>(&quot;planner baseline&quot;). It is higher than the planner baseline on 1 date, equal</p>
+<p>on 1 date and lower on 3 dates. The audit-off plan is ₹28,804 higher than the</p>
+<p>full plan and the Intel-off plan is ₹15,153 higher, so the extra agents do not</p>
+<p>add return at this budget and sample. Say this plainly: the only clear win is</p>
+<p>over the most-followed baseline.</p>
+<p><strong>Extended evaluation (9 weekly dates).</strong> The official test date list ends on</p>
+<p>2026-10-30, so we also ran the same walk-forward ablation for the next 4</p>
+<p>weekly dates (2026-11-06 to 2026-11-27). Every 28-day outcome window ends by</p>
+<p>2026-12-25, inside the collected data (2026-12-27). Agent outputs are rebuilt</p>
+<p>at each date as above. Source: <code>outputs/ablation_9date.json</code>.</p>
+<table><thead><tr><th>Configuration</th><th>9-date total</th></tr></thead><tbody><tr><td>Full</td><td>70,21,169</td></tr><tr><td>Most-followed</td><td>44,42,742</td></tr><tr><td>Planner baseline</td><td>70,25,752</td></tr><tr><td>No trend</td><td>70,21,169</td></tr><tr><td>No audit</td><td>70,56,369</td></tr><tr><td>No intel</td><td>70,33,380</td></tr><tr><td>Trend + Intel</td><td>70,56,369</td></tr><tr><td>Trend + Audit</td><td>70,33,380</td></tr><tr><td>Intel + Audit</td><td>70,21,169</td></tr></tbody></table>
+<p>On the 9 dates the full plan beats most-followed by ₹25,78,427 (+58.0%) and is</p>
+<p>₹4,583 (−0.07%) below the planner baseline. It is higher on 3 dates, equal on 1</p>
+<p>and lower on 5. The audit-off plan is ₹35,200 higher and the Intel-off plan is</p>
+<p>₹12,211 higher; the trend ablation is unchanged. The auditor&#x27;s case rests on</p>
+<p>fault screening, not on this return metric.</p>
+<p><strong>Superseded static-snapshot result.</strong> An earlier run reused the 2026-10-02</p>
+<p>agent artefacts for every later date. It gave full 55,85,046 vs planner</p>
+<p>baseline 55,49,007 (+0.65%) on 5 dates and 71,99,656 vs 71,83,365 (+0.23%) on 9</p>
+<p>dates (<code>outputs/ablation_5date_static_snapshot.json</code>,</p>
+<p><code>outputs/ablation_9date_static_snapshot.json</code>). That lead came from stale</p>
+<p>forecasts. For example, the 2026-10-09 full plan scored 11,17,391 with the</p>
+<p>stale snapshot and 8,07,515 with fresh agent outputs. The per-date walk-forward</p>
+<p>numbers above replace it everywhere: scoreboards, <code>/analytics</code>, the landing</p>
+<p>page and this report.</p>
+<p>Agent scoreboards:</p>
+<ul><li><strong>Trend</strong>: 4.6 / 10 top-10 hits vs 1.0 previous-growth and 2.0 random on the</li></ul>
+<p>  official 5 dates. On the 9-date extension it stays consistent: 4.56 / 10 vs</p>
+<p>  1.11 previous-growth and 1.99 random (<code>outputs/trend_9date.json</code>).</p>
+<ul><li><strong>Intel</strong>: final-test MAE 0.8820 vs 0.9228; coverage 80.10% vs 78.81%; width</li></ul>
+<p>  2.737 vs 2.775. Creator bootstrap improvement 0.0408, 95% CI 0.0303–0.0509.</p>
+<p>  Unseen all-history: 0.9773 MAE, clear win. Unseen latest-3-posts: 1.0293 MAE,</p>
+<p>  CI −0.031 to 0.063, not a clear win.</p>
+<ul><li><strong>Auditor</strong>: 7.95–8.10 of 10 planted faults caught across four scenarios vs</li></ul>
+<p>  2.0–2.70 for the jump baseline; clean pool median risk 0.058.</p>
+<ul><li><strong>LLM baseline</strong> (200 final-test posts, seed 42, Gemini 2.5 Flash; two frozen</li></ul>
+<p>  prompts in <code>experiments/llm_baseline.py</code>, <code>outputs/llm_baseline.json</code>):</p>
+<table><thead><tr><th>Predictor</th><th>MAE</th><th>80% coverage</th></tr></thead><tbody><tr><td>Usual-result baseline</td><td>0.8299</td><td>—</td></tr><tr><td>Intel (planning model)</td><td>0.8105</td><td>82.5%</td></tr><tr><td>LLM prompt A_base</td><td>0.8946</td><td>58.0%</td></tr><tr><td>LLM prompt B_analyst</td><td>0.9344</td><td>74.5%</td></tr></tbody></table>
+<p>  Intel beats the usual baseline and both LLM prompts on the same 200 posts.</p>
+<p>  Prompt B uses fuller analyst wording: its range covers more often (74.5% vs</p>
+<p>  58.0%) but its point error is higher. Cost $0.0123 for A and $0.0138 for B,</p>
+<p>  0 fallbacks for both. The LLM saw the topic, last 10 results, recent captions</p>
+<p>  and activity; it did not see the target post caption.</p>
+<h2>6. Error analysis, limitations, cost and reproduction</h2>
+<ul><li>The full system does not beat the same planner with all agents off on actual</li></ul>
+<p>  views: −0.18% on 5 dates and −0.07% on 9 dates. Its clear win is over the</p>
+<p>  most-followed baseline (+51.7% and +58.0%).</p>
+<ul><li>The earlier +0.65% / +0.23% lead came from one static 2026-10-02 agent</li></ul>
+<p>  snapshot reused on later dates. Fresh per-date outputs remove it.</p>
+<ul><li>Trend Scout does not change the plan at ₹10,00,000 because almost every</li></ul>
+<p>  eligible creator is funded; it changes post counts at binding budgets</p>
+<p>  (₹3,00,000 and ₹5,00,000) and changes every creator score (±18%).</p>
+<ul><li>The auditor removal test with 20% injected faults saved only ₹102 in actual</li></ul>
+<p>  views; the injected creators were mostly not selected anyway.</p>
+<ul><li>Intel over-rates or under-rates high-variance creators. The five-date test is</li></ul>
+<p>  driven by that variance.</p>
+<ul><li>The walk-forward test rebuilds agent outputs at each date, but the three</li></ul>
+<p>  fitted models are the same stored bundles for every date (trained before</p>
+<p>  2026-10-02). No model is refit during the test.</p>
+<ul><li>The LLM baseline uses two prompts with one model (Gemini 2.5 Flash). Both</li></ul>
+<p>  lose to Intel and the usual baseline. On 2027-01-01 larger models were tried</p>
+<p>  with the same key and failed: <code>gemini-2.5-pro</code> gave HTTP 404,</p>
+<p>  <code>gemini-pro-latest</code> and <code>gemini-3.1-pro-preview</code> gave HTTP 429, and</p>
+<p>  <code>gemini-3.5-flash</code> timed out at 20 s. Those are failed calls, not results.</p>
+<p>  The 200-post sample is small.</p>
+<ul><li>LLM cost: Gemini 2.5 Flash; the client records input/output tokens, USD cost</li></ul>
+<p>  and latency per call. The cost formula is $0.15 per 1M input and $0.60 per 1M</p>
+<p>  output tokens, stored in <code>AUDIT/llm_cache.json</code>. Without a key the rule</p>
+<p>  fallback costs nothing.</p>
+<ul><li>Docker Compose is not built here because no Docker daemon is available.</li><li>Reproduce: <code>python run_all.py</code>, <code>python check.py</code>,</li></ul>
+<p>  <code>python experiments/walkforward_eval.py 9</code> (writes the 5-date and 9-date</p>
+<p>  walk-forward files), <code>python experiments/planner_experiments.py</code>,</p>
+<p>  <code>python experiments/llm_baseline.py</code>,</p>
+<p>  <code>python -m pytest tests backend/tests -q</code>,</p>
+<p>  <code>cd frontend &amp;&amp; npm run build</code>, <code>node scripts/browser_smoke.mjs</code>. The old</p>
+<p>  static-snapshot test still runs with</p>
+<p>  <code>d_planner.backtest_dates(9, artifact_fn=lambda d: {})</code>.</p>
+<h2>7. Self-evaluation (competition weights)</h2>
+<table><thead><tr><th>Criterion</th><th>Weight</th><th>First</th><th>Static run</th><th>Now</th><th>Why</th></tr></thead><tbody><tr><td>Prediction quality</td><td>30%</td><td>7.5</td><td>8.2</td><td>8.2</td><td>Intel beats the usual baseline and both 200-post LLM prompts; unseen 3-post is still not a clear win; models were not retrained</td></tr><tr><td>Spending plan</td><td>20%</td><td>5.5</td><td>7.0</td><td>6.8</td><td>Beats most-followed by 51.7% (5 dates) and 58.0% (9 dates); −0.18% and −0.07% vs the same planner with all agents off; all hard rules met</td></tr><tr><td>Agents working together</td><td>15%</td><td>5.0</td><td>7.0</td><td>6.0</td><td>Contracts, stricter audit rule, topic-mix trend factor, per-date walk-forward ablation; fresh agents show no return gain at ₹10L; auditor catches 7.95–8.10/10 planted faults</td></tr><tr><td>Brand-manager usefulness</td><td>15%</td><td>7.5</td><td>8.6</td><td>8.6</td><td>Four pages, explanations, stress test, brief-preserving Q&amp;A with readable answers, corrected landing/FAQ numbers and data-source wording</td></tr><tr><td>Method and honesty</td><td>10%</td><td>7.5</td><td>9.2</td><td>9.5</td><td>Per-date recomputation replaced the stale snapshot; the negative result and the superseded numbers are reported; limitations stated</td></tr><tr><td>Engineering</td><td>10%</td><td>6.0</td><td>8.9</td><td>9.0</td><td>Tests, contracts, docs, PDF, Docker files, 16-check browser smoke test, demo video, walk-forward module, cache key covers code inputs</td></tr><tr><td><strong>Weighted total</strong></td><td>100%</td><td><strong>6.6</strong></td><td><strong>8.0</strong></td><td><strong>7.9</strong></td><td></td></tr></tbody></table>
+<p>The weighted total is computed from the rows (8.2×0.30 + 6.8×0.20 + 6.0×0.15</p>
+<p>+ 8.6×0.15 + 9.5×0.10 + 9.0×0.10 = 7.9). It is lower than the earlier 8.0</p>
+<p>because the corrected walk-forward test removes the small planner win. Nothing</p>
+<p>here justifies 9.5. Still missing: retrained or improved Intel/Trend/Auditor</p>
+<p>models, a built Docker stack, and an LLM baseline with larger models.</p>
+<h2>8. Honest competition readiness</h2>
+<p>The prototype is usable end to end, and the evidence now uses a correct</p>
+<p>walk-forward test: each plan date gets fresh agent outputs from older data</p>
+<p>only. The weakest parts are: the extra agents show no return gain over the same</p>
+<p>planner without agents (−0.18% on 5 dates, −0.07% on 9 dates), the</p>
+<p>non-decisive trend ablation at the official budget, and the slowly winning</p>
+<p>unseen 3-post Intel case. The deliverables (report, PDF, demo video, browser</p>
+<p>test, Docker files, two-prompt LLM baseline, 5-date and 9-date walk-forward</p>
+<p>tables) are present.</p>
+<h2>9. Appendix: API, files and checks</h2>
+<h3>API endpoints (<code>backend/main.py</code>)</h3>
+<table><thead><tr><th>Endpoint</th><th>Purpose</th></tr></thead><tbody><tr><td><code>GET /api/health</code></td><td>Data counts, as-of date, mock flag, LLM status</td></tr><tr><td><code>GET /api/brief/default</code></td><td>Default brief, valid topics, trend topics</td></tr><tr><td><code>POST /api/brief/parse</code></td><td>Parse plain text into a validated brief</td></tr><tr><td><code>POST /api/plan/generate</code></td><td>Run the planner and enrich the response</td></tr><tr><td><code>POST /api/plan/stress-test</code></td><td>Before/after plan with a planted fault</td></tr><tr><td><code>POST /api/plan/ask</code></td><td>Manager Q&amp;A (budget, creator, topic, risk, general)</td></tr><tr><td><code>POST /api/plan/approve</code></td><td>Mark a plan approved and save <code>outputs/plan.json</code></td></tr><tr><td><code>GET /api/analytics/scoreboards</code></td><td>Cached walk-forward scoreboards</td></tr></tbody></table>
+<h3>Manager Q&amp;A commands</h3>
+<ul><li>Budget: <code>Cut the budget to 600000</code> -&gt; re-solves with the same brief.</li><li>Creator: <code>Why not c033?</code> or the creator display name.</li><li>Topic: <code>Exclude the topic skincare</code> -&gt; removes the brief topic (or a dataset</li></ul>
+<p>  topic key) and re-solves. The answer is plain prose with topics before and</p>
+<p>  after, budget, spend, creators and reach range. The last brief topic is never</p>
+<p>  removed.</p>
+<ul><li>Risk: <code>Set risk tolerance to low|medium|high</code> -&gt; changes <code>risk_aversion</code> to</li></ul>
+<p>  0.15, 0.05 or 0.00 and re-solves; the answer explains the uncertainty penalty</p>
+<p>  in words.</p>
+<ul><li>Anything else: LLM answer grounded in the plan summary, or a rule fallback.</li></ul>
+<p>  <code>_is_readable_answer()</code> rejects bare number lists and returns the rule answer</p>
+<p>  with mode <code>rule_fallback</code>.</p>
+<h3>File map</h3>
+<table><thead><tr><th>Path</th><th>Content</th></tr></thead><tbody><tr><td><code>a_trend.py</code></td><td>Trend Scout forecast and 5-date / 9-date backtest</td></tr><tr><td><code>b_intel.py</code>, <code>ML/</code></td><td>Influencer Intel inference, trained bundle, evaluation</td></tr><tr><td><code>c_audit.py</code>, <code>AUDIT/</code></td><td>Campaign Auditor, decisions, auditor evaluation</td></tr><tr><td><code>d_planner.py</code></td><td>Score, PuLP solver, validation, per-date walk-forward ablation, stress tests</td></tr><tr><td><code>walkforward.py</code></td><td>Per-date agent artefacts for the walk-forward test (no static snapshot)</td></tr><tr><td><code>contracts.py</code>, <code>check.py</code></td><td>Pydantic output contracts and hard-rule check</td></tr><tr><td><code>backend/</code></td><td>FastAPI app and LLM service</td></tr><tr><td><code>frontend/</code></td><td>Next.js app (4 pages, Ledger theme)</td></tr><tr><td><code>outputs/</code></td><td>Agent artefacts, walk-forward ablation, experiments, LLM baseline</td></tr><tr><td><code>tests/</code>, <code>backend/tests/</code></td><td>Project tests</td></tr><tr><td><code>experiments/</code></td><td>Walk-forward / extended evaluation, planner weights, two-prompt LLM baseline</td></tr><tr><td><code>scripts/</code></td><td>Browser smoke test, demo recorder, PDF builder</td></tr></tbody></table>
+<h3>Verification checklist</h3>
+<ul><li><code>python check.py</code> -&gt; all outputs match the contract.</li><li><code>python experiments/walkforward_eval.py 9</code> -&gt;</li></ul>
+<p>  <code>outputs/walkforward_9date.json</code>, <code>outputs/ablation_5date.json</code>,</p>
+<p>  <code>outputs/ablation_9date.json</code>.</p>
+<ul><li><code>python -m pytest tests backend/tests -q</code> -&gt; 41 passed.</li><li><code>python -m pytest data/tests -q</code> -&gt; 68 passed.</li><li><code>cd frontend &amp;&amp; npx tsc --noEmit &amp;&amp; npx eslint . &amp;&amp; npm run build</code> -&gt; pass.</li><li><code>node scripts/browser_smoke.mjs</code> -&gt; 16/16 browser checks passed.</li><li><code>REPORT.pdf</code> (6 pages), <code>DEMO.mp4</code> (silent walkthrough, 53 s),</li></ul>
+<p>  <code>outputs/llm_baseline.json</code> (200 posts, two prompts),</p>
+<p>  <code>outputs/ablation_5date.json</code>, <code>outputs/ablation_9date.json</code>,</p>
+<p>  <code>outputs/trend_9date.json</code>.</p>
+<h3>Deliverable limits (unchanged)</h3>
+<ul><li>Intel, Trend and Auditor models were not retrained in this pass.</li><li>The walk-forward test rebuilds agent outputs at each plan date from pre-plan</li></ul>
+<p>  data, but the three fitted models are the same stored bundles for every date.</p>
+<ul><li>The trend ablation does not change the plan at ₹10,00,000.</li><li>The 390px browser check verifies no horizontal overflow; it is not a visual</li></ul>
+<p>  design review.</p></body></html>

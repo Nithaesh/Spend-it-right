@@ -19,7 +19,8 @@ import { fetchScoreboards } from "@/lib/api";
 import { formatNumber } from "@/lib/format";
 import type { ScoreboardsResponse } from "@/types/campaign";
 
-const AXIS_TICK = { fill: "#8C93A3", fontSize: 11 };
+const MONO = "var(--font-mono)";
+const AXIS_TICK = { fill: "#8C93A3", fontSize: 11, fontFamily: MONO };
 const GRID_STROKE = "rgba(242,244,248,0.07)";
 const TOOLTIP_STYLE = {
   backgroundColor: "#111318",
@@ -29,7 +30,7 @@ const TOOLTIP_STYLE = {
   color: "#F2F4F8",
   boxShadow: "0 12px 32px rgba(0,0,0,0.5)",
 };
-const LEGEND_STYLE = { fontSize: "12px", color: "#8C93A3" };
+const LEGEND_STYLE = { fontSize: "12px", color: "#8C93A3", fontFamily: MONO };
 
 /** The big numbers, copied from the saved evaluation files. */
 const HEADLINE_STATS = [
@@ -56,7 +57,7 @@ const HEADLINE_STATS = [
   },
   {
     label: "Budget Planner, 5-date lift",
-    value: "+17.9%",
+    value: "+51.7%",
     sub: "", // filled from the live evaluation data below
     tone: "text-grad-ok",
     dot: "bg-ok",
@@ -195,7 +196,7 @@ export default function AnalyticsPage() {
                   <Reveal>
                     <Panel
                       title="Budget planner backtest"
-                      subtitle="Actual 28-day results at ₹10,00,000: full system vs most-followed baseline."
+                      subtitle="Actual 28-day results at ₹10,00,000, with agent outputs rebuilt at each date: full system, most-followed, and the same planner with all agents off."
                     >
                       <div className="h-72 w-full">
                         <ResponsiveContainer width="100%" height="100%">
@@ -224,6 +225,13 @@ export default function AnalyticsPage() {
                               dataKey="most_followed"
                               name="Most-followed"
                               fill="#323744"
+                              radius={[4, 4, 0, 0]}
+                              isAnimationActive={false}
+                            />
+                            <Bar
+                              dataKey="planner_baseline"
+                              name="Planner baseline (no agents)"
+                              fill="#8C93A3"
                               radius={[4, 4, 0, 0]}
                               isAnimationActive={false}
                             />

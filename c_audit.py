@@ -35,6 +35,7 @@ import pickle
 import random
 import re
 import time
+from functools import lru_cache
 from dataclasses import dataclass
 from datetime import timedelta
 from typing import Any
@@ -569,7 +570,23 @@ def score(g: pd.DataFrame, topic_words=None) -> tuple[float, list[str]]:
     return risk, (["elevated results or posting gap"] if risk >= 0.4 else [])
 
 
+@lru_cache(maxsize=1)
+def _auditor_vectorizer() -> TfidfVectorizer | None:
+    """The TF-IDF vectorizer used to build audit.json, or None when no artefact exists."""
+    pkl_path = AUDIT_DIR / "models.pkl"
+    if not pkl_path.exists():
+        return None
+    try:
+        with pkl_path.open("rb") as f:
+            bundle = _BundleUnpickler(f).load().get("bundle")
+        return getattr(bundle, "vectorizer", None)
+    except Exception:
+        return None
+
+
 def fit_to(g: pd.DataFrame, wanted: list[str], as_of, vectorizer: TfidfVectorizer | None = None, avoid: list[str] | None = None) -> float:
+    if vectorizer is None:
+        vectorizer = _auditor_vectorizer()
     past = g[pd.to_datetime(g["published_at"]) < as_of].sort_values("published_at")
     if past.empty:
         return 0.0
@@ -670,6 +687,41 @@ def build_decisions(audit_rows: list[dict[str, Any]], intel_obj: dict[str, Any],
         assert not validate_numbers(reason, allowed), f"Number check failed for {c['creator_id']}"
         decisions.append({"creator_id": c["creator_id"], "action": action, "reason": reason, "by": "rule_fallback"})
     return {"decisions": decisions}
+
+
+def _llm_baseline_status() -> dict[str, Any]:
+    """Read the frozen 200-post LLM baseline result if it was run."""
+    status: dict[str, Any] = {
+        "mode": "tuning_dry_run_only",
+        "model": os.getenv("LLM_MODEL", "offline_no_key"),
+        "final_200_post_run": "BLOCKED_UNTIL_FREEZE",
+    }
+    path = ROOT / "outputs" / "llm_baseline.json"
+    if path.exists():
+        try:
+            lb = json.loads(path.read_text(encoding="utf-8"))
+            status = {
+                "mode": "frozen_prompt_200_post",
+                "model": lb.get("model"),
+                "final_200_post_run": "DONE",
+                "n_scored": lb.get("n_scored"),
+                "baseline_usual_mae": lb.get("baseline_usual_mae"),
+                "intel_planning_mae": lb.get("intel_planning_mae"),
+                "llm_mae": lb.get("llm_mae"),
+                "intel_beats_llm": lb.get("intel_beats_llm"),
+                "n_prompts": lb.get("n_prompts", 1),
+                "prompt_variants": [
+                    {"label": p.get("label"), "llm_mae": p.get("llm_mae"),
+                     "llm_coverage": p.get("llm_coverage"), "intel_beats_llm": p.get("intel_beats_llm"),
+                     "cost_usd": p.get("cost_usd")}
+                    for p in lb.get("prompt_variants", [])
+                ],
+                "cost_usd": lb.get("cost_usd"),
+                "artifact": "outputs/llm_baseline.json",
+            }
+        except (OSError, ValueError):
+            pass
+    return status
 
 
 def run(as_of=TEST_START, save_audit_artifacts: bool = True) -> dict[str, Any]:
@@ -889,11 +941,7 @@ def run(as_of=TEST_START, save_audit_artifacts: bool = True) -> dict[str, Any]:
             "n_decisions": len(dec_obj["decisions"]),
             "action_counts": pd.Series([d["action"] for d in dec_obj["decisions"]]).value_counts().to_dict() if dec_obj["decisions"] else {},
         },
-        "llm_baseline_status": {
-            "mode": "tuning_dry_run_only",
-            "model": os.getenv("LLM_MODEL", "offline_no_key"),
-            "final_200_post_run": "BLOCKED_UNTIL_FREEZE",
-        },
+        "llm_baseline_status": _llm_baseline_status(),
         "reproducibility": {
             "seed": SEED,
             "train_seed_base": TRAIN_SEED_BASE,

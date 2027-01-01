@@ -2,3 +2,6 @@ pandas
 numpy
 pulp<3
 streamlit
+lightgbm
+scikit-learn
+scipy

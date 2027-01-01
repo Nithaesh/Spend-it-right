@@ -53,7 +53,7 @@ const AGENTS: AgentSpec[] = [
     toggleKey: "use_live_llm",
     purpose: "Picks the creator mix, post counts, and spend under hard limits.",
     model: "PuLP MILP weighted by 28-day publish chance + LLM conflict resolution.",
-    evaluation: "+17.9% vs most-followed baseline across five-date backtest.",
+    evaluation: "+51.7% vs most-followed over five walk-forward dates; about equal to the same planner with all agents off.",
     icon: Scale,
   },
 ];

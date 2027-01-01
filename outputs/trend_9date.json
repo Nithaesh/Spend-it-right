@@ -1,0 +1,74 @@
+[
+ {
+  "date": "2026-10-02",
+  "eligible": 63,
+  "top_k": 10,
+  "model_hits": 5,
+  "baseline_hits": 0,
+  "random_expected": 2.06
+ },
+ {
+  "date": "2026-10-09",
+  "eligible": 62,
+  "top_k": 10,
+  "model_hits": 4,
+  "baseline_hits": 2,
+  "random_expected": 1.94
+ },
+ {
+  "date": "2026-10-16",
+  "eligible": 63,
+  "top_k": 10,
+  "model_hits": 6,
+  "baseline_hits": 2,
+  "random_expected": 2.06
+ },
+ {
+  "date": "2026-10-23",
+  "eligible": 61,
+  "top_k": 10,
+  "model_hits": 4,
+  "baseline_hits": 1,
+  "random_expected": 1.97
+ },
+ {
+  "date": "2026-10-30",
+  "eligible": 61,
+  "top_k": 10,
+  "model_hits": 4,
+  "baseline_hits": 0,
+  "random_expected": 1.97
+ },
+ {
+  "date": "2026-11-06",
+  "eligible": 62,
+  "top_k": 10,
+  "model_hits": 5,
+  "baseline_hits": 0,
+  "random_expected": 1.94
+ },
+ {
+  "date": "2026-11-13",
+  "eligible": 62,
+  "top_k": 10,
+  "model_hits": 3,
+  "baseline_hits": 1,
+  "random_expected": 1.94
+ },
+ {
+  "date": "2026-11-20",
+  "eligible": 63,
+  "top_k": 10,
+  "model_hits": 6,
+  "baseline_hits": 1,
+  "random_expected": 2.06
+ },
+ {
+  "date": "2026-11-27",
+  "eligible": 62,
+  "top_k": 10,
+  "model_hits": 4,
+  "baseline_hits": 3,
+  "random_expected": 1.94
+ }
+]

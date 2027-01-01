@@ -155,6 +155,7 @@ export const askCopilot = (
     plan: PlanResponse;
     toggles: Toggles;
     limits: Limits;
+    brief?: BriefData;
   },
   signal?: AbortSignal
 ) =>
